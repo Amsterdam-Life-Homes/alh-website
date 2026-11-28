@@ -44,7 +44,7 @@ Stand van zaken op 30 september 2026. Lees daarna eerst `CLAUDE.md` en `docs/des
 
 ## Openstaande taken
 
-1. **Asana bijwerken:** de wijzigingen van deze feedbackronde zijn nog niet in Asana gezet ("ALH - Website 2.0"), omdat er geen taak voor genoemd was. Vraag welke taak het is en zet daar de checkbox, de Status-kolom en een afrondingscommentaar.
+1. **GoodDay bijwerken:** de wijzigingen van deze feedbackronde zijn nog niet in de takenlijst gezet ("ALH - Website 2.0", sinds november 2026 in GoodDay in plaats van Asana), omdat er geen taak voor genoemd was. Vraag welke taak het is en zet daar de taakstatus, het Status-veld en een afrondingsbericht.
 2. **Corporate-hero op telefoon:** "Housing your expat employees" loopt op telefoons over 4 regels, terwijl de vaste regeleinden er 3 voorschrijven. Dit was al zo vóór deze ronde. De H1 blijft wel netjes uitgelijnd.
 3. **Kleine onjuistheid in de design-doc:** sectie 7 geeft voor de home-hero andere regeleinden dan sectie 4.2 en de code. Rechttrekken bij de volgende wijziging aan die secties.
 4. **Content (blog, via Sanity):** zie `docs/content-refresh-queue.md`.
