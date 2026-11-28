@@ -12,7 +12,7 @@ Documentation is part of every change, not a separate task. Whenever a change sh
 1. **This document**, `docs/design-system.md` in the alh-website repo, in the SAME commit as the code. It is the one and only master (since 2026-09-26): there is no mirror and no desktop copy, so local and cloud sessions always read the same file, AND
 2. nothing else: the old desktop file `Website/ALH-Design-System-v2.md` is retired and only points here, AND
 3. **`alh/CLAUDE.md`** when the environment or working agreements changed, AND
-4. **the Asana task** (checkbox + Status column + completion comment), AND
+4. **the GoodDay task** (task status + Status field + completion message), AND
 5. **Claude's project memory** when a standing decision was made.
 
 A change is not done until all of these are true. Never leave documentation "for later": that is how the July 2026 stale-gap audit happened (video hero and sharing system shipped without doc entries).

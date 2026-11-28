@@ -3,7 +3,7 @@ import { REVIEWS } from '../../lib/renting';
 import styles from '../../app/renting/renting.module.css';
 import { EMPLOYER_LOGOS } from '../../lib/logos';
 
-// Page-specific bands from the Asana content studies (July 2026). Each service
+// Page-specific bands from the content studies (July 2026, task project now in GoodDay). Each service
 // page keeps the system hero and shell but gets its own body layout:
 // /b2b: compare table, pillars, horizontal timeline, pricing table, dark quote form
 // /letting: alternating rows, screening checklist, vertical step rail
