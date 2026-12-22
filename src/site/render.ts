@@ -1,9 +1,8 @@
 // The page sections (Kobu Light), rendered to HTML on the server. Design and
 // markup come from the approved Site Studio; copy lives in pages.json.
-import content from './pages.json';
 import listingData from './listings.json';
-import shell from './shell.json';
-import { a, esc, kgo, kmono, lines, INTAKE_URL, NE, type Any } from './html';
+import { pages as content, shell } from './content';
+import { a, esc, kgo, kmono, lines, INTAKE_URL, NE, pic, type Any } from './html';
 
 interface Ctx { page: string; light: true }
 const C = content as Any;
@@ -39,15 +38,15 @@ K.statement = (s: Any, ctx: Ctx) => {
 
 K.split = (s: Any, ctx: Ctx) => ctx.light
   ? '<div class="kwrap ksplitL"><h2 class="kh ktwo"><span>' + esc(s.label || 'Who we are') + '</span><br>' + esc(s.title) + '</h2>' +
-    '<figure class="kfig"><img src="' + img(s.img) + '" alt="' + esc(s.alt) + '" loading="lazy"></figure>' +
+    '<figure class="kfig">' + pic(img(s.img), s.alt) + '</figure>' +
     '<div class="ktxt">' + kparas(s.paras, 'small') + (s.quote ? '<p class="kpq">' + esc(s.quote.text) + (s.quote.who ? kmono(s.quote.who) : '') + '</p>' : '') + (s.link ? kgo(s.link) : '') + '</div></div>'
   :  '<div class="kwrap ksplit"><div class="ktxt">' + klbl(s.label) + kh(s.title, 'h2', 'kXL') + kparas(s.paras, 'small') +
   (s.quote ? '<p class="kpq">' + esc(s.quote.text) + (s.quote.who ? kmono(s.quote.who) : '') + '</p>' : '') + (s.link ? kgo(s.link) : '') + '</div>' +
-  '<figure class="kfig"><img src="' + img(s.img) + '" alt="' + esc(s.alt) + '" loading="lazy"></figure></div>';
+  '<figure class="kfig">' + pic(img(s.img), s.alt) + '</figure></div>';
 
 // staggered gallery card: picture, title with arrow, mono line, outline tag
 const kcard = (href: Any, im: Any, alt: Any, title: Any, mono?: Any, tag?: Any, prose?: boolean) => a(href,
-  '<span class="kim"><img src="' + img(im) + '" alt="' + esc(alt || '') + '" loading="lazy"></span>' +
+  '<span class="kim">' + pic(img(im), alt) + '</span>' +
   '<span class="kcap"><span class="kct"><span class="kname">' + tNE(title) + '</span>' + (mono ? (prose ? '<span class="kpr">' + esc(mono) + '</span>' : kmono(mono)) : '') + '</span></span>', 'kcard');
 
 K.services = (s: Any) => {
@@ -57,8 +56,9 @@ K.services = (s: Any) => {
 };
 
 // photos of us: one wide picture, a large + small detail pair, or two portraits
-const kfig = (src: Any, alt: Any, cls?: string) => '<figure class="kfig' + (cls ? ' ' + cls : '') + '"><img src="' + img(src) + '" alt="' + esc(alt || '') + '" loading="lazy"></figure>';
-K.band = (s: Any) => '<div class="kwrap kband">' + kfig(s.img, s.alt) + '</div>';
+const kfig = (src: Any, alt: Any, cls?: string) => '<figure class="kfig' + (cls ? ' ' + cls : '') + '">' + pic(img(src), alt) + '</figure>';
+// On About this photo is the first thing you see, so it may not wait.
+K.band = (s: Any, ctx: Ctx) => '<div class="kwrap kband"><figure class="kfig">' + pic(img(s.img), s.alt, { first: ctx.page === 'about', sizes: '100vw' }) + '</figure></div>';
 K.duo = (s: Any) => '<div class="kwrap kduo' + (s.tall ? ' tall' : '') + (s.flip ? ' flip' : '') + '">' + kfig(s.img, s.alt, 'big') + kfig(s.img2, s.alt2, 'small') + '</div>';
 K.pair = (s: Any) => '<div class="kwrap kduoP">' + (s.items || []).map((x: Any) => kfig(x.img, x.alt)).join('') + '</div>';
 
@@ -74,14 +74,15 @@ K.photos = (s: Any, ctx: Ctx) => {
     ? '<div class="khead lft">' + kmono(s.label || 'Our Amsterdam guide') + (s.title ? kh(s.title, 'h2', 'kL') : '') + '</div>'
     : '<div class="khead center">' + kmono(s.label || 'Our Amsterdam guide') + (s.title ? '<p class="kcenter">' + esc(s.title) + '</p>' : '') + '</div>') : '';
   const cards = items.map((it: Any) => it.href ? kcard(it.href, it.img, it.alt, it.caption || '', '', it.href.startsWith('/blog') ? 'Amsterdam guide' : 'Read more')
-    : '<div class="kcard"><span class="kim"><img src="' + img(it.img) + '" alt="' + esc(it.alt || '') + '" loading="lazy"></span>' + (it.caption ? '<span class="kcap"><span class="kname">' + esc(it.caption) + '</span></span>' : '') + '</div>').join('');
+    : '<div class="kcard"><span class="kim">' + pic(img(it.img), it.alt) + '</span>' + (it.caption ? '<span class="kcap"><span class="kname">' + esc(it.caption) + '</span></span>' : '') + '</div>').join('');
   const g = s.guideTile && s.guide ? '<div class="kgtile">' + kmono('The guide') + '<p class="kh kM">' + esc(s.guide.title) + '</p><p class="kdek">' + esc(s.guide.dek) + '</p>' + kgo(s.guide.link || { label: 'Read our guide', href: '/blog' }) + '</div>' : '';
   return '<div class="kwrap">' + head + '<div class="kpair' + (ctx && ctx.light ? ' kzig2' : '') + '">' + cards + g + '</div></div>';
 };
 
 K.guide = (s: Any, ctx: Ctx) => {
   const l = s.link || { label: 'Read our Amsterdam guide', href: '/blog' };
-  if (ctx && ctx.light) return '<div class="kwrap kguideL"><div>' + kmono(s.label || 'Our Amsterdam guide') + kh(s.title, 'h2', 'kL') + '<p class="kdek">' + esc(s.dek) + '</p></div>' + kgo(l) + '</div>';
+  if (ctx && ctx.light) return '<div class="kwrap kguideL"><div>' + kmono(s.label || 'Our Amsterdam guide') + kh(s.title, 'h2', 'kL') + '<p class="kdek">' + esc(s.dek) + '</p></div>' + kgo(l) + '</div>' +
+    (s.items ? '<div class="kwrap kguideGo"><div class="kgLines">' + s.items.map((it: Any) => a(it.href, '<span class="kname">' + tNE(it.caption) + '</span>', 'kgLine')).join('') + '</div></div>' : '');
   return '<div class="kwrap kguide">' + kmono(s.label || 'Our Amsterdam guide') + '<p class="kcenter big">' + esc(s.title) + '</p><p class="kdek center">' + esc(s.dek) + '</p>' +
     '<div class="kright">' + kgo(l) + '</div></div>';
 };
@@ -91,8 +92,8 @@ function krv(r: Any, tags?: boolean) {
   return '<figure class="krv"><blockquote>&ldquo;' + esc(r.quote) + '&rdquo;</blockquote><p>' + esc(r.body) + '</p><figcaption>' + kmono(r.who) + (tags && r.tags ? '<span class="kmono dim">' + r.tags.map(esc).join(' · ') + '</span>' : '') + '</figcaption></figure>';
 }
 function klogos(label: string) {
-  const set = C.logos.map((l: Any) => '<img src="' + img(l.file) + '" alt="' + esc(l.name) + '" style="--h:' + (l.h || 26) + 'px" loading="lazy">').join('');
-  return '<div class="klogos">' + kmono(label) + '<div class="win"><div class="trk">' + set + set + '</div></div></div>';
+  const set = (alt: boolean) => C.logos.map((l: Any) => pic(img(l.file), alt && l.name, { attr: 'style="--h:' + (l.h || 26) + 'px"' })).join('');
+  return '<div class="klogos">' + kmono(label) + '<div class="win"><div class="trk">' + set(true) + set(false) + '</div></div></div>';
 }
 K.reviews = (s: Any) => {
   const list = (s.who || []).map(findReview).filter(Boolean);
@@ -114,7 +115,7 @@ K.cells = (s: Any) => {
   const head = (s.label || s.title || s.dek) ? '<div class="khead"><div>' + klbl(s.label) + (s.title ? kh(s.title, 'h2', 'kL') : '') + '</div>' + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + '</div>' : '';
   return '<div class="kwrap">' + head + '<div class="kcells n' + Math.min(cells.length, 4) + '">' + cells.map((c: Any, i: number) => {
     if (c.quote) return '<div class="kcell q">' + krev(c.quote, 'p', 'kM') + '</div>';
-    return '<div class="kcell">' + kmono(c.label || String(i + 1).padStart(2, '0')) + (c.title ? kh(c.title, 'h3', 'kM') : '') + kparas(c.paras, 'small') +
+    return '<div class="kcell">' + kmono(c.label || String(i + 1).padStart(2, '0')) + (c.title ? kh(c.title, s.title ? 'h3' : 'h2', 'kM') : '') + kparas(c.paras, 'small') +
       (c.lines ? '<ul class="klines">' + c.lines.map((l: Any) => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '') + (c.footnote ? '<p class="kfoot">' + esc(c.footnote) + '</p>' : '') + (s.highlight === i ? ktag('Most chosen') : '') + '</div>';
   }).join('') + '</div>' + (s.link ? '<div class="kcellsGo">' + kgo(s.link) + '</div>' : '') + '</div>';
 };
@@ -150,7 +151,7 @@ K.form = (s: Any) => {
     const type = f.name === 'email' ? 'email' : f.name === 'phone' ? 'tel' : 'text';
     const ac = ({ firstName: 'given-name', lastName: 'family-name', email: 'email', phone: 'tel', company: 'organization' } as Any)[f.name];
     const ctl = f.type === 'options'
-      ? '<select' + at + '>' + f.options.map((o: string) => '<option' + (o === s.defaultInterest ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>'
+      ? '<select' + at + '>' + (f.optional ? '<option value="">Optional</option>' : '') + f.options.map((o: string) => '<option' + (o === s.defaultInterest ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>'
       : f.type === 'textarea' ? '<textarea' + at + ph + ' maxlength="2000"></textarea>'
       : '<input type="' + type + '"' + at + ph + (ac ? ' autocomplete="' + ac + '"' : '') + ' maxlength="200">';
     return '<div class="kfld' + full + '"><label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>' + ctl + (f.help ? '<p class="khelp">' + esc(f.help) + '</p>' : '') + '</div>';
@@ -171,12 +172,12 @@ K.close = (s: Any) => '<div class="kwrap kstate kclose"><div class="kmain">' + k
 
 function kl(l: Any) {
   const meta = [l.area, l.size + ' m²', l.beds + (l.beds === 1 ? ' bedroom' : ' bedrooms')].join(' · ');
-  return '<a data-cat="' + esc(l.cat) + '" data-av="' + (isAvail(l) ? 1 : 0) + '" href="/properties/' + esc(l.id) + '" class="kcard kl' + (isAvail(l) ? '' : ' off') + '"><span class="kim"><img src="' + img(l.imgs[0]) + '" alt="' + esc(l.title) + '" loading="lazy"></span>' +
+  return '<a data-cat="' + esc(l.cat) + '" data-av="' + (isAvail(l) ? 1 : 0) + '" href="/properties/' + esc(l.id) + '" class="kcard kl' + (isAvail(l) ? '' : ' off') + '"><span class="kim">' + pic(img(l.imgs[0]), l.title) + '</span>' +
     '<span class="kcap"><span class="kct"><span class="kname">' + tNE(l.title) + '</span>' + kmono(meta) + '<span class="kpr">' + esc(l.price) + (isAvail(l) ? '' : ' · ' + esc(l.when)) + '</span></span>' +
     '<span class="ktag' + (isAvail(l) ? ' on' : '') + '">' + (isAvail(l) ? '<i></i>' : '') + esc(STATUS[l.status]) + '</span></span></a>';
 }
 function klS(l: Any, i: number) {
-  return '<a data-cat="' + esc(l.cat) + '" data-av="' + (isAvail(l) ? 1 : 0) + '" href="/properties/' + esc(l.id) + '" class="kcard kl kls' + (isAvail(l) ? '' : ' off') + '"><span class="kim"><img src="' + img(l.imgs[0]) + '" alt="' + esc(l.title) + '" loading="lazy">' +
+  return '<a data-cat="' + esc(l.cat) + '" data-av="' + (isAvail(l) ? 1 : 0) + '" href="/properties/' + esc(l.id) + '" class="kcard kl kls' + (isAvail(l) ? '' : ' off') + '"><span class="kim">' + pic(img(l.imgs[0]), l.title) + '' +
     '<span class="ktag over' + (isAvail(l) ? '' : ' dimmed') + '"><i></i>' + esc(isAvail(l) ? (i === 0 ? 'New' : 'Available') : STATUS[l.status]) + '</span></span>' +
     '<span class="kcap"><span class="kct"><span class="kname">' + tNE(l.title) + '</span>' + kmono(l.area + ', Amsterdam') + '</span><span class="kmono kpm">' + esc(isAvail(l) ? l.price : l.when) + '</span></span></a>';
 }
@@ -216,7 +217,7 @@ K.listingDetail = (s: Any) => {
     '<h1 class="kh kL">' + esc(l.title) + '</h1>' + kmono(l.area + ', Amsterdam') +
     '<dl class="kfacts">' + facts.map(([k, x]: Any) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(x) + '</dd></div>').join('') + '</dl>' + kparas(l.desc) +
     kmono('Highlights') + '<ul class="klines">' + l.feats.map((f: Any) => '<li>' + esc(f) + '</li>').join('') + '</ul><p class="kfoot">Example listing, for testing only. Photos and details are placeholders.</p></div>' +
-    '<aside class="kldSide"><span class="kprice">' + esc(l.price) + '</span>' + side + kfig('/team/zia-smile.webp', 'One of our founders, happy to help', 'side') + '</aside></div></div>';
+    '<aside class="kldSide"><span class="kprice">' + esc(l.price) + '</span>' + side + kfig('/team/cofounder-smile.webp', 'One of our founders, happy to help', 'side') + '</aside></div></div>';
 };
 K.custom = (s: Any) => '<div class="kwrap">' + kparas(Object.values(s.fields || {}).filter((x: Any) => typeof x === 'string')) + '</div>';
 
@@ -237,7 +238,7 @@ export function heroHTML(h: Any) {
   const m = h.media;
   const media = m.type === 'video'
     ? '<video autoplay muted loop playsinline poster="' + esc(m.poster) + '" aria-hidden="true"><source src="' + esc(m.src) + '" type="video/mp4"></video>'
-    : '<img src="' + esc(m.src) + '" alt="' + esc(m.alt) + '" fetchpriority="high">';
+    : pic(m.src, m.alt, { first: true, sizes: '100vw' });
   return '<header class="hero">' + media + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
     '</div></div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';

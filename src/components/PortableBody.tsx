@@ -92,10 +92,11 @@ const components: PortableTextComponents = {
       const src = built ? built.width(1400).url() : null;
       const v = value as { alt?: string; caption?: string };
       if (!src) return null;
+      const size = src.match(/-(\d+)x(\d+)\./);
       return (
         <figure>
           <div>
-            <img src={src} alt={v.alt ?? ''} loading="lazy" />
+            <img src={`${src}&auto=format&q=75`} width={size?.[1]} height={size?.[2]} alt={v.alt ?? ''} loading="lazy" />
           </div>
           {v.caption ? <figcaption>{v.caption}</figcaption> : null}
         </figure>
