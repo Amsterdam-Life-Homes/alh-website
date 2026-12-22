@@ -31,6 +31,9 @@ const nextConfig = {
     return [
       // Articles replaced by a newer one: old address on the left in retired.json.
       ...Object.entries(retired).map(([from, to]) => ({ source: `/blog/${from}`, destination: `/blog/${to}`, permanent: true })),
+      // Older addresses of articles that Google still knows (Search Console, 2026-12-22).
+      { source: '/blog/amsterdam-s-crime-rate-what-you-need-to-know-in-2024', destination: '/blog/amsterdam-s-crime-rate-what-you-need-to-know', permanent: true },
+      { source: '/blog/why-is-sin-city-called', destination: '/blog/why-is-amsterdam-called-sin-city', permanent: true },
       { source: '/expat-housing', destination: '/renting', permanent: true },
       { source: '/privacy', destination: '/legal/privacy-policy', permanent: true },
       { source: '/cookies', destination: '/legal/cookie-policy', permanent: true },
