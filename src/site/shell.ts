@@ -1,8 +1,9 @@
 // Menu, drawer, footer and corner card. Kept apart from the page content so
 // the blog (a client component) can use it without loading every page's copy.
-import shell from './shell.json';
+import { shell } from './content';
 import { a, esc, kgo, kmono, INTAKE_URL, type Any } from './html';
 
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const SERVICES = ['/buying', '/renting', '/letting', '/management', '/b2b'];
 const LOGO =
   '<span class="lg lg-stack"><span>Amsterdam Life</span><span class="lg-acc">Homes<span class="lgU" aria-hidden="true"></span></span></span>';
@@ -28,7 +29,7 @@ export function navHTML({ current = '/', hasForm = false, portfolio = false }: S
     `<div class="mnav" id="mnav" hidden><div class="mnavHead">${a('/', LOGO, 'mnavLogo')}` +
     '<button type="button" class="mnavClose" id="mnavClose" aria-label="Close menu"><span></span><span></span></button></div>' +
     `<div class="mnavLinks">${items.map((n) => a(n.href, esc(n.label))).join('')}</div>` +
-    `<div class="mnavBtns">${a(contact, 'Contact us', 'mnavBtn')}${a(INTAKE_URL, 'Schedule a Free Video Intake Call &rarr;', 'mnavBtn alt')}</div></div>`
+    `<div class="mnavBtns">${a(contact, 'Contact us', 'mnavBtn')}${a(shell.footer.whatsapp.href, esc(shell.footer.whatsapp.label), 'mnavBtn alt')}${a(INTAKE_URL, 'Schedule a Free Video Intake Call &rarr;', 'mnavBtn alt')}</div></div>`
   );
 }
 
@@ -37,6 +38,9 @@ export function footerHTML({ portfolio = false }: ShellOptions = {}) {
   const contact = (c: string) =>
     c.includes('@') ? a(`mailto:${c}`, esc(c), 'fLine') : c.startsWith('+') ? a(`tel:${c.replace(/\s/g, '')}`, esc(c), 'fLine') : `<span class="fLine">${esc(c)}</span>`;
   const first = portfolio ? { label: 'View our properties', href: '/properties' } : { label: 'Read our reviews', href: '/reviews' };
+  // Company details appear as soon as they are filled in in shell.json.
+  const { name, kvk, vat, street, postcode } = f.company;
+  const company = [name, street && `${street}, ${postcode} Amsterdam`, kvk && `KvK ${kvk}`, vat && `VAT ${vat}`].filter(Boolean).join(' · ');
   return (
     '<footer class="footer kfooter">' +
     '<div class="kfHead"><p class="kfAboutBig">A boutique housing agency run by expats, for expats. One point of contact from the first video call to the keys, and long after.</p>' +
@@ -44,12 +48,12 @@ export function footerHTML({ portfolio = false }: ShellOptions = {}) {
     `<div class="kfCols">${f.columns
       .map((c) => `<div>${kmono(c.label)}${c.links.filter((l) => portfolio || l.href !== '/properties').map((l) => a(l.href, esc(l.label), 'fLink')).join('')}</div>`)
       .join('')}` +
-    `<div>${kmono('Contact')}${f.contact.map(contact).join('')}<span class="fLine dim">${esc(f.hours)}</span></div>` +
+    `<div>${kmono('Contact')}${f.contact.map(contact).join('')}${a(f.whatsapp.href, esc(f.whatsapp.label), 'fLine')}<span class="fLine dim">${esc(f.hours)}</span></div>` +
     `<div>${kmono('Follow')}${f.socials.map((x) => a(x.href, esc(x.name), 'fLink')).join('')}</div>` +
     `<form class="kfNews" data-newsletter novalidate>${kmono(f.newsletter.label)}<input class="fEmail" name="email" type="email" autocomplete="email" required placeholder="${esc(f.newsletter.placeholder)}" aria-label="${esc(f.newsletter.placeholder)}">` +
     `<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="fSub kmono" type="submit">${esc(f.newsletter.button)} &nearr;</button><p class="sent" role="status"></p></form></div>` +
     `<div class="kfMark" aria-hidden="true"><span>${LOGO}</span></div>` +
-    `<div class="kfBottom">${f.legalLinks.map((l) => a(l.href, esc(l.label), 'kmono')).join('')}<span class="kmono dim">${esc(f.legal)}</span></div></footer>`
+    `<div class="kfBottom">${f.legalLinks.map((l) => a(l.href, esc(l.label), 'kmono')).join('')}${GTM_ID ? '<button type="button" class="kmono ckOpen" data-cookies>Cookie settings</button>' : ''}${company ? `<span class="kmono dim">${esc(company)}</span>` : ''}<span class="kmono dim">${esc(f.legal)}</span></div></footer>`
   );
 }
 

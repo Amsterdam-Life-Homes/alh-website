@@ -1,170 +1,181 @@
 {
- "brand": "Amsterdam Life Homes",
- "nav": [
-  {
-   "label": "Buying",
-   "href": "/buying"
-  },
-  {
-   "label": "Renting",
-   "href": "/renting"
-  },
-  {
-   "label": "Letting",
-   "href": "/letting"
-  },
-  {
-   "label": "Property management",
-   "href": "/management"
-  },
-  {
-   "label": "For companies",
-   "href": "/b2b"
-  },
-  {
-   "label": "Properties",
-   "href": "/properties"
-  },
-  {
-   "label": "About us",
-   "href": "/about"
-  },
-  {
-   "label": "Our Amsterdam guide",
-   "href": "/blog"
-  },
-  {
-   "label": "Contact us",
-   "href": "#contact",
-   "right": true
-  }
- ],
- "drawerExtras": [
-  {
-   "label": "Contact us",
-   "href": "#contact"
-  },
-  {
-   "label": "Schedule a Free Video Intake Call",
-   "href": "https://cal.com/amsterdam-life-homes/intake"
-  }
- ],
- "popup": {
-  "title": null,
-  "note": "Let's talk! We respond within 24 hours.",
-  "primary": {
-   "label": "Fill in our form",
-   "href": "#contact"
-  },
-  "secondary": {
-   "label": "Schedule a free video intake call",
-   "href": "https://cal.com/amsterdam-life-homes/intake"
-  }
- },
- "footer": {
   "brand": "Amsterdam Life Homes",
-  "tagLines": [
-   "We help fellow expats",
-   "rent, let, and buy their home",
-   "in Amsterdam"
-  ],
-  "contact": [
-   "home@amsterdamlifehomes.com",
-   "Amsterdam, The Netherlands",
-   "+31 6 1374 9944"
-  ],
-  "hours": "Mon - Fri: 9 AM - 5 PM",
-  "socials": [
-   {
-    "name": "Instagram",
-    "href": "https://www.instagram.com/amsterdamlifehomes/"
-   },
-   {
-    "name": "LinkedIn",
-    "href": "https://www.linkedin.com/company/amsterdamlifehomes"
-   },
-   {
-    "name": "YouTube",
-    "href": "https://www.youtube.com/@AmsterdamLifeHomes"
-   },
-   {
-    "name": "TikTok",
-    "href": "https://www.tiktok.com/@amsterdamlife.homes"
-   }
-  ],
-  "columns": [
-   {
-    "label": "Navigate",
-    "links": [
-     {
+  "nav": [
+    {
       "label": "Buying",
       "href": "/buying"
-     },
-     {
+    },
+    {
       "label": "Renting",
       "href": "/renting"
-     },
-     {
+    },
+    {
       "label": "Letting",
       "href": "/letting"
-     },
-     {
+    },
+    {
       "label": "Property management",
       "href": "/management"
-     },
-     {
+    },
+    {
       "label": "For companies",
       "href": "/b2b"
-     },
-     {
+    },
+    {
       "label": "Properties",
       "href": "/properties"
-     }
-    ]
-   },
-   {
-    "label": "Company",
-    "links": [
-     {
+    },
+    {
       "label": "About us",
       "href": "/about"
-     },
-     {
-      "label": "Reviews",
-      "href": "/reviews"
-     },
-     {
-      "label": "Our Amsterdam Guide",
+    },
+    {
+      "label": "Our Amsterdam guide",
       "href": "/blog"
-     },
-     {
-      "label": "Contact",
-      "href": "/contact"
-     }
-    ]
-   }
+    },
+    {
+      "label": "Contact us",
+      "href": "#contact",
+      "right": true
+    }
   ],
-  "newsletter": {
-   "label": "Our Amsterdam guide in your inbox",
-   "lines": [
-    "Receive our articles by email.",
-    "No fluff, no spam.",
-    "Unsubscribe anytime."
-   ],
-   "placeholder": "Your email address",
-   "button": "Subscribe"
+  "drawerExtras": [
+    {
+      "label": "Contact us",
+      "href": "#contact"
+    },
+    {
+      "label": "Schedule a Free Video Intake Call",
+      "href": "https://cal.com/amsterdam-life-homes/intake"
+    }
+  ],
+  "popup": {
+    "title": null,
+    "note": "Let's talk! We respond within {{replyWithin}}.",
+    "primary": {
+      "label": "Fill in our form",
+      "href": "#contact"
+    },
+    "secondary": {
+      "label": "Schedule a free video intake call",
+      "href": "https://cal.com/amsterdam-life-homes/intake"
+    }
   },
-  "legal": "© 2026 It's you. It's us. All rights reserved.",
-  "legalLinks": [
-   {
-    "label": "Cookie Policy",
-    "href": "/legal/cookie-policy"
-   },
-   {
-    "label": "Privacy Policy",
-    "href": "/legal/privacy-policy"
-   }
-  ]
- },
- "intakeUrl": "https://cal.com/amsterdam-life-homes/intake"
+  "footer": {
+    "brand": "Amsterdam Life Homes",
+    "tagLines": [
+      "We help fellow expats",
+      "rent, let, and buy their home",
+      "in Amsterdam"
+    ],
+    "contact": [
+      "home@amsterdamlifehomes.com",
+      "Amsterdam, The Netherlands",
+      "+31 6 1374 9944"
+    ],
+    "hours": "Mon - Fri: 9 AM - 5 PM",
+    "socials": [
+      {
+        "name": "Instagram",
+        "href": "https://www.instagram.com/amsterdamlifehomes/"
+      },
+      {
+        "name": "LinkedIn",
+        "href": "https://www.linkedin.com/company/amsterdamlifehomes"
+      },
+      {
+        "name": "YouTube",
+        "href": "https://www.youtube.com/@AmsterdamLifeHomes"
+      },
+      {
+        "name": "TikTok",
+        "href": "https://www.tiktok.com/@amsterdamlife.homes"
+      }
+    ],
+    "columns": [
+      {
+        "label": "Navigate",
+        "links": [
+          {
+            "label": "Buying",
+            "href": "/buying"
+          },
+          {
+            "label": "Renting",
+            "href": "/renting"
+          },
+          {
+            "label": "Letting",
+            "href": "/letting"
+          },
+          {
+            "label": "Property management",
+            "href": "/management"
+          },
+          {
+            "label": "For companies",
+            "href": "/b2b"
+          },
+          {
+            "label": "Properties",
+            "href": "/properties"
+          }
+        ]
+      },
+      {
+        "label": "Company",
+        "links": [
+          {
+            "label": "About us",
+            "href": "/about"
+          },
+          {
+            "label": "Reviews",
+            "href": "/reviews"
+          },
+          {
+            "label": "Our Amsterdam Guide",
+            "href": "/blog"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
+        ]
+      }
+    ],
+    "newsletter": {
+      "label": "Our Amsterdam guide in your inbox",
+      "lines": [
+        "Receive our articles by email.",
+        "No fluff, no spam.",
+        "Unsubscribe anytime."
+      ],
+      "placeholder": "Your email address",
+      "button": "Subscribe"
+    },
+    "legal": "© 2026 It's you. It's us. All rights reserved.",
+    "legalLinks": [
+      {
+        "label": "Cookie Policy",
+        "href": "/legal/cookie-policy"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/legal/privacy-policy"
+      }
+    ],
+    "company": {
+      "name": "",
+      "kvk": "",
+      "vat": "",
+      "street": "",
+      "postcode": ""
+    },
+    "whatsapp": {
+      "label": "WhatsApp us",
+      "href": "https://wa.me/31613749944"
+    }
+  },
+  "intakeUrl": "https://cal.com/amsterdam-life-homes/intake"
 }
