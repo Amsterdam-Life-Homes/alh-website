@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { clean, FAILED, readForm, saveLead } from '../../../lib/leads';
 
 // Every site form lands here: the contact forms, the company quote form and
-// the blog's guide request. Stored in Sanity and mailed to us.
+// the blog's guide request.
 export async function POST(request: Request) {
   const form = await readForm(request);
   if (form instanceof NextResponse) return form;

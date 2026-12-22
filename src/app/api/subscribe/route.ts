@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { clean, readForm, saveLead } from '../../../lib/leads';
 
-// Newsletter sign-ups are kept in Sanity (Lead, interest "Newsletter") until a
-// mailing service is connected, and mailed to us so none can go unseen.
+// Newsletter sign-ups go to our inbox and the sheet, like every other form,
+// until a mailing service is connected.
 export async function POST(request: Request) {
   const form = await readForm(request);
   if (form instanceof NextResponse) return form;

@@ -1,17 +1,10 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
-import { NextResponse } from 'next/server';
-import { createClient } from 'next-sanity';
-import { apiVersion, dataset, projectId, isSanityConfigured } from '../sanity/env';
+import { after, NextResponse } from 'next/server';
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const FAILED = 'Something went wrong and your message was not sent. Please try again, or use the email address on this page.';
 export const clean = (v: unknown, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
-
-const token = process.env.SANITY_API_WRITE_TOKEN;
-const write = isSanityConfigured && token
-  ? createClient({ projectId, dataset, apiVersion, token, useCdn: false })
-  : null;
 
 // At most 6 requests per 10 minutes from one address. Kept in memory, so each
 // server counts for itself: it stops a simple flood, not a determined one. The
@@ -57,46 +50,78 @@ export type Lead = Record<string, string | boolean>;
 export const isBot = (b: Record<string, unknown>) =>
   Boolean(clean(b.website)) || (typeof b.elapsed === 'number' && b.elapsed < 2000);
 
-async function store(lead: Lead) {
-  if (!write) return false;
-  // The dataset is publicly readable for the blog. Documents whose id holds a
-  // dot are only readable with a token, so personal data stays private.
-  await write.create({ _id: `lead.${randomUUID()}`, _type: 'lead', ...lead, submittedAt: new Date().toISOString() });
-  return true;
+// Every request goes to two places: our own inbox and one Google Sheet. The
+// settings live only in the hosting environment: RESEND_API_KEY, LEAD_EMAIL_TO
+// (who gets the mail), LEAD_EMAIL_FROM (the sender) and LEAD_SHEET_URL (the web
+// app of scripts/leads-sheet.gs, which adds the row).
+
+// The labels are the ones our reply script in Gmail reads. Change them there too.
+function mailText(lead: Lead) {
+  const budget = lead.interest === 'Buying' ? 'Buying budget' : lead.interest === 'Renting' ? 'Renting budget' : 'Budget';
+  const message = lead.interest === 'For companies' ? 'Message B2B' : 'Housing needs';
+  const rows: [string, string | boolean | undefined][] = [
+    ['Form', lead.interest], ['First Name', lead.firstName], ['Last Name', lead.lastName], ['Company', lead.company],
+    ['Email', lead.email], ['Phone Number', lead.phone], [budget, lead.budget], ['Found us via', lead.source], ['Page', lead.page],
+    [message, lead.message], ['Newsletter', lead.newsletter ? 'yes' : 'no'],
+  ];
+  return rows.filter(([, v]) => v).map(([l, v]) => `${l}: ${v}`).join('\n');
 }
 
-// Mail settings live only in the hosting environment: RESEND_API_KEY,
-// LEAD_EMAIL_TO (who gets the notification) and LEAD_EMAIL_FROM (the sender).
-async function notify(lead: Lead) {
+async function mail(lead: Lead, id: string) {
   const { RESEND_API_KEY: key, LEAD_EMAIL_TO: to, LEAD_EMAIL_FROM: from } = process.env;
   if (!key || !to || !from) return false;
   const name = [lead.firstName, lead.lastName].filter(Boolean).join(' ') || String(lead.company || lead.email);
-  const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').slice(0, 150);
-  const rows: [string, string][] = [
-    ['Interested in', 'interest'], ['First name', 'firstName'], ['Last name', 'lastName'], ['Company', 'company'], ['Email', 'email'],
-    ['Phone', 'phone'], ['Budget', 'budget'], ['Message', 'message'], ['Newsletter', 'newsletter'], ['Found us via', 'source'], ['Page', 'page'],
-  ];
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Idempotency-Key': id },
     signal: AbortSignal.timeout(8000),
     body: JSON.stringify({
       from,
       to: [to],
       reply_to: String(lead.email),
-      subject: oneLine(lead.interest === 'Newsletter' ? `Newsletter sign-up: ${lead.email}` : `New request: ${lead.interest} - ${name}`),
-      text: rows.filter(([, k]) => lead[k]).map(([l, k]) => `${l}: ${lead[k] === true ? 'yes' : lead[k]}`).join('\n'),
+      subject: `New website request: ${lead.interest} - ${name}`.replace(/[\r\n]+/g, ' ').slice(0, 150),
+      text: mailText(lead),
     }),
   });
   if (!res.ok) throw new Error(`mail service answered ${res.status}`);
   return true;
 }
 
-// True when the request arrived somewhere we will see it: stored, mailed or both.
+async function addToSheet(lead: Lead, id: string) {
+  const url = process.env.LEAD_SHEET_URL;
+  if (!url) return false;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(20_000),
+    body: JSON.stringify({ id, ...lead }),
+  });
+  // Google answers 200 with an error page when the script fails: only our own answer counts.
+  const out = await res.json().catch(() => null);
+  if (!res.ok || !out?.ok) throw new Error(`sheet answered ${res.status}`);
+  return true;
+}
+
+// Twice if needed. The id makes sure a second try never gives a second mail or row.
+async function attempt(what: string, job: () => Promise<boolean>) {
+  for (let i = 0; i < 2; i++) {
+    try {
+      const done = await job();
+      if (!done) console.error(`[lead] ${what} is not set up`);
+      return done;
+    } catch (e) {
+      console.error(`[lead] ${what} failed:`, (e as Error)?.message);
+    }
+  }
+  return false;
+}
+
+/** True as soon as the request arrived in one of the two places; the other finishes after the answer. */
 export async function saveLead(lead: Lead): Promise<boolean> {
-  const jobs = await Promise.allSettled([store(lead), notify(lead)]);
-  jobs.forEach((j, i) => { if (j.status === 'rejected') console.error(`[lead] ${i ? 'mail' : 'store'} failed:`, (j.reason as Error)?.message); });
-  const ok = jobs.some((j) => j.status === 'fulfilled' && j.value);
-  if (!ok) console.error('[lead] NOT SAVED: check SANITY_API_WRITE_TOKEN and the mail settings');
+  const id = randomUUID();
+  const jobs = [attempt('mail', () => mail(lead, id)), attempt('sheet', () => addToSheet(lead, id))];
+  after(() => Promise.all(jobs));
+  const ok = await Promise.any(jobs.map(async (j) => (await j) || Promise.reject())).catch(() => false);
+  if (!ok) console.error('[lead] NOT SAVED: check the mail and sheet settings');
   return ok;
 }

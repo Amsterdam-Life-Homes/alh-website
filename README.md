@@ -47,9 +47,17 @@ links and locally no key is needed. Real homes in? Set `PORTFOLIO_LIVE` to
 `true` in `src/site/portfolio.ts` and add the pages to `src/app/sitemap.ts`.
 
 ## Forms
-`/api/lead` and `/api/subscribe` store requests in Sanity (type Lead) and mail
-form requests through Resend. Settings: see `.env.local.example`. If neither
-works, the visitor sees an error, never a false "thank you".
+`/api/lead` and `/api/subscribe` send every request to two places: our inbox
+(through Resend) and one Google Sheet (through the web app in
+`scripts/leads-sheet.gs`). Nothing personal is kept in Sanity. Settings: see
+`.env.local.example`. If both fail, the visitor sees an error, never a false
+"thank you". The labels in the mail are read by our reply script in Gmail:
+change them in both places.
+
+## Articles that are replaced or not ready
+Replaced by a newer article: add the old and new address to
+`src/lib/retired.json`. It redirects, leaves every list and its links follow. A
+link to a guide that is still a draft shows as plain text until it is published.
 
 ## Client rules (non-negotiable)
 - No em dashes anywhere (code, comments, copy, generated content)
