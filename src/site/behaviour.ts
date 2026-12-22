@@ -147,6 +147,8 @@ export function startSite({ staticNav = false } = {}) {
   /* menu and corner card */
   const nav = document.getElementById('nav');
   const heroless = !document.querySelector('.hero');
+  // Asked for less movement: the hero video stands still.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach((v) => v.pause());
   let lastY = 0;
   function onScroll() {
     if (uCur || document.querySelector('.uMark')) uClearAll();
@@ -237,7 +239,7 @@ export function startSite({ staticNav = false } = {}) {
       if (!res.ok || !out.ok) throw new Error(out.error || '');
       msg.textContent = news ? 'Thank you. Our next article will land in your inbox.' : f.dataset.sent;
       f.reset();
-      if (!news) window.dispatchEvent(new CustomEvent('alh:lead', { detail: { interest: data.interest } }));
+      window.dispatchEvent(new CustomEvent('alh:sent', { detail: { form: news ? 'newsletter' : data.interest ? 'contact' : 'guide', interest: data.interest || '' } }));
     } catch (err) {
       msg.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'Something went wrong and your message was not sent. Please try again, or use the email address on this page.';
     }

@@ -1,25 +1,17 @@
 import { NextResponse } from 'next/server';
-import { clean, EMAIL_RE, FAILED, isBot, saveLead } from '../../../lib/leads';
+import { clean, FAILED, readForm, saveLead } from '../../../lib/leads';
 
 // Every site form lands here: the contact forms, the company quote form and
 // the blog's guide request. Stored in Sanity and mailed to us.
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-    if (!body || typeof body !== 'object') throw new Error();
-  } catch {
-    return NextResponse.json({ ok: false, error: 'Invalid request.' }, { status: 400 });
-  }
-  if (isBot(body)) return NextResponse.json({ ok: true });
-
-  const email = clean(body.email, 200);
-  if (!EMAIL_RE.test(email)) {
-    return NextResponse.json({ ok: false, error: 'Please enter a valid email address.' }, { status: 422 });
-  }
-
+  const form = await readForm(request);
+  if (form instanceof NextResponse) return form;
+  const { body, email } = form;
   // Blog guide request: no interest field, but household, intent and moving date.
   const isGuide = !('interest' in body);
+  if (!isGuide && body.privacy !== 'yes') {
+    return NextResponse.json({ ok: false, error: 'Please agree to the privacy policy so we may answer you.' }, { status: 422 });
+  }
   const extra = [
     ['Name and role', body.nameRole], ['Employees relocating per year', body.volume],
     ['Household', body.household], ['Wants to', body.intent], ['Moving', body.moving], ['Notes', body.notes],
@@ -36,6 +28,7 @@ export async function POST(request: Request) {
     company: clean(body.company, 200),
     audience: clean(body.audience, 200),
     newsletter: body.newsletter === true,
+    source: clean(body.source, 100),
     page: clean(body.page, 200),
   });
   return ok ? NextResponse.json({ ok: true }) : NextResponse.json({ ok: false, error: FAILED }, { status: 503 });

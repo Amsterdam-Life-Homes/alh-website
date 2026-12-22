@@ -17,6 +17,7 @@ export const lead = defineType({
     defineField({ name: 'company', title: 'Company', type: 'string' }),
     defineField({ name: 'audience', title: 'Guide audience', type: 'string' }),
     defineField({ name: 'newsletter', title: 'Wants the newsletter', type: 'boolean' }),
+    defineField({ name: 'source', title: 'Found us via', type: 'string' }),
     defineField({ name: 'page', title: 'Submitted from', type: 'string' }),
     defineField({ name: 'submittedAt', title: 'Submitted at', type: 'datetime' }),
   ],
