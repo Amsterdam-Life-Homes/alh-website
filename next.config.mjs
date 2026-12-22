@@ -6,7 +6,6 @@ const OLD_CHAPTERS = 'eat-and-drinks|finance|immigration|life-and-culture|need-t
 const nextConfig = {
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: 'picsum.photos' },
       { protocol: 'https', hostname: 'cdn.sanity.io' },
     ],
   },

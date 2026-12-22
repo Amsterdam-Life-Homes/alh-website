@@ -21,6 +21,7 @@ export interface ArticleListItem {
   sectionHero: boolean;
   imageUrl: string;
   imageAlt: string;
+  noIndex?: boolean;
 }
 
 export interface Faq {
@@ -38,7 +39,7 @@ export interface Article {
   readMinutes: number;
   /** Pins the article as the big feature card of its chapter block. */
   sectionHero: boolean;
-  /** Resolved hero image URL (Sanity CDN or picsum placeholder). */
+  /** Hero image URL on the Sanity CDN, empty when the article has none. */
   imageUrl: string;
   imageAlt: string;
   /** Portable Text body. May be empty for list-only sample items. */

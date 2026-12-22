@@ -20,7 +20,7 @@ const tNE = (t: Any) => { const w = String(t || '').trim().split(' '); const las
 const klbl = (t: Any) => (t ? '<span class="lbl">' + esc(t) + '</span>' : '');
 const ktag = (t: Any, dot?: boolean) => '<span class="ktag">' + (dot === false ? '' : '<i></i>') + esc(t) + '</span>';
 // reveal text: words light up as you scroll, the first one is always lit
-const krev = (str: Any, tag: string, cls?: string) => {
+export const krev = (str: Any, tag: string, cls?: string) => {
   const words = String(str || '').split(/\s+/).filter(Boolean);
   return '<' + tag + ' class="kh ' + (cls || 'kXL') + ' krev">' + words.map((w: Any, i: number) => '<span class="w' + (i === 0 ? ' on' : '') + '">' + esc(w) + '</span>').join(' ') + '</' + tag + '>';
 };
@@ -242,6 +242,9 @@ export function heroHTML(h: Any) {
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
     '</div></div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
 }
+
+// Inner HTML of one section, for pages that build their own <section> (the guide).
+export const sectionInner = (s: Any, page = 'blog') => (K[s.type] || K.custom)(s, { page, light: true });
 
 export function sectionsHTML(sections: Any[], page: string, portfolio: boolean) {
   const ctx: Ctx = { page, light: true };

@@ -3,7 +3,6 @@ import { client } from './client';
 import { urlForImage } from './image';
 import type { Article, ArticleListItem, Category } from '../../lib/types';
 import { normalizeCategory } from '../../lib/sections';
-import { sampleArticles } from '../../lib/sampleData';
 
 const ARTICLE_PROJECTION = `{
   _id,
@@ -28,9 +27,6 @@ const ARTICLE_PROJECTION = `{
   "relatedSlugs": related[]->slug.current
 }`;
 
-const ALL_ARTICLES_QUERY = `*[_type == "article" && defined(slug.current)]
-  | order(_createdAt desc) ${ARTICLE_PROJECTION}`;
-
 // Card-level fields only. The index hands the whole list to a client component
 // and Next serializes those props into the HTML, so every field here is paid
 // for 116 times per page load.
@@ -43,7 +39,8 @@ const LIST_PROJECTION = `{
   categories,
   readMinutes,
   sectionHero,
-  heroImage
+  heroImage,
+  noIndex
 }`;
 
 const ARTICLE_LIST_QUERY = `*[_type == "article" && defined(slug.current)]
@@ -78,9 +75,7 @@ interface RawDoc {
 
 function mapDoc(doc: RawDoc): Article {
   const built = urlForImage(doc.heroImage as never);
-  const imageUrl = built
-    ? built.width(1200).height(800).url()
-    : `https://picsum.photos/seed/${doc.slug}/1200/800`;
+  const imageUrl = built ? built.width(1200).height(800).url() : '';
   const ogBuilt = doc.ogImage ? urlForImage(doc.ogImage as never) : null;
   return {
     _id: doc._id,
@@ -118,67 +113,28 @@ function toListItem(doc: RawDoc): ArticleListItem {
     categories: doc.categories ? [...new Set(doc.categories.map(normalizeCategory))] : undefined,
     readMinutes: doc.readMinutes,
     sectionHero: Boolean(doc.sectionHero),
-    imageUrl: built ? built.width(1200).height(800).url() : `https://picsum.photos/seed/${doc.slug}/1200/800`,
+    imageUrl: built ? built.width(1200).height(800).url() : '',
     imageAlt: doc.heroImage?.alt ?? doc.title,
+    noIndex: doc.noIndex,
   };
 }
 
-/** The slim article list for the index and related rails. Same fallback rules. */
-export async function getArticleList(): Promise<ArticleListItem[]> {
-  if (!client) return sampleArticles.map(toSampleListItem);
-  try {
-    const docs = await client.fetch<RawDoc[]>(ARTICLE_LIST_QUERY);
-    if (!docs || docs.length === 0) return sampleArticles.map(toSampleListItem);
-    return docs.map(toListItem);
-  } catch {
-    return sampleArticles.map(toSampleListItem);
-  }
-}
-const toSampleListItem = (a: Article): ArticleListItem => ({
-  _id: a._id,
-  title: a.title,
-  dek: a.dek,
-  slug: a.slug,
-  category: a.category,
-  categories: a.categories,
-  readMinutes: a.readMinutes,
-  sectionHero: a.sectionHero,
-  imageUrl: a.imageUrl,
-  imageAlt: a.imageAlt,
-});
+// A failed request throws on purpose: Next.js then keeps serving the last good
+// version of the page instead of replacing it with an empty one.
 
-// All articles. Falls back to the built-in sample content when Sanity is not
-// configured or has no documents yet, so the designed page always renders.
-export async function getAllArticles(): Promise<Article[]> {
-  if (!client) return sampleArticles;
-  try {
-    const docs = await client.fetch<RawDoc[]>(ALL_ARTICLES_QUERY);
-    if (!docs || docs.length === 0) return sampleArticles;
-    return docs.map(mapDoc);
-  } catch {
-    return sampleArticles;
-  }
+/** The slim article list for the index and related rails. */
+export async function getArticleList(): Promise<ArticleListItem[]> {
+  if (!client) return [];
+  return (await client.fetch<RawDoc[]>(ARTICLE_LIST_QUERY)).map(toListItem);
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
-  if (!client) return sampleArticles.find((a) => a.slug === slug) ?? null;
-  try {
-    const doc = await client.fetch<RawDoc | null>(ARTICLE_BY_SLUG_QUERY, { slug });
-    if (!doc) return sampleArticles.find((a) => a.slug === slug) ?? null;
-    return mapDoc(doc);
-  } catch {
-    return sampleArticles.find((a) => a.slug === slug) ?? null;
-  }
+  if (!client) return null;
+  const doc = await client.fetch<RawDoc | null>(ARTICLE_BY_SLUG_QUERY, { slug });
+  return doc ? mapDoc(doc) : null;
 }
 
 export async function getAllSlugs(): Promise<string[]> {
-  const sampleSlugs = sampleArticles.map((a) => a.slug);
-  if (!client) return sampleSlugs;
-  try {
-    const slugs = await client.fetch<string[]>(SLUGS_QUERY);
-    if (!slugs || slugs.length === 0) return sampleSlugs;
-    return Array.from(new Set([...slugs, ...sampleSlugs]));
-  } catch {
-    return sampleSlugs;
-  }
+  if (!client) return [];
+  return client.fetch<string[]>(SLUGS_QUERY);
 }
