@@ -222,7 +222,7 @@ div.noLabels .lbl { display: none !important; }
 .kXL { font-size: clamp(34px, 3.5vw, 52px); line-height: 1.2; }
 .kL { font-size: clamp(34px, 4.2vw, 64px); line-height: 1.04; letter-spacing: -0.02em; }
 .kM { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.2; }
-.krev .w { color: var(--k-dim); transition: color .35s ease; }
+.krev .w { color: var(--k-wait, var(--k-dim)); transition: color .35s ease; }
 .krev .w.on { color: var(--k-fg); }
 .kdek { font-size: 16px; line-height: 1.6; color: var(--k-body); max-width: 46ch; }
 .kdek.center, .kcenter { text-align: center; margin-inline: auto; }
@@ -476,7 +476,7 @@ div.kShell .ctapop { background: var(--k-bg); border: 1px solid var(--k-line); b
 .kgrid.n3 .kname { font-size: 22px; }
 .kstag .kpr { max-width: 42ch; }
 @media (max-width: 900px) { .kgrid.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.v-kobul, div.kLight { --k-bg: #fdfcf9; --k-fg: #141414; --k-body: rgba(20,20,20,.8); --k-dim: rgba(20,20,20,.4); --k-line: rgba(20,20,20,.11); }
+.v-kobul, div.kLight { --k-bg: #fdfcf9; --k-fg: #141414; --k-body: rgba(20,20,20,.8); --k-dim: rgba(20,20,20,.61); --k-wait: rgba(20,20,20,.4); --k-line: rgba(20,20,20,.11); }
 .v-kobul { background: var(--k-bg); }
 :where(.alh) main > .v-kobul:nth-child(even) { background: #f6f3ee; }
 .v-kobul + .v-kobul { border-top: 0; }
@@ -515,7 +515,7 @@ div.kShell .ctapop { background: var(--k-bg); border: 1px solid var(--k-line); b
 .kzig2 > .kgtile { grid-column: 8 / span 4; margin-top: 60px; min-height: 340px; }
 .ksplitL { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; align-items: center; }
 .ktwo { grid-column: 1 / -1; font-size: clamp(48px, 5.4vw, 84px); line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 90px; }
-.ktwo span { color: var(--k-dim); }
+.ktwo span { color: rgba(20, 20, 20, .5); }
 .ksplitL .kfig { grid-column: 2 / span 6; width: 100%; margin: 0; }
 .ksplitL .kfig img { aspect-ratio: 1 / 1; }
 .ksplitL .ktxt { grid-column: 9 / span 4; padding-top: 140px; }
@@ -755,7 +755,7 @@ html:has(.alhPage) body { background: #fff; }
 .kchk input[type='checkbox'] { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #1d1d23; }
 .kchk label { font-size: 14px !important; line-height: 1.45; letter-spacing: 0 !important; text-transform: none !important; margin: 0 !important; color: inherit; }
 .kchk a, .legal a { text-decoration: underline; text-underline-offset: 3px; }
-.khelp { font-size: 13px; line-height: 1.45; opacity: .7; margin-top: 8px; }
+.khelp { font-size: 13px; line-height: 1.45; opacity: .85; margin-top: 8px; }
 .sent { grid-column: 1 / -1; font-size: 16px; line-height: 1.5; margin-top: 14px; }
 .sent:empty { display: none; }
 .kfNews .sent { font-size: 14px; }
@@ -769,3 +769,23 @@ html:has(.alhPage) body { background: #fff; }
 .blogNav .knav { position: fixed; height: 64px; transform: translateY(var(--navoff, 0)) !important; transition: none; }
 /* phone: menu icon on the right edge */
 @media (max-width: 1100px) { div.kLight.kShell .knav { grid-template-columns: 1fr auto; } }
+.kguideGo { margin-top: 44px; }
+
+/* ---- skip link and cookie question ---- */
+.skip { position: fixed; left: 12px; top: 12px; z-index: 200; padding: 12px 18px; background: var(--k-fg); color: var(--k-bg); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.ck { position: fixed; right: 20px; bottom: 20px; z-index: 120; max-width: 420px; padding: 20px 22px; background: var(--k-bg); color: var(--k-fg); border: 1px solid var(--k-line); box-shadow: 0 18px 50px rgba(20, 20, 20, .12); font-size: 15px; line-height: 1.5; }
+.ck a { text-decoration: underline; text-underline-offset: 3px; }
+.ck div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.ck button { min-height: 44px; padding: 8px 12px; background: transparent; color: inherit; border: 1px solid var(--k-fg); font: inherit; cursor: pointer; }
+.ck button:hover { background: var(--k-fg); color: var(--k-bg); }
+.ckOpen { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-align: left; }
+body:has(.ck) .ctapop { display: none !important; }
+@media (max-width: 600px) { .ck { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+.klogos .win:hover .trk { animation-play-state: paused; }
+.burger { padding: 17px 9px; margin: -11px -7px -11px 0; }
+.kfld :focus-visible, .fEmail:focus-visible { box-shadow: 0 2px 0 var(--u); }
+.kfBottom a.kmono, .ckOpen { padding: 4px 0; }
+/* the size in the HTML only reserves space, the design decides the real one */
+:where(.alh) :where(img) { height: auto; }
+.kddBtn:focus-visible { outline: 2px solid var(--u); outline-offset: 5px; }
