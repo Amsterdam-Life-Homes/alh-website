@@ -81,7 +81,7 @@ K.photos = (s: Any, ctx: Ctx) => {
 
 K.guide = (s: Any, ctx: Ctx) => {
   const l = s.link || { label: 'Read our Amsterdam guide', href: '/blog' };
-  if (ctx && ctx.light) return '<div class="kwrap kguideL"><div>' + kmono(s.label || 'Our Amsterdam guide') + kh(s.title, 'h2', 'kL') + '<p class="kdek">' + esc(s.dek) + '</p></div>' + kgo(l) + '</div>' +
+  if (ctx && ctx.light) return '<div class="kwrap kguideL"><div>' + kmono(s.label || 'Our Amsterdam guide') + kh(s.title, 'h2', 'kL') + '<p class="kdek">' + esc(s.dek) + '</p></div>' + kgo({ label: 'Read all articles', href: l.href }) + '</div>' +
     (s.items ? '<div class="kwrap kguideGo"><div class="kgLines">' + s.items.map((it: Any) => a(it.href, '<span class="kname">' + tNE(it.caption) + '</span>', 'kgLine')).join('') + '</div></div>' : '');
   return '<div class="kwrap kguide">' + kmono(s.label || 'Our Amsterdam guide') + '<p class="kcenter big">' + esc(s.title) + '</p><p class="kdek center">' + esc(s.dek) + '</p>' +
     '<div class="kright">' + kgo(l) + '</div></div>';
