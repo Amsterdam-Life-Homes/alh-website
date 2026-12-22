@@ -1,0 +1,2277 @@
+{
+  "pages": {
+    "home": {
+      "path": "/",
+      "metaTitle": "Expat Housing Amsterdam | Amsterdam Life Homes",
+      "metaDescription": "Fellow expats helping you rent, buy, or let your Amsterdam home. We have been in your shoes and treat every client like we would want to be treated.",
+      "popupTitle": "Let's talk.",
+      "popupFormHref": "/contact#contact",
+      "hero": {
+        "h1": "We help fellow expats rent, let, and buy their home in Amsterdam",
+        "h1Lines": [
+          "We help fellow expats",
+          "rent, let, and buy their home",
+          "in Amsterdam"
+        ],
+        "buttons": [
+          {
+            "label": "Schedule a free video call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          }
+        ],
+        "media": {
+          "type": "video",
+          "src": "/home/hero.mp4",
+          "poster": "/home/hero.webp"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Expats housed"
+          ],
+          [
+            "{{years}} yrs",
+            "Of experience"
+          ],
+          [
+            "{{referrals}}",
+            "From referrals"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "type": "statement",
+          "title": "Amsterdam's boutique housing agency, run by local expats.",
+          "dek": "We have been in your shoes, know what you are looking for, and simply treat you the way we want to be treated."
+        },
+        {
+          "type": "split",
+          "label": "About us",
+          "title": "Foreigners ourselves.",
+          "paras": [
+            "We get it. New country, new rules, new everything. When we moved to Amsterdam, finding a home felt like a full time job we were not qualified for. {{YearsWord}} years on, we have helped over 250 people through the same process. Not because we learned it from a textbook, but because we lived it.",
+            "We are a boutique agency and that is intentional. Every client works directly with us. We know Amsterdam's neighbourhoods, its landlords, its contracts, and the unwritten rules that make all the difference. We handle everything so you can focus on the move itself."
+          ],
+          "link": {
+            "label": "More about us",
+            "href": "/about"
+          },
+          "img": "/home/about.webp",
+          "alt": "The Amsterdam Life Homes founders on the stoop of an Amsterdam canal house",
+          "imageSide": "right"
+        },
+        {
+          "type": "services",
+          "itemLinkLabel": "Learn more",
+          "items": [
+            {
+              "n": "01",
+              "name": "Buying in Amsterdam",
+              "promise": "Buying as an expat is complex. We represent only you, never the seller, and we guide you through every step.",
+              "href": "/buying"
+            },
+            {
+              "n": "02",
+              "name": "Renting in Amsterdam",
+              "promise": "Properties go within hours. We get ahead of the market for you, whether you are still abroad or already here.",
+              "href": "/renting"
+            },
+            {
+              "n": "03",
+              "name": "Letting your property",
+              "promise": "We match the right tenant to the right property from the start, and protect your investment while they live there.",
+              "href": "/letting"
+            },
+            {
+              "n": "04",
+              "name": "Managing your property",
+              "promise": "Once your home is let, we look after it: the tenants, repairs, maintenance and check-out. You get one contact and no surprises.",
+              "href": "/management"
+            },
+            {
+              "n": "05",
+              "name": "Relocating employees",
+              "promise": "We handle expat housing at scale for companies and relocation managers, with the same personal approach.",
+              "href": "/b2b"
+            }
+          ],
+          "title": "Our services"
+        },
+        {
+          "type": "photos",
+          "guideTile": true,
+          "items": [
+            {
+              "caption": "Top neighborhoods in Amsterdam for expats to live",
+              "href": "/blog/top-neighborhoods-in-amsterdam-for-expats-to-live"
+            },
+            {
+              "caption": "The best family-friendly neighborhoods in Amsterdam",
+              "href": "/blog/the-best-family-friendly-neighborhoods-in-amsterdam"
+            },
+            {
+              "caption": "Renting in Amsterdam without a BSN: the chicken-and-egg problem, solved",
+              "href": "/blog/renting-in-amsterdam-without-a-bsn-the-chicken-and-egg-problem-solved"
+            }
+          ],
+          "guide": {
+            "title": "Our Amsterdam guide",
+            "dek": "Anything you need to know when moving here",
+            "link": {
+              "label": "Our Amsterdam guide",
+              "href": "/blog"
+            },
+            "categoriesLabel": "Read about:",
+            "categories": [
+              "Immigration",
+              "Housing",
+              "Neighborhoods",
+              "Food & Drinks",
+              "Finance & Work",
+              "Life & Culture"
+            ]
+          }
+        },
+        {
+          "type": "listings",
+          "label": "Rented, let and bought",
+          "title": "Our property portfolio",
+          "dek": "A selection of the homes we found, let and helped buy for our clients.",
+          "cat": null,
+          "limit": 3,
+          "link": {
+            "label": "View all properties",
+            "href": "/properties"
+          }
+        },
+        {
+          "type": "reviews",
+          "label": "What our clients say",
+          "title": "Do not just take our word for it",
+          "dek": "The true measure of our work is what our clients say afterwards. {{referrals}} of our business comes from referrals.",
+          "link": {
+            "label": "Read all our reviews",
+            "href": "/reviews"
+          },
+          "who": [
+            "Melissa & Chad",
+            "Elora & Garrett",
+            "Jana Berzinger",
+            "Sally, Paul & Amy"
+          ],
+          "showTags": true,
+          "logosLabel": "Among others, our clients work at"
+        },
+        {
+          "type": "close",
+          "label": "Ready to start?",
+          "title": "It starts with a video call",
+          "dek": "Book a free 30 minute video call with us. Whether you are searching for a home, letting your property, buying, or relocating a team: you tell us what you need, we tell you how everything works and what you can expect.",
+          "primary": {
+            "label": "Schedule a free video call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          },
+          "fine": "Free. Takes 30 minutes. And will give you all the clarity you were looking for."
+        }
+      ]
+    },
+    "renting": {
+      "path": "/renting",
+      "metaTitle": "Rent a Home in Amsterdam as an Expat | Amsterdam Life Homes",
+      "metaDescription": "Amsterdam’s boutique housing agency, run by local expats. We search, view, and negotiate for you, until the keys are in your hand.",
+      "popupTitle": null,
+      "popupFormHref": "#contact",
+      "hero": {
+        "h1": "Looking for a rental home in Amsterdam? We will find it for you.",
+        "h1Lines": [
+          "Looking for a rental home",
+          "in Amsterdam?",
+          "We will find it for you."
+        ],
+        "sub": "We help fellow expats rent, let, and buy their home in Amsterdam.",
+        "subLines": [
+          "We help fellow expats",
+          "rent, let, and buy their home",
+          "in Amsterdam."
+        ],
+        "buttons": [],
+        "media": {
+          "type": "image",
+          "src": "/renting/hero-canal.jpg",
+          "alt": "Canal houses in Amsterdam daylight"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Expats housed"
+          ],
+          [
+            "{{searchShort}}",
+            "Average search"
+          ],
+          [
+            "{{years}} yrs",
+            "Of experience"
+          ],
+          [
+            "{{referrals}}",
+            "From referrals"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "type": "statement",
+          "label": "Renting in Amsterdam",
+          "title": "Amsterdam's boutique housing agency, run by local expats.",
+          "dek": "We have been in your shoes, we know what you are looking for, and we simply treat you the way we want to be treated. We search, view, and negotiate for you, until the keys are in your hand.",
+          "cta": {
+            "label": "Schedule a free video call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          }
+        },
+        {
+          "type": "cells",
+          "id": "gate",
+          "label": "Are you in the right place?",
+          "title": "Here is who we work with",
+          "dek": "We take a limited number of clients at a time so we can give everyone our full attention. If the below fits, we would love to hear from you.",
+          "cells": [
+            {
+              "label": "We can help you",
+              "title": "A focused search, with our full attention",
+              "lines": [
+                "Household income {{minIncome}} and up",
+                "Rental budget {{minRent}} and up",
+                "Singles, couples, and families",
+                "Rentals for 12 months or longer"
+              ]
+            },
+            {
+              "label": "Outside our scope",
+              "title": "Where we are not the right agency",
+              "lines": [
+                "Household income below {{minIncome}}",
+                "Rental budget below {{minRent}}",
+                "Students and guarantors",
+                "Short term rentals"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "duo",
+          "img": "/team/cofounder-stoop.webp",
+          "alt": "One of our founders on the steps of an Amsterdam house",
+          "img2": "/detail/flowers.webp",
+          "alt2": "Flowers in front of an Amsterdam house"
+        },
+        {
+          "type": "listings",
+          "label": "Recently rented",
+          "title": "Homes we found for our clients",
+          "dek": "Every one of these started with a video call.",
+          "cat": "rent",
+          "limit": 3,
+          "link": {
+            "label": "View all properties",
+            "href": "/properties-rent"
+          }
+        },
+        {
+          "type": "cells",
+          "label": "Abroad or already here",
+          "title": "We can help you, wherever you are right now",
+          "cells": [
+            {
+              "label": "Still abroad",
+              "title": "You are still in another country",
+              "paras": [
+                "About half of our clients contact us while they are still in another country. We understand how hard it is to trust someone you have never met with one of the biggest decisions of your move. That is exactly why we do a video call first, so you can see who you are working with. From there, we handle remote viewings, talk to landlords and agents on your behalf, and make sure your home is ready when you land. You do not need a Dutch bank account, a BSN, or any local documents to get started."
+              ],
+              "footnote": "No Dutch bank account, BSN, or local documents needed to start."
+            },
+            {
+              "label": "Already here",
+              "title": "You are already in Amsterdam",
+              "paras": [
+                "If you have already been to a few viewings on your own, you know how fast things move and how little information you actually get. We come to every single viewing with you, ask the questions you would not think of, and tell you honestly whether a place is worth it. You get someone next to you who has seen hundreds of apartments in this city and knows exactly what to look for."
+              ],
+              "footnote": "We attend in person, or by video if your schedule does not allow it."
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "id": "how",
+          "label": "How it works",
+          "title": "What you can expect",
+          "dek": "We are honest about the market and realistic about timelines. No utopias. Every step ends in something concrete.",
+          "steps": [
+            {
+              "n": "01",
+              "title": "Tell us about your situation",
+              "text": "Fill in the short form below. It takes about 2 minutes. Tell us when you are moving, what you are looking for, and what your budget is. That is all we need to get started.",
+              "link": {
+                "label": "Go to the form",
+                "href": "#contact"
+              }
+            },
+            {
+              "n": "02",
+              "title": "We have a free video call",
+              "text": "If your profile is a good fit, we schedule a free video intake call. We listen to what matters to you, your lifestyle, your daily routine, what you need from a home. Based on that, we recommend the neighbourhoods we think suit you best. We know this city inside out, and we use that to guide you. But we also tell you exactly what to expect. We are honest about the market, realistic about timelines, and clear about what is achievable. No utopias. Just a shared plan we both believe in.",
+              "note": "Free, 30 minutes, no commitment"
+            },
+            {
+              "n": "03",
+              "title": "We search and shortlist on your behalf",
+              "text": "Once we start, we set up a WhatsApp group where we communicate directly. You can ask us anything, not just about the search but about Amsterdam itself: neighbourhoods, restaurants, taxes, schools, traditions. Meanwhile, we monitor the market daily and tap our network of landlords and agents. When something matches your brief, we move fast. We come to every viewing with you, or do video viewings if you are still abroad. We handle all negotiations and take care of the paperwork. You are involved in every decision. We just make sure you have as little friction as possible.",
+              "note": "Average search: {{search}}"
+            },
+            {
+              "n": "04",
+              "title": "You get the keys. We stay in touch.",
+              "text": "Once we have found your home, we guide you through the contract review and signing. On move-in day, we hand you the keys and do a thorough check-in inspection, documenting the condition of the property so you are never held liable for anything that was there before you moved in. After that, we help you set up utilities, internet, health insurance (mandatory in the Netherlands), home and liability insurance, and a phone plan. We stay available for anything that comes up. Six months from now, you will wonder how you ever worried about this."
+            }
+          ]
+        },
+        {
+          "type": "fee",
+          "label": "What you pay",
+          "title": "Our fee",
+          "price": "{{rentFee}}",
+          "paras": [
+            "This includes everything: the search, viewings, negotiations, contract review, move-in inspection, and full support after you get the keys, utilities, internet, TV, home and liability insurance, health insurance, and a phone plan setup.",
+            "From the moment we start, our team personally searches for your home every day. But it is not just the search. It is {{yearsWord}} years of knowing which streets are quiet, which buildings have good landlords, and which neighbourhoods actually fit the way you live. That kind of knowledge does not show up on a listing."
+          ],
+          "quote": {
+            "text": "Most expats who search alone spend weeks or months, get frustrated and anxious, and still end up compromising. With us, you do not have to. We do the searching, the calling, the scheduling, and the negotiating. You just show up to the viewings or watch the video tours we send you and make the final call."
+          },
+          "cards": [
+            {
+              "label": "To get started",
+              "title": "Deposit",
+              "text": "After the intake call, once we both agree to work together and we have confirmed that all your documents are valid, you pay a deposit of {{retainer}}, and we start the search. It is a two-way commitment: you show you are serious, and we commit to not stopping until we have found you a home. The deposit is non-refundable, includes VAT, and goes directly toward your total fee."
+            },
+            {
+              "label": "When you sign",
+              "title": "Remaining balance",
+              "text": "When we have found your home and you sign the rental contract, the remaining fee becomes due. The full amount is paid before check-in. The {{retainer}} deposit is deducted from the total."
+            },
+            {
+              "label": "No home found?",
+              "title": "No further payment",
+              "text": "If we do not find you a home, you pay nothing beyond the deposit. We only earn our full fee when we deliver a result. In {{yearsWord}} years, every client who stayed with us found a home."
+            }
+          ],
+          "highlight": 1
+        },
+        {
+          "type": "reviews",
+          "label": "Google reviews",
+          "title": "Do not just take our word for it",
+          "dek": "The true measure of our work is what our clients say afterwards. {{referrals}} of our business comes from referrals.",
+          "link": {
+            "label": "Read all our reviews",
+            "href": "/reviews"
+          },
+          "who": [
+            "Sally, Paul & Amy",
+            "Melissa & Chad",
+            "Bene Gally"
+          ],
+          "showTags": true
+        },
+        {
+          "type": "faq",
+          "label": "FAQ",
+          "title": "Frequently asked questions",
+          "items": [
+            {
+              "q": "Do I need a Dutch bank account or BSN to get started?",
+              "a": "No. You do not need a Dutch bank account or a BSN (citizen service number) to sign a lease or to work with us. A simple wire transfer is enough to pay the deposit and the fee. We help many clients who are still abroad and do not yet have any Dutch documents."
+            },
+            {
+              "q": "How do I pay the deposit and the fee?",
+              "a": "By wire transfer. You can pay from any bank account in the world. We will send you an invoice with our bank details after the intake call, once we have agreed to work together."
+            },
+            {
+              "q": "How long does it usually take to find a home?",
+              "a": "On average, about three and a half weeks. Some searches are faster, some take longer. It depends on your budget, requirements, and the time of year. We will give you an honest estimate during the intake call."
+            },
+            {
+              "q": "What if I am still abroad?",
+              "a": "No problem at all. Most of our clients find and sign their home before they arrive in Amsterdam. We arrange remote viewings, handle everything with landlords and agents, and make sure your home is ready when you land."
+            },
+            {
+              "q": "What documents do I need?",
+              "a": "Typically you need a valid ID or passport, an employment contract or proof of income, and recent payslips. We will check all your documents before we start the search so there are no surprises later."
+            }
+          ],
+          "highlight": 3,
+          "img": "/team/dog.webp",
+          "alt": "Our dog on a blue bench in Amsterdam"
+        },
+        {
+          "type": "form",
+          "label": "Get in touch",
+          "title": "Your home in Amsterdam starts here",
+          "dek": "The sooner we know what you are looking for, the faster we can move when the right apartment comes up. Fill in the form and we will get back to you within {{replyWithin}}. If your profile is a good fit, we will have a video intake call in which you can ask all your questions and we will share everything you need to know to start the search.",
+          "contactLines": [
+            {
+              "value": "home@amsterdamlifehomes.com",
+              "href": "mailto:home@amsterdamlifehomes.com"
+            },
+            {
+              "value": "+31 6 1374 9944",
+              "href": "tel:+31613749944"
+            },
+            {
+              "value": "Mon to Fri, 9 to 5"
+            }
+          ],
+          "defaultInterest": "Renting",
+          "fields": [
+            {
+              "label": "I am interested in",
+              "name": "interest",
+              "type": "options",
+              "options": [
+                "Renting",
+                "Buying",
+                "Letting",
+                "Property management",
+                "For companies"
+              ]
+            },
+            {
+              "label": "First name",
+              "name": "firstName",
+              "type": "text",
+              "placeholder": "Your first name",
+              "required": true
+            },
+            {
+              "label": "Last name",
+              "name": "lastName",
+              "type": "text",
+              "placeholder": "Your last name"
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@email.com",
+              "required": true
+            },
+            {
+              "label": "Phone number",
+              "name": "phone",
+              "type": "text",
+              "placeholder": "+1 ..."
+            },
+            {
+              "label": "Maximum monthly rent I can pay",
+              "name": "budget",
+              "type": "text",
+              "placeholder": "{{minRent}} or more",
+              "help": "We can only help with rental budgets starting at {{minRent}}.",
+              "helpLink": {
+                "label": "See our requirements",
+                "href": "#gate"
+              }
+            },
+            {
+              "label": "A bit about yourself and what you are looking for",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Tell us about your move"
+            },
+            {
+              "label": "How did you find us?",
+              "name": "source",
+              "type": "options",
+              "optional": true,
+              "options": [
+                "Google",
+                "ChatGPT or another AI assistant",
+                "A friend or colleague",
+                "Our Amsterdam guide",
+                "Instagram, LinkedIn, TikTok or YouTube",
+                "Something else"
+              ]
+            },
+            {
+              "label": "Subscribe to our Amsterdam newsletter",
+              "name": "newsletter",
+              "type": "checkbox"
+            },
+            {
+              "label": "I agree to the privacy policy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Submit form",
+          "messages": {
+            "sending": "Sending...",
+            "sent": "Thank you. We will get back to you within {{replyWithin}}.",
+            "error": "Something went wrong. Please try again, or email us directly."
+          },
+          "id": "contact"
+        },
+        {
+          "type": "photos",
+          "label": "Services",
+          "title": "Explore our other services",
+          "items": [
+            {
+              "img": "/detail/planter.webp",
+              "alt": "Planter on a stone Amsterdam stoop",
+              "caption": "Thinking about buying instead?",
+              "href": "/buying"
+            },
+            {
+              "img": "/detail/red-door.webp",
+              "alt": "Red front door with climbing green",
+              "caption": "Looking to let your property?",
+              "href": "/letting"
+            },
+            {
+              "img": "/detail/lamps.webp",
+              "alt": "Dining table and pendant lamps in an Amsterdam apartment",
+              "caption": "Relocating employees to Amsterdam?",
+              "href": "/b2b"
+            }
+          ]
+        },
+        {
+          "type": "guide",
+          "label": "Learn about",
+          "title": "Our Amsterdam guide",
+          "dek": "Anything you need to know when moving here",
+          "link": {
+            "label": "Our Amsterdam guide",
+            "href": "/blog"
+          },
+          "categoriesLabel": "Read about:",
+          "categories": [
+            "Immigration",
+            "Housing",
+            "Neighborhoods",
+            "Food & Drinks",
+            "Finance & Work",
+            "Life & Culture"
+          ],
+          "items": [
+            {
+              "caption": "Rent control in Amsterdam: what you can be charged",
+              "href": "/blog/a-complete-guide-to-understanding-amsterdam-s-rent-control-laws"
+            },
+            {
+              "caption": "What housing in Amsterdam costs",
+              "href": "/blog/amsterdam-housing-expenses-a-comprehensive-guide"
+            },
+            {
+              "caption": "Renting without a BSN",
+              "href": "/blog/renting-in-amsterdam-without-a-bsn-the-chicken-and-egg-problem-solved"
+            }
+          ]
+        }
+      ]
+    },
+    "buying": {
+      "path": "/buying",
+      "metaTitle": "Buying Agent Amsterdam for Expats | Amsterdam Life Homes",
+      "metaDescription": "Buying a home in Amsterdam as an expat? We search, value, and bid for you, and guide you through the contract and notary in plain English.",
+      "popupTitle": null,
+      "popupFormHref": "#contact",
+      "hero": {
+        "h1": "Buying a home in Amsterdam? We bid smarter.",
+        "h1Lines": [
+          "Buying a home in Amsterdam?",
+          "We bid smarter."
+        ],
+        "sub": "We are foreigners ourselves and have helped expats find their homes here for over {{yearsWord}} years. We know the ins and outs and guide you every step.",
+        "subLines": [
+          "We are foreigners ourselves and have helped expats",
+          "find their homes here for over {{yearsWord}} years.",
+          "We know the ins and outs and guide you every step."
+        ],
+        "buttons": [],
+        "media": {
+          "type": "image",
+          "src": "/buying/hero.webp",
+          "alt": "A warm Amsterdam apartment living room"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Expats housed"
+          ],
+          [
+            "{{searchShort}}",
+            "Average search"
+          ],
+          [
+            "{{years}} yrs",
+            "Of experience"
+          ],
+          [
+            "{{referrals}}",
+            "From referrals"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "type": "prose",
+          "label": "Why a buying agent",
+          "title": "Every bid you make competes with someone who has local knowledge. We make that someone yours.",
+          "paras": [
+            "Amsterdam’s market moves fast, top properties go in days, and the winning bid is rarely just the highest number. Conditions, timing, and knowing what a street is really worth decide more than money.",
+            "A buying agent levels the field: we find homes before you would, tell you honestly what a place is worth, and build a bid strategy that fits your budget instead of your fear of missing out. You stay in control of every decision; we make sure it is an informed one."
+          ]
+        },
+        {
+          "type": "duo",
+          "img": "/team/founder-window.webp",
+          "alt": "One of our founders in front of a tall Amsterdam window",
+          "img2": "/detail/front-door.webp",
+          "alt2": "Black front door of an Amsterdam house",
+          "tall": true
+        },
+        {
+          "type": "cells",
+          "label": "What you get",
+          "title": "A partner, not a portal",
+          "cells": [
+            {
+              "title": "In-depth Knowledge",
+              "paras": [
+                "We’re deeply familiar with Amsterdam’s unique market trends. Our knowledge keeps you informed on the best options, ensuring you’re always one step ahead in your home search."
+              ]
+            },
+            {
+              "title": "Dedicated assistance",
+              "paras": [
+                "We’re more than just agents, we’re your partners in this journey. From start to finish, we’re here for you, offering personalized support that builds a trusting relationship for the long term."
+              ]
+            },
+            {
+              "title": "Managing your expectations",
+              "paras": [
+                "Your peace of mind matters to us. Transparency is key in every interaction. We keep you informed at every stage with honest, timely updates, allowing you to focus on the excitement of finding your new home."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "label": "The buying process",
+          "title": "Six steps from intake to keys",
+          "steps": [
+            {
+              "n": "01",
+              "title": "Intake call",
+              "text": "Free, thirty minutes: your budget, wishes, and honest advice on what is realistic."
+            },
+            {
+              "n": "02",
+              "title": "Search and viewings",
+              "text": "We monitor the market daily and view with you, or for you with a video tour."
+            },
+            {
+              "n": "03",
+              "title": "Value and strategy",
+              "text": "We assess what the home is actually worth and design your bid: price, conditions, timing."
+            },
+            {
+              "n": "04",
+              "title": "The bid",
+              "text": "We negotiate for you. If it is not worth it, we tell you to walk away."
+            },
+            {
+              "n": "05",
+              "title": "Contract and notary",
+              "text": "We review the purchase contract, arrange the valuation, and guide you through the notary process in plain English."
+            },
+            {
+              "n": "06",
+              "title": "Keys and beyond",
+              "text": "Transfer inspection, key handover, and help with everything that comes after."
+            }
+          ]
+        },
+        {
+          "type": "listings",
+          "label": "Recently bought",
+          "title": "Homes we bought for our clients",
+          "dek": "We searched, valued, and bid for each of them.",
+          "cat": "buy",
+          "limit": 3,
+          "link": {
+            "label": "View all properties",
+            "href": "/properties-buy"
+          }
+        },
+        {
+          "type": "table",
+          "label": "Costs explained",
+          "title": "What buying actually costs",
+          "head": [],
+          "rows": [
+            [
+              "Transfer tax",
+              "2% of the purchase price for owner-occupants"
+            ],
+            [
+              "Notary",
+              "Contract and deed handling, typically a fixed quote"
+            ],
+            [
+              "Valuation",
+              "Required for your mortgage"
+            ],
+            [
+              "Mortgage advice",
+              "Fee depends on your advisor"
+            ],
+            [
+              "Our fee",
+              "Discussed openly in the intake call, no surprises"
+            ]
+          ],
+          "foot": "Together these are the \"kosten koper\" you see in listings. We walk you through the exact numbers for your situation before you commit to anything."
+        },
+        {
+          "type": "reviews",
+          "label": "Google reviews",
+          "title": "Don't just take our word for it",
+          "dek": "We believe that the true measure of our success lies in the satisfaction of our clients. {{referrals}} of our business comes from referrals.",
+          "link": {
+            "label": "Read all our reviews",
+            "href": "/reviews"
+          },
+          "who": [
+            "Olejsa Allen",
+            "Ilaria Francolini",
+            "Alex MacDonald"
+          ],
+          "showTags": false
+        },
+        {
+          "type": "faq",
+          "label": "FAQ",
+          "title": "Frequently asked questions",
+          "items": [
+            {
+              "q": "Can I buy a home in the Netherlands as a foreigner?",
+              "a": "Yes. There are no nationality restrictions on buying Dutch property. Financing is where your situation matters, and we help you navigate that."
+            },
+            {
+              "q": "How much can I borrow as an expat?",
+              "a": "Dutch lenders generally finance up to 100% of the appraised value of the home; the rest, including the buyer costs, comes from your own means. An independent mortgage advisor confirms your exact number; we can introduce you to advisors who work with expats."
+            },
+            {
+              "q": "What is \"kosten koper\"?",
+              "a": "The buyer costs on top of the purchase price: transfer tax (2% for owner-occupants), notary, valuation, and advice fees. We walk you through the exact numbers for your situation before you bid."
+            },
+            {
+              "q": "Do I really need to overbid?",
+              "a": "Often, but not always, and never blindly. We assess what a home is actually worth and build a bid strategy around value, conditions, and timing, not panic."
+            },
+            {
+              "q": "How long does buying take?",
+              "a": "From first viewing to keys is typically a few months, driven by the search and the notary timeline. We keep every step moving and you always know what comes next."
+            },
+            {
+              "q": "What does a buying agent cost?",
+              "a": "We discuss our fee openly in the free intake call, before you commit to anything. No surprises."
+            }
+          ]
+        },
+        {
+          "type": "photos",
+          "label": "Services",
+          "title": "Explore our other services",
+          "items": [
+            {
+              "img": "/detail/palm.webp",
+              "alt": "Tall window with a palm in an Amsterdam living room",
+              "caption": "Looking for a rental home?",
+              "href": "/renting"
+            },
+            {
+              "img": "/detail/red-door.webp",
+              "alt": "Red front door with climbing green",
+              "caption": "Looking to let your property?",
+              "href": "/letting"
+            },
+            {
+              "img": "/detail/lamps.webp",
+              "alt": "Dining table and pendant lamps in an Amsterdam apartment",
+              "caption": "Relocating employees to Amsterdam?",
+              "href": "/b2b"
+            }
+          ]
+        },
+        {
+          "type": "guide",
+          "label": "Learn about",
+          "title": "Our Amsterdam guide",
+          "dek": "Anything you need to know when moving here",
+          "link": {
+            "label": "Our Amsterdam guide",
+            "href": "/blog"
+          },
+          "categoriesLabel": "Read about:",
+          "categories": [
+            "Immigration",
+            "Housing",
+            "Neighborhoods",
+            "Food & Drinks",
+            "Finance & Work",
+            "Life & Culture"
+          ],
+          "items": [
+            {
+              "caption": "Dutch mortgages, explained",
+              "href": "/blog/understanding-dutch-mortgages-a-complete-guide"
+            },
+            {
+              "caption": "Foundation risk in appraisal reports",
+              "href": "/blog/foundation-risk-in-amsterdam-appraisal-reports"
+            },
+            {
+              "caption": "Renting or buying in Amsterdam",
+              "href": "/blog/renting-vs-buying-in-amsterdam-a-comprehensive-guide"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "label": "Get in touch",
+          "title": "Thinking about buying?",
+          "dek": "Book a free call. We will tell you honestly whether buying makes sense for your situation, and what your budget gets you in this market. Fill in the form and we will get back to you within {{replyWithin}}.",
+          "contactLines": [
+            {
+              "value": "home@amsterdamlifehomes.com",
+              "href": "mailto:home@amsterdamlifehomes.com"
+            },
+            {
+              "value": "+31 6 1374 9944",
+              "href": "tel:+31613749944"
+            },
+            {
+              "value": "Mon - Fri: 9 AM - 5 PM"
+            }
+          ],
+          "defaultInterest": "Buying",
+          "fields": [
+            {
+              "label": "I am interested in",
+              "name": "interest",
+              "type": "options",
+              "options": [
+                "Renting",
+                "Buying",
+                "Letting",
+                "Property management",
+                "For companies"
+              ]
+            },
+            {
+              "label": "First name",
+              "name": "firstName",
+              "type": "text",
+              "placeholder": "Your first name",
+              "required": true
+            },
+            {
+              "label": "Last name",
+              "name": "lastName",
+              "type": "text",
+              "placeholder": "Your last name"
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@email.com",
+              "required": true
+            },
+            {
+              "label": "Phone number",
+              "name": "phone",
+              "type": "text",
+              "placeholder": "+1 ..."
+            },
+            {
+              "label": "Budget for your home",
+              "name": "budget",
+              "type": "text",
+              "placeholder": "€...",
+              "helpLink": {
+                "label": "See our requirements",
+                "href": "/renting#gate"
+              }
+            },
+            {
+              "label": "A bit about yourself and what you are looking for",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Tell us about your move"
+            },
+            {
+              "label": "How did you find us?",
+              "name": "source",
+              "type": "options",
+              "optional": true,
+              "options": [
+                "Google",
+                "ChatGPT or another AI assistant",
+                "A friend or colleague",
+                "Our Amsterdam guide",
+                "Instagram, LinkedIn, TikTok or YouTube",
+                "Something else"
+              ]
+            },
+            {
+              "label": "Subscribe to our Amsterdam newsletter",
+              "name": "newsletter",
+              "type": "checkbox"
+            },
+            {
+              "label": "I agree to the privacy policy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Book a call about buying",
+          "messages": {
+            "sending": "Sending...",
+            "sent": "Thank you. We will get back to you within {{replyWithin}}.",
+            "error": "Something went wrong. Please try again, or email us directly."
+          },
+          "id": "contact"
+        }
+      ]
+    },
+    "letting": {
+      "path": "/letting",
+      "metaTitle": "Letting Agent Amsterdam | Amsterdam Life Homes",
+      "metaDescription": "We let and manage your Amsterdam property: listings, viewings, full tenant screening, and the contract. One clear fee, quoted before anything starts.",
+      "popupTitle": "Let's find your tenant.",
+      "popupFormHref": "#contact",
+      "hero": {
+        "h1": "Your property in good hands. And rented out.",
+        "h1Lines": [
+          "Your property in good hands.",
+          "And rented out."
+        ],
+        "sub": "We find the tenants, run the screening, and manage your home like it is our own. You collect the rent, we handle the rest.",
+        "subLines": [
+          "We find the tenants, run the screening,",
+          "and manage your home like it is our own.",
+          "You collect the rent, we handle the rest."
+        ],
+        "buttons": [],
+        "media": {
+          "type": "image",
+          "src": "/team/founder-door.webp",
+          "alt": "One of our founders in front of a red Amsterdam front door"
+        },
+        "stats": [
+          [
+            "{{years}} yrs",
+            "In the market"
+          ],
+          [
+            "{{homes}}",
+            "Placements made"
+          ],
+          [
+            "{{searchShort}}",
+            "Average to match"
+          ],
+          [
+            "{{referrals}}",
+            "From referrals"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "type": "cells",
+          "label": "What we do for landlords",
+          "title": "Everything between “I want to let it” and “it is let”",
+          "cells": [
+            {
+              "title": "Finding tenants",
+              "paras": [
+                "Finding trustworthy tenants isn’t easy, and vacancies can impact your income. We streamline the process, connecting you with renters who respect your property."
+              ]
+            },
+            {
+              "title": "Creating listings",
+              "paras": [
+                "We will make sure your property will be advertised on all important channels, we handle all aspects from well-composed photos to engaging descriptions. Let's make your property stand out!"
+              ]
+            },
+            {
+              "title": "Tenant screening",
+              "paras": [
+                "Choosing the right tenants makes all the difference. We carefully screen each applicant to ensure they’re a perfect match for your property. Our vetting process ensures your property is in good hands."
+              ]
+            },
+            {
+              "title": "Property management",
+              "paras": [
+                "Full-service management means you can rent your property with ease. We handle the logistics and ensure your property stays in top condition, providing a seamless experience for both you and your tenants."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listings",
+          "label": "Our listings",
+          "title": "Homes we let for our landlords",
+          "dek": "Available now, and recently rented out.",
+          "cat": "let",
+          "limit": 4,
+          "link": {
+            "label": "View all properties",
+            "href": "/properties-let"
+          }
+        },
+        {
+          "type": "cells",
+          "label": "Tenant screening",
+          "title": "Who we let into your home",
+          "dek": "Choosing the right tenants makes all the difference. Before anyone signs, we verify:",
+          "cells": [
+            {
+              "lines": [
+                "Income and employment, with documents, not promises",
+                "References from previous landlords",
+                "Complete rental history and background",
+                "A personal conversation. We rent to people we would rent to ourselves."
+              ],
+              "footnote": "Our vetting process ensures your property is in good hands."
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "label": "The letting process",
+          "title": "Five steps, one contact",
+          "steps": [
+            {
+              "n": "1",
+              "title": "Consultation call",
+              "text": "Free and thirty minutes. We discuss your property, expected rent, and what kind of tenancy you want."
+            },
+            {
+              "n": "2",
+              "title": "Listing and marketing",
+              "text": "Professional photos and an engaging description, advertised on all important channels."
+            },
+            {
+              "n": "3",
+              "title": "Viewings and screening",
+              "text": "We host the viewings and fully screen every serious applicant."
+            },
+            {
+              "n": "4",
+              "title": "Contract and check-in",
+              "text": "A solid rental contract and a documented check-in inspection."
+            },
+            {
+              "n": "5",
+              "title": "Ongoing management",
+              "note": "(optional)",
+              "text": "Full-service management: logistics handled, property kept in top condition."
+            }
+          ]
+        },
+        {
+          "type": "cells",
+          "id": "management",
+          "label": "Property management",
+          "title": "After the keys, we stay on",
+          "dek": "Optional, for landlords who want their home looked after while it is let. Your tenants call us, not you, and you hear from us when something needs your decision.",
+          "cells": [
+            {
+              "title": "Tenants and day-to-day",
+              "lines": [
+                "First point of contact for your tenants",
+                "Repairs and maintenance arranged with trusted local tradespeople",
+                "Regular check-ins, so small issues stay small"
+              ]
+            },
+            {
+              "title": "Contracts and paperwork",
+              "lines": [
+                "Contract renewals and extensions",
+                "A clear overview for you, whenever you ask"
+              ]
+            },
+            {
+              "title": "Check-in and check-out",
+              "lines": [
+                "Documented check-in with photos and inventory",
+                "Check-out inspection, documented against the check-in",
+                "Ready for the next tenant, if you want one"
+              ]
+            }
+          ],
+          "link": {
+            "label": "Talk to us about management",
+            "href": "#contact"
+          }
+        },
+        {
+          "type": "duo",
+          "img": "/team/cofounder-bench.webp",
+          "alt": "One of our founders on a bench in Amsterdam",
+          "img2": "/detail/kitchen.webp",
+          "alt2": "Kitchen corner with a brick wall",
+          "tall": true,
+          "flip": true
+        },
+        {
+          "type": "statement",
+          "title": "One clear fee. No surprises.",
+          "dek": "Every property is different, so we quote your fee in the consultation, before anything starts. It covers the listing, viewings, screening, and contract."
+        },
+        {
+          "type": "statement",
+          "label": "Both sides of the contract",
+          "title": "We treat your tenants well. It shows.",
+          "dek": "Happy tenants stay longer, pay on time, and take care of your home. Read what the tenants we place say about how we work.",
+          "cta": {
+            "label": "Read all our reviews",
+            "href": "/reviews"
+          }
+        },
+        {
+          "type": "faq",
+          "label": "FAQ",
+          "title": "Frequently asked questions",
+          "items": [
+            {
+              "q": "How do you screen tenants?",
+              "a": "We verify income and employment with documents, collect references from previous landlords, review rental history, and speak with every serious applicant personally. You approve the final candidate."
+            },
+            {
+              "q": "How long does it take to find a tenant?",
+              "a": "Our average match takes {{search}}. A realistic asking rent and good presentation, which we handle, are the biggest factors."
+            },
+            {
+              "q": "Do you also manage the property after move-in?",
+              "a": "Yes, optionally. Full-service management means we handle the logistics and keep your property in top condition, for you and your tenants."
+            },
+            {
+              "q": "What about Dutch rental law?",
+              "a": "We guide you through the legal landscape and make sure your contract and tenancy setup are in order before anyone signs."
+            },
+            {
+              "q": "Furnished or unfurnished, what should I offer?",
+              "a": "It depends on your property and target tenants. We advise you in the consultation on what rents best in your neighborhood and at what price."
+            },
+            {
+              "q": "What does it cost to let my property through you?",
+              "a": "Every property is different, so we quote one clear fee in the free consultation, before anything starts. It covers the listing, viewings, tenant screening, and the contract."
+            }
+          ]
+        },
+        {
+          "type": "photos",
+          "label": "Services",
+          "title": "Explore our other services",
+          "items": [
+            {
+              "img": "/detail/palm.webp",
+              "alt": "Tall window with a palm in an Amsterdam living room",
+              "caption": "Looking for a rental home?",
+              "href": "/renting"
+            },
+            {
+              "img": "/detail/planter.webp",
+              "alt": "Planter on a stone Amsterdam stoop",
+              "caption": "Thinking about buying instead?",
+              "href": "/buying"
+            },
+            {
+              "img": "/detail/lamps.webp",
+              "alt": "Dining table and pendant lamps in an Amsterdam apartment",
+              "caption": "Relocating employees to Amsterdam?",
+              "href": "/b2b"
+            }
+          ]
+        },
+        {
+          "type": "guide",
+          "label": "Learn about",
+          "title": "Our Amsterdam guide",
+          "dek": "Anything you need to know when moving here",
+          "link": {
+            "label": "Our Amsterdam guide",
+            "href": "/blog"
+          },
+          "categoriesLabel": "Read about:",
+          "categories": [
+            "Immigration",
+            "Housing",
+            "Neighborhoods",
+            "Food & Drinks",
+            "Finance & Work",
+            "Life & Culture"
+          ],
+          "items": [
+            {
+              "caption": "How yearly rent increases work",
+              "href": "/blog/yearly-rent-increases-in-the-netherlands-what-every-expat-should-know"
+            },
+            {
+              "caption": "Amsterdam rent control laws",
+              "href": "/blog/a-complete-guide-to-understanding-amsterdam-s-rent-control-laws"
+            },
+            {
+              "caption": "What renters pay in Amsterdam",
+              "href": "/blog/understanding-rental-costs-in-amsterdam-a-guide"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "label": "Get in touch",
+          "title": "Let's talk about your property",
+          "dek": "A free consultation call: your property, realistic rent, and how we would let it. No obligation. Fill in the form and we will get back to you within {{replyWithin}}.",
+          "contactLines": [
+            {
+              "value": "home@amsterdamlifehomes.com",
+              "href": "mailto:home@amsterdamlifehomes.com"
+            },
+            {
+              "value": "+31 6 1374 9944",
+              "href": "tel:+31613749944"
+            },
+            {
+              "value": "Mon - Fri: 9 AM - 5 PM"
+            }
+          ],
+          "defaultInterest": "Letting",
+          "fields": [
+            {
+              "label": "I am interested in",
+              "name": "interest",
+              "type": "options",
+              "options": [
+                "Renting",
+                "Buying",
+                "Letting",
+                "Property management",
+                "For companies"
+              ]
+            },
+            {
+              "label": "First name",
+              "name": "firstName",
+              "type": "text",
+              "placeholder": "Your first name",
+              "required": true
+            },
+            {
+              "label": "Last name",
+              "name": "lastName",
+              "type": "text",
+              "placeholder": "Your last name"
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@email.com",
+              "required": true
+            },
+            {
+              "label": "Phone number",
+              "name": "phone",
+              "type": "text",
+              "placeholder": "+1 ..."
+            },
+            {
+              "label": "A bit about yourself and what you are looking for",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Tell us about your move"
+            },
+            {
+              "label": "How did you find us?",
+              "name": "source",
+              "type": "options",
+              "optional": true,
+              "options": [
+                "Google",
+                "ChatGPT or another AI assistant",
+                "A friend or colleague",
+                "Our Amsterdam guide",
+                "Instagram, LinkedIn, TikTok or YouTube",
+                "Something else"
+              ]
+            },
+            {
+              "label": "Subscribe to our Amsterdam newsletter",
+              "name": "newsletter",
+              "type": "checkbox"
+            },
+            {
+              "label": "I agree to the privacy policy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Book a free landlord consultation",
+          "messages": {
+            "sending": "Sending...",
+            "sent": "Thank you. We will get back to you within {{replyWithin}}.",
+            "error": "Something went wrong. Please try again, or email us directly."
+          },
+          "id": "contact"
+        }
+      ]
+    },
+    "b2b": {
+      "path": "/b2b",
+      "metaTitle": "Corporate Housing for Expat Employees | Amsterdam Life Homes",
+      "metaDescription": "We house your expat employees in Amsterdam. One point of contact, {{search}} average placement, invoiced to the company. Request a corporate quote.",
+      "popupTitle": "Let's house your team.",
+      "popupFormHref": "#contact",
+      "hero": {
+        "h1": "Housing your expat employees in Amsterdam. Sorted.",
+        "h1Lines": [
+          "Housing your expat employees",
+          "in Amsterdam.",
+          "Sorted."
+        ],
+        "sub": "We search, view, negotiate, and settle your people into their new homes. One point of contact, {{search}} on average, zero time from your HR team.",
+        "subLines": [
+          "We search, view, negotiate, and settle your people",
+          "into their new homes. One point of contact,",
+          "{{search}} on average, zero time from your HR team."
+        ],
+        "buttons": [],
+        "media": {
+          "type": "image",
+          "src": "/b2b/hero.jpg",
+          "alt": "A team at work in a bright office"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Employees housed"
+          ],
+          [
+            "{{searchShort}}",
+            "Average placement"
+          ],
+          [
+            "{{years}} yrs",
+            "In the market"
+          ],
+          [
+            "1",
+            "Point of contact"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "type": "logos",
+          "label": "Trusted by teams at"
+        },
+        {
+          "type": "cells",
+          "label": "The difference",
+          "title": "What a placement costs your team",
+          "cells": [
+            {
+              "label": "Without us",
+              "lines": [
+                "Your employee spends their first weeks refreshing listing sites instead of settling in.",
+                "HR chases agents, viewings, and paperwork across time zones.",
+                "No escalation path when a deal falls through.",
+                "Two to three months of back-and-forth per placement."
+              ]
+            },
+            {
+              "label": "With us",
+              "lines": [
+                "One dedicated contact runs the entire search, end to end.",
+                "Your employee only shows up to curated viewings, or watches our video tours.",
+                "Contracts are reviewed and negotiated before anyone signs.",
+                "{{search}} average from kickoff to keys."
+              ]
+            }
+          ],
+          "highlight": 1
+        },
+        {
+          "type": "cells",
+          "label": "What we offer",
+          "title": "Everything between “they signed” and “they are settled”",
+          "cells": [
+            {
+              "label": "01",
+              "title": "Full housing search",
+              "paras": [
+                "Daily monitoring, viewings, negotiations, and paperwork for every employee, at every budget level."
+              ]
+            },
+            {
+              "label": "02",
+              "title": "Contract review",
+              "paras": [
+                "We flag issues, explain Dutch rental law in plain language, and make sure your employee signs with confidence."
+              ]
+            },
+            {
+              "label": "03",
+              "title": "Move-in onboarding",
+              "paras": [
+                "Utilities, internet, TV, insurances, and a phone plan, set up before day one at the office."
+              ]
+            },
+            {
+              "label": "04",
+              "title": "One dedicated contact",
+              "paras": [
+                "Same-day responses, no handoffs, one thread for HR from intake to move-in."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "label": "The process",
+          "title": "From intake to settled, in four steps",
+          "steps": [
+            {
+              "n": "1",
+              "title": "Corporate intake call",
+              "text": "Free, thirty minutes. We align on your setup, volumes, and timelines."
+            },
+            {
+              "n": "2",
+              "title": "Employee brief and kickoff",
+              "text": "We brief each employee personally. The search starts within 24 hours."
+            },
+            {
+              "n": "3",
+              "title": "Search, viewings, sign",
+              "text": "Daily search, guided viewings or video tours, negotiation, contract review. {{search}} on average."
+            },
+            {
+              "n": "4",
+              "title": "Settled and productive",
+              "text": "Move-in inspection and full onboarding, with a confirmation to HR when it is done."
+            }
+          ]
+        },
+        {
+          "type": "listings",
+          "label": "Recently rented",
+          "title": "Homes we found for our clients",
+          "dek": "Found for people relocating to Amsterdam for work.",
+          "cat": "rent",
+          "limit": 3,
+          "link": {
+            "label": "View all properties",
+            "href": "/properties-rent"
+          }
+        },
+        {
+          "type": "statement",
+          "title": "Boutique service. Enterprise reliability.",
+          "dek": "We are a small team by design, expats ourselves, with {{yearsWord}} years in this market. Your employees get a person, not a portal."
+        },
+        {
+          "type": "duo",
+          "img": "/team/together-red.webp",
+          "alt": "The two founders talking in front of a red Amsterdam facade",
+          "img2": "/detail/palm.webp",
+          "alt2": "Tall window with a palm in an Amsterdam living room"
+        },
+        {
+          "type": "table",
+          "label": "Pricing",
+          "title": "One fee per placement. Nothing hidden.",
+          "head": [],
+          "rows": [
+            [
+              "Per placement",
+              "{{rentFee}}"
+            ],
+            [
+              "Invoicing",
+              "To the company, 14-day payment terms"
+            ],
+            [
+              "Included",
+              "Search, viewings, negotiation, contract review, move-in onboarding"
+            ],
+            [
+              "No placement",
+              "No fee"
+            ],
+            [
+              "3+ placements per year",
+              "Volume arrangements, discussed in the intake"
+            ]
+          ]
+        },
+        {
+          "type": "reviews",
+          "label": "Google reviews",
+          "title": "Don't just take our word for it",
+          "dek": "We believe that the true measure of our success lies in the satisfaction of our clients. {{referrals}} of our business comes from referrals.",
+          "link": {
+            "label": "Read all our reviews",
+            "href": "/reviews"
+          },
+          "who": [
+            "Elora & Garrett",
+            "Sally, Paul & Amy",
+            "Melissa & Chad"
+          ],
+          "showTags": false
+        },
+        {
+          "type": "faq",
+          "label": "FAQ",
+          "title": "Frequently asked questions",
+          "items": [
+            {
+              "q": "What does Amsterdam Life Homes offer companies?",
+              "a": "A full housing service for your relocating employees: the search, viewings, negotiation, contract review, and move-in onboarding. HR gets one dedicated contact and a confirmation when each employee is settled."
+            },
+            {
+              "q": "Can you handle multiple employees at once?",
+              "a": "Yes. We regularly run parallel searches for teams. Each employee gets a personal brief and their own search; you keep a single point of contact for all of them."
+            },
+            {
+              "q": "What is the typical timeline?",
+              "a": "The search starts within 24 hours of an employee brief. From kickoff to a signed contract takes {{search}} on average."
+            },
+            {
+              "q": "How does pricing work for corporate clients?",
+              "a": "One month’s rent plus 21% VAT per placement, invoiced to the company on 14-day terms. If we do not place your employee, you pay no fee. For 3 or more placements per year we make volume arrangements."
+            },
+            {
+              "q": "Do employees get help with contracts?",
+              "a": "Yes, contract review is part of every placement. We flag issues, explain Dutch rental law in plain language, and negotiate terms before anyone signs."
+            },
+            {
+              "q": "Is there a dedicated account manager?",
+              "a": "Yes. Every company works with one dedicated contact with same-day responses. No handoffs, no ticket queues."
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "label": "Get a proposal",
+          "dark": true,
+          "title": "Let's take housing off your plate.",
+          "dek": "Tell us how many people you are relocating and we will send a tailored proposal within 24 hours.",
+          "points": [
+            "One dedicated contact for HR",
+            "{{search}} average placement",
+            "No placement, no fee"
+          ],
+          "fields": [
+            {
+              "label": "Company",
+              "name": "company",
+              "type": "text",
+              "placeholder": "Company name"
+            },
+            {
+              "label": "Your name and role",
+              "name": "nameRole",
+              "type": "text",
+              "placeholder": "Name, role"
+            },
+            {
+              "label": "Work email",
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@company.com",
+              "required": true
+            },
+            {
+              "label": "Employees relocating per year",
+              "name": "volume",
+              "type": "text",
+              "placeholder": "1, 3, 10..."
+            },
+            {
+              "label": "Anything we should know",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Timelines, budgets, locations"
+            },
+            {
+              "label": "How did you find us?",
+              "name": "source",
+              "type": "options",
+              "optional": true,
+              "options": [
+                "Google",
+                "ChatGPT or another AI assistant",
+                "A friend or colleague",
+                "Our Amsterdam guide",
+                "Instagram, LinkedIn, TikTok or YouTube",
+                "Something else"
+              ]
+            },
+            {
+              "label": "I agree to the privacy policy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Request a corporate quote",
+          "id": "contact",
+          "defaultInterest": "For companies",
+          "messages": {
+            "sent": "Thank you. We will get back to you within {{replyWithin}}."
+          }
+        },
+        {
+          "type": "photos",
+          "label": "Services",
+          "title": "Explore our other services",
+          "items": [
+            {
+              "img": "/detail/palm.webp",
+              "alt": "Tall window with a palm in an Amsterdam living room",
+              "caption": "Looking for a rental home?",
+              "href": "/renting"
+            },
+            {
+              "img": "/detail/planter.webp",
+              "alt": "Planter on a stone Amsterdam stoop",
+              "caption": "Thinking about buying instead?",
+              "href": "/buying"
+            },
+            {
+              "img": "/detail/red-door.webp",
+              "alt": "Red front door with climbing green",
+              "caption": "Looking to let your property?",
+              "href": "/letting"
+            }
+          ]
+        },
+        {
+          "type": "guide",
+          "label": "Learn about",
+          "title": "Our Amsterdam guide",
+          "dek": "Anything you need to know when moving here",
+          "link": {
+            "label": "Our Amsterdam guide",
+            "href": "/blog"
+          },
+          "categoriesLabel": "Read about:",
+          "categories": [
+            "Immigration",
+            "Housing",
+            "Neighborhoods",
+            "Food & Drinks",
+            "Finance & Work",
+            "Life & Culture"
+          ],
+          "items": [
+            {
+              "caption": "Registering with the municipality",
+              "href": "/blog/registering-with-the-municipality-of-amsterdam-a-step-by-step-guide"
+            },
+            {
+              "caption": "Opening a Dutch bank account",
+              "href": "/blog/how-to-open-a-dutch-bank-account-step-by-step-guide"
+            },
+            {
+              "caption": "International schools in Amsterdam",
+              "href": "/blog/top-schools-for-expats-in-amsterdam"
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "path": "/about",
+      "metaTitle": "About Us | Amsterdam Life Homes",
+      "metaDescription": "Amsterdam Life Homes is a boutique housing agency run by local expats. {{YearsWord}} years and {{homes}} successful searches in Amsterdam, with every client working with us personally.",
+      "popupTitle": "Let's talk.",
+      "popupFormHref": "/contact#contact",
+      "hero": null,
+      "sections": [
+        {
+          "type": "pagetitle",
+          "label": "About us",
+          "title": "Amsterdam's boutique housing agency, run by local expats.",
+          "dek": "We have been in your shoes, know what you are looking for, and simply treat you the way we want to be treated.",
+          "cta": {
+            "label": "Schedule a free video intake call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          }
+        },
+        {
+          "type": "band",
+          "img": "/team/together-bench.webp",
+          "alt": "The two founders and their dog on a bench in Amsterdam"
+        },
+        {
+          "type": "cells",
+          "cells": [
+            {
+              "label": "Foreigners ourselves",
+              "title": "New country, new language, new everything.",
+              "titleLines": [
+                "New country, new language,",
+                "new everything."
+              ],
+              "paras": [
+                "We get it. It is a lot, and we have been there. We are foreigners ourselves, and together with our team we call Amsterdam home. We speak your language and believe clear communication, trust, and proper expectation management are crucial for a great house hunt experience.",
+                "With over {{yearsWord}} years of experience, we understand the challenges of moving to a new country. We help you navigate not just the housing market, but also Dutch customs and rules. We go the extra mile to ensure a smooth, stress-free experience."
+              ]
+            },
+            {
+              "quote": "We speak your language, in every sense.",
+              "quoteLines": [
+                "We speak your language,",
+                "in every sense."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "items": [
+            {
+              "img": "/team/cofounder-portrait.webp",
+              "alt": "One of the founders of Amsterdam Life Homes"
+            },
+            {
+              "img": "/team/founder-portrait.webp",
+              "alt": "One of the founders of Amsterdam Life Homes"
+            }
+          ]
+        },
+        {
+          "type": "cells",
+          "cells": [
+            {
+              "quote": "{{YearsWord}} years and {{homes}} successful searches later, every client still works with us personally."
+            },
+            {
+              "label": "Our story",
+              "title": "We have been in your shoes. That is why we do this.",
+              "titleLines": [
+                "We have been in your shoes.",
+                "That is why we do this."
+              ],
+              "paras": [
+                "We moved to Amsterdam from abroad and went through the exact same searches you are facing now. The confusion, the speed of the market, the contracts in Dutch. That experience is the reason we started Amsterdam Life Homes. {{YearsWord}} years and {{homes}} successful searches later, we have built a dedicated team around us that knows this market inside out. Every client works with us personally, supported by people who care about getting it right."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "photos",
+          "label": "Services",
+          "title": "Explore our other services",
+          "items": [
+            {
+              "img": "/detail/palm.webp",
+              "alt": "Tall window with a palm in an Amsterdam living room",
+              "caption": "Looking for a rental home?",
+              "href": "/renting"
+            },
+            {
+              "img": "/detail/red-door.webp",
+              "alt": "Red front door with climbing green",
+              "caption": "Looking to let your property?",
+              "href": "/letting"
+            },
+            {
+              "img": "/detail/lamps.webp",
+              "alt": "Dining table and pendant lamps in an Amsterdam apartment",
+              "caption": "Relocating employees to Amsterdam?",
+              "href": "/b2b"
+            }
+          ]
+        },
+        {
+          "type": "guide",
+          "label": "Learn about",
+          "title": "Our Amsterdam guide",
+          "dek": "Anything you need to know when moving here",
+          "link": {
+            "label": "Our Amsterdam guide",
+            "href": "/blog"
+          },
+          "categoriesLabel": "Read about:",
+          "categories": [
+            "Immigration",
+            "Housing",
+            "Neighborhoods",
+            "Food & Drinks",
+            "Finance & Work",
+            "Life & Culture"
+          ]
+        }
+      ]
+    },
+    "reviews": {
+      "path": "/reviews",
+      "metaTitle": "Client Reviews | Amsterdam Life Homes",
+      "metaDescription": "What our clients say about finding their Amsterdam home with us. {{referrals}} of our business comes from referrals.",
+      "popupTitle": "Let's talk.",
+      "popupFormHref": "/contact#contact",
+      "hero": null,
+      "sections": [
+        {
+          "type": "pagetitle",
+          "label": "Google reviews",
+          "title": "Don't just take our word for it",
+          "dek": "We believe that the true measure of our success lies in the satisfaction of our clients. {{referrals}} of our business comes from referrals.",
+          "cta": {
+            "label": "Check our Google Reviews",
+            "href": "https://www.google.com/search?q=Amsterdam+Life+Homes+Reviews"
+          }
+        },
+        {
+          "type": "wall",
+          "showTags": false
+        },
+        {
+          "type": "band",
+          "img": "/team/together-stoop.webp",
+          "alt": "The two founders laughing on a stoop in Amsterdam"
+        },
+        {
+          "type": "svcbar",
+          "title": "Our services",
+          "dek": "Renting, buying, letting or managing your home in Amsterdam: one team, from the first call to long after the keys."
+        }
+      ]
+    },
+    "contact": {
+      "path": "/contact",
+      "metaTitle": "Contact Amsterdam Life Homes",
+      "metaDescription": "Contact Amsterdam Life Homes. Tell us your budget, desired move date, and neighbourhoods, and we reply within {{replyWithin}}. Or book a free video intake call.",
+      "popupTitle": null,
+      "popupFormHref": "#contact",
+      "hero": null,
+      "sections": [
+        {
+          "type": "pagetitle",
+          "label": "Contact",
+          "title": "Contact Amsterdam Life Homes",
+          "dek": "The fastest route is the form below. Tell us your budget, your desired move date, and the neighbourhoods you have in mind, and we will get back to you within {{replyWithin}}.",
+          "paras": [
+            "The fastest route is the form below. Tell us your budget, your desired move date, and the neighbourhoods you have in mind, and we will get back to you within {{replyWithin}}.",
+            "Prefer to talk first? Schedule a free video intake call: thirty minutes, no obligation, and you will know exactly how we can help."
+          ],
+          "cta": {
+            "label": "Schedule a free video intake call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          }
+        },
+        {
+          "type": "form",
+          "label": "Get in touch",
+          "title": "Your home in Amsterdam starts here",
+          "dek": "The sooner we know what you are looking for, the faster we can move when the right apartment comes up. Fill in the form and we will get back to you within {{replyWithin}}. If your profile is a good fit, we will have a video intake call in which you can ask all your questions and we will share everything you need to know to start the search.",
+          "contactLines": [
+            {
+              "value": "home@amsterdamlifehomes.com",
+              "href": "mailto:home@amsterdamlifehomes.com"
+            },
+            {
+              "value": "+31 6 1374 9944",
+              "href": "tel:+31613749944"
+            },
+            {
+              "value": "Mon - Fri: 9 AM - 5 PM"
+            }
+          ],
+          "defaultInterest": "Renting",
+          "fields": [
+            {
+              "label": "I am interested in",
+              "name": "interest",
+              "type": "options",
+              "options": [
+                "Renting",
+                "Buying",
+                "Letting",
+                "Property management",
+                "For companies"
+              ]
+            },
+            {
+              "label": "First name",
+              "name": "firstName",
+              "type": "text",
+              "placeholder": "Your first name",
+              "required": true
+            },
+            {
+              "label": "Last name",
+              "name": "lastName",
+              "type": "text",
+              "placeholder": "Your last name"
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@email.com",
+              "required": true
+            },
+            {
+              "label": "Phone number",
+              "name": "phone",
+              "type": "text",
+              "placeholder": "+1 ..."
+            },
+            {
+              "label": "Maximum monthly rent I can pay",
+              "name": "budget",
+              "type": "text",
+              "placeholder": "{{minRent}} or more",
+              "help": "We can only help with rental budgets starting at {{minRent}}.",
+              "helpLink": {
+                "label": "See our requirements",
+                "href": "/renting#gate"
+              }
+            },
+            {
+              "label": "A bit about yourself and what you are looking for",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Tell us about your move"
+            },
+            {
+              "label": "How did you find us?",
+              "name": "source",
+              "type": "options",
+              "optional": true,
+              "options": [
+                "Google",
+                "ChatGPT or another AI assistant",
+                "A friend or colleague",
+                "Our Amsterdam guide",
+                "Instagram, LinkedIn, TikTok or YouTube",
+                "Something else"
+              ]
+            },
+            {
+              "label": "Subscribe to our Amsterdam newsletter",
+              "name": "newsletter",
+              "type": "checkbox"
+            },
+            {
+              "label": "I agree to the privacy policy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Submit form",
+          "messages": {
+            "sending": "Sending...",
+            "sent": "Thank you. We will get back to you within {{replyWithin}}.",
+            "error": "Something went wrong. Please try again, or email us directly."
+          },
+          "img": "/team/founder-dog.webp",
+          "alt": "One of our founders with our dog on an Amsterdam stoop",
+          "id": "contact"
+        },
+        {
+          "type": "guide",
+          "label": "Learn about",
+          "title": "Our Amsterdam guide",
+          "dek": "Anything you need to know when moving here",
+          "link": {
+            "label": "Our Amsterdam guide",
+            "href": "/blog"
+          },
+          "categoriesLabel": "Read about:",
+          "categories": [
+            "Immigration",
+            "Housing",
+            "Neighborhoods",
+            "Food & Drinks",
+            "Finance & Work",
+            "Life & Culture"
+          ]
+        }
+      ]
+    },
+    "properties": {
+      "path": "/properties",
+      "metaTitle": "Properties | Amsterdam Life Homes",
+      "popupTitle": "Let's talk.",
+      "popupFormHref": "/contact#contact",
+      "hero": null,
+      "sections": [
+        {
+          "type": "pagetitle",
+          "label": "Properties",
+          "title": "Our property portfolio",
+          "dek": "Every home here passed through our hands: rented for an expat client, let for a landlord, or bought on a client’s behalf. The ones marked available can still be yours."
+        },
+        {
+          "type": "listings",
+          "cat": null,
+          "limit": null,
+          "filters": true
+        },
+        {
+          "type": "band",
+          "img": "/team/together-dogs.webp",
+          "alt": "The two founders walking the dog past an Amsterdam house"
+        },
+        {
+          "type": "close",
+          "label": "Ready to start?",
+          "title": "It starts with a video call",
+          "dek": "Book a free 30 minute video call with us. Whether you are searching for a home, letting your property, buying, or relocating a team: you tell us what you need, we tell you how everything works and what you can expect.",
+          "primary": {
+            "label": "Schedule a free video call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          },
+          "fine": "Free. Takes 30 minutes. And will give you all the clarity you were looking for."
+        }
+      ]
+    }
+  },
+  "reviews": [
+    {
+      "quote": "Working with him made our move 100 times less stressful.",
+      "body": "Amsterdam Life Homes is the perfect service to work with to find a home in the Netherlands. They are so thorough, communicative, professional, and easy to work with. Wassily understood exactly what we were looking for and found us multiple options before we even moved. We couldn’t recommend Amsterdam Life Homes more highly!",
+      "who": "Elora & Garrett",
+      "tags": [
+        "Budget: €4500",
+        "Found in: 16 days"
+      ]
+    },
+    {
+      "quote": "I have no idea how we would have relocated my family here without their help.",
+      "body": "Amsterdam Life Homes have provided my family with the peace of mind we needed to skip the stress of the intensely challenging house hunting scene we were trying to navigate from Australia. From the first conversation we knew straight away that our needs were sincerely understood and that we could trust them with this critical piece of our life required for our transition to a new country. The service has been remarkable throughout the whole journey. It is clear from the exceptional outcomes we received and in such excellent time that they are not only well connected but also highly regarded by their quality network of partners too. Special thanks to Wassily whom is an absolute pleasure to deal with. We are eternally grateful for the good care you have provided us with even after we arrived and settled in. Superb service. Totally recommend.",
+      "who": "Sally, Paul & Amy",
+      "tags": [
+        "Budget: €2500",
+        "Found in: 4 days"
+      ]
+    },
+    {
+      "quote": "I would give 6 stars if that was possible.",
+      "body": "Highly recommend working with Wassily and his team. They are responsive, professional, highly educated on the Amsterdam market, and also fun. They use a very organized process to first determine the type of residence and neighborhoods that best suit your needs and then meticulously narrow the search by showing apartments by video, online and in person. We gained so much confidence in Wassily that we rented an apartment before our move to Amsterdam. When we saw our place for the first time in person, it was better than we expected. And the only reason we got the apartment was because their knowledge of the market. If you are moving to Amsterdam and need help finding an apartment to rent or buy, choose Amsterdam Life Homes.",
+      "who": "Melissa & Chad",
+      "tags": [
+        "Budget: €4750",
+        "Found in: 15 days"
+      ]
+    },
+    {
+      "quote": "Everything went smoothly, and it actually was fun!",
+      "body": "We are so happy that we went with Amsterdam Life Homes to find us an apartment here in Amsterdam! As a family, moving to a new country is already stressful enough, but finding an apartment in this market is impossible unless you have a great team like this. From the intake video call to signing of our rental contract and beyond, everything went smoothly, and it actually was fun! Wassily is super attentive and truly cares for our needs/wants, and we got the perfect place at the desired location for our family. Also, the first day we locked ourselves out and were so thankful for Wassil, who came immediately and organized the locksmith to unlock our apartment for us, on a Sunday! What a great welcome to our new life here in Amsterdam! Thank you!",
+      "who": "Olejsa Allen"
+    },
+    {
+      "quote": "Did you know renting a house could be.. fun?",
+      "body": "ALH really makes the whole process very enjoyable. We were helped directly by Wassily, a friendly and well-prepared estate agent. Directions were clear, boundaries and expectations too. After I contacted ALH and got in touch, all my stress went away. Life is hard when it's about house hunting, so if you can.. Allow yourself to do it with an estate agent. And if you also want to have a good time, well… just choose ALH!",
+      "who": "Ilaria Francolini"
+    },
+    {
+      "quote": "A trusted partner to help us find our dream apartment.",
+      "body": "When moving from the UK to Amsterdam, it was vital that my fiancé and I had a trusted partner to help us find our dream apartment here. Wassily was just that, an ever-understanding professional who refused to let us compromise until we found the right home. Moving countries is a stressful experience at the best of times, and ALH helped to make the house hunting bit as easy as possible. Would recommend to anyone looking to relocate! Thanks, Wassily!",
+      "who": "Alex MacDonald"
+    },
+    {
+      "quote": "We couldn’t have asked for a better experience!",
+      "body": "Amsterdam Life Homes was amazing to work with! They really took the time to understand what we were looking for in a home and made the whole process smooth and enjoyable. Wassily was incredibly responsive, supportive, and helpful every step of the way.",
+      "who": "Erick Neilson"
+    },
+    {
+      "quote": "A reliable partner we enjoy working with.",
+      "body": "Wassily is pleasant to deal with and has helped us several times in finding suitable tenants for our properties.",
+      "who": "Sander Koops"
+    },
+    {
+      "quote": "If I had to describe the experience in one word, it would be CARE.",
+      "body": "We couldn't be happier that we found Amsterdam Life Homes for our last-minute house hunt! Wassily worked wonders and managed to secure our new home in just 2 weeks. He was an incredible support during this stressful time, always there for us and putting our minds at ease. You really getting a personalized service, with that perfect touch of professionalism. I can't recommend Wassily enough for anyone searching for a home in Amsterdam.",
+      "who": "Bene Gally"
+    },
+    {
+      "quote": "Within just a week, he helped us to find our dream apartment.",
+      "body": "Finding an apartment in Amsterdam felt almost impossible for us. We were under time pressure and had already sent out over 100 applications without success. It was incredibly frustrating, and we were starting to lose hope. From our very first meeting, Wassily was super nice, approachable, and genuinely supportive. His positive energy and expertise immediately stood out, and although it almost felt “too good to be true,” he proved us wrong in the best possible way. Wassily was always available, responding promptly and thoroughly to all our questions.",
+      "who": "Jana Berzinger"
+    },
+    {
+      "quote": "I can confidently say they are the best.",
+      "body": "I connected with Wassily through a friend who had partnered with them before. I was genuinely impressed by my experience. From the start, Wassily carefully explained the process, prioritized our interests, and paid close attention to every detail. Moving to a new country can be nerve-wracking, especially when finding the right place, but I put all my trust in him, and it definitely paid off. My friends were amazed at how smoothly everything went for us. I can’t thank him enough. You both are amazing! I wish I could add more stars.",
+      "who": "Saswati Subhasmita"
+    },
+    {
+      "quote": "Would recommend them in a heartbeat.",
+      "body": "Such a great group of people! They were really flex on their approach, open to hear our needs and keen to search relentlessly apt options within our very specific needs. Loved it.",
+      "who": "Breno Lopes"
+    },
+    {
+      "quote": "Wassily was an absolute lifesaver!",
+      "body": "He found us a perfect home in such a short time, and it’s everything we were hoping for. His kindness, patience, and genuine care made all the difference during what could have been a stressful process. It felt like he truly wanted the best for us, and we’re so grateful for his help. Highly recommend to anyone looking for a place to call home.",
+      "who": "Klaudia Pniewska"
+    },
+    {
+      "quote": "Smooth and stress-free. Highly recommended!",
+      "body": "We had a fantastic experience with Lyna as our broker. She helped us find the perfect rental apartment with great efficiency and professionalism. Lyna was attentive to our needs, always responsive, and made the entire process smooth and stress-free.",
+      "who": "Madalina Chesca"
+    },
+    {
+      "quote": "The process was entirely remote.",
+      "body": "Thank you so much, Wassily, for the support to find my apartment in Amsterdam! The process was fast and smooth. He communicated well and provided good details about the apartment available. When I moved in, my apartment was ready for myself and my cats! I recommend them as they will support you in any way they can to feel Amsterdam like your hometown!",
+      "who": "Renann Devlin"
+    },
+    {
+      "quote": "Fast, professional & clear in contact.",
+      "body": "Great real estate agent with always good customers. If you are looking for a rental agent, then you have come to the right place!",
+      "who": "Jesper Davidse"
+    },
+    {
+      "quote": "We found our new home with a phone view.",
+      "body": "We relocated to Amsterdam in Feb. My wife was pregnant at that time. We had to find our new home even before flying here. We were very worried. One of our friend referred Amsterdam Life Homes and that was the best help we get. Thanks to Wassily we found a place which checks all our needs. It could not go better. They helped us in every step for a smooth start to our new life. Once again thank you guys.",
+      "who": "Onur Eraslan"
+    },
+    {
+      "quote": "Always getting me closer to my dream apartment.",
+      "body": "Amsterdam life homes was very helpful with trying to find me accommodation in amsterdam. They communicated clearly.",
+      "who": "Ross le Sueur"
+    },
+    {
+      "quote": "We really liked the friendly and personal contact.",
+      "body": "Wassily did an amazing job to help us find a nice place to live in Amsterdam. We can totally recommend Wassily to everyone who’s struggling to find a place in Amsterdam!",
+      "who": "Cédric van Ravesteijn"
+    },
+    {
+      "quote": "Always very responsive and professional.",
+      "body": "Already working for quite some time with Amsterdam Life Homes, definately recommend to work with them. Thanks and let's keep up the good work.",
+      "who": "Marco Schoenmaeckers"
+    }
+  ],
+  "logos": [
+    {
+      "file": "/logos/google.svg",
+      "name": "Google",
+      "h": 33
+    },
+    {
+      "file": "/logos/booking.com.webp",
+      "name": "Booking.com",
+      "h": 26
+    },
+    {
+      "file": "/logos/uber.svg",
+      "name": "Uber",
+      "h": 26
+    },
+    {
+      "file": "/logos/atlassian.svg",
+      "name": "Atlassian",
+      "h": 24
+    },
+    {
+      "file": "/logos/unilever.svg",
+      "name": "Unilever",
+      "h": 28
+    },
+    {
+      "file": "/logos/ing.svg",
+      "name": "ING",
+      "h": 26
+    },
+    {
+      "file": "/logos/adyen.svg",
+      "name": "Adyen",
+      "h": 26
+    },
+    {
+      "file": "/logos/3m.svg",
+      "name": "3M",
+      "h": 22
+    },
+    {
+      "file": "/logos/cartier.svg",
+      "name": "Cartier",
+      "h": 30
+    },
+    {
+      "file": "/logos/hubspot.svg",
+      "name": "HubSpot",
+      "h": 28
+    },
+    {
+      "file": "/logos/deliverect.svg",
+      "name": "Deliverect",
+      "h": 28
+    },
+    {
+      "file": "/logos/dyson.svg",
+      "name": "Dyson",
+      "h": 26
+    },
+    {
+      "file": "/logos/miro.svg",
+      "name": "Miro",
+      "h": 26
+    },
+    {
+      "file": "/logos/mollie.svg",
+      "name": "Mollie",
+      "h": 26
+    },
+    {
+      "file": "/logos/reddit.svg",
+      "name": "Reddit",
+      "h": 32,
+      "raw": true
+    },
+    {
+      "file": "/logos/abn-amro.svg",
+      "name": "ABN AMRO",
+      "h": 26
+    },
+    {
+      "file": "/logos/united-nations.svg",
+      "name": "United Nations",
+      "h": 30
+    },
+    {
+      "file": "/logos/yandex.svg",
+      "name": "Yandex",
+      "h": 28
+    }
+  ],
+  "intakeUrl": "https://cal.com/amsterdam-life-homes/intake"
+}

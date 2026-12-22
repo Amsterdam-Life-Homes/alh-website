@@ -300,6 +300,14 @@ export const article = defineType({
       description:
         'Not shown on the page (per the no-dates rule). Used only in the structured data as a freshness signal for search and AI engines.',
     }),
+    defineField({
+      name: 'contentUpdatedAt',
+      title: 'Text last updated',
+      type: 'datetime',
+      group: 'placement',
+      description:
+        'Fill this in only when the text really changed. Not shown on the page; tells search engines when to look again.',
+    }),
   ],
   preview: {
     select: { title: 'title', category: 'category', sectionHero: 'sectionHero', media: 'heroImage' },

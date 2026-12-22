@@ -2,10 +2,10 @@
 
 The ALH website, migrated off Framer onto our own stack. Started as the blog
 pilot ("The Amsterdam Guide"); now hosts the full site: the blog plus the
-renting, letting, buying, b2b, and contact pages. Preview at
+renting, letting, buying, b2b, about, reviews, contact and legal pages. Preview at
 alh-website.vercel.app until the domain cutover, after which this app serves
-`amsterdamlifehomes.com`. Service pages ship with `robots: noindex,follow`
-until that cutover (the Framer pages stay canonical).
+`amsterdamlifehomes.com`. Every `*.vercel.app` address answers with
+`X-Robots-Tag: noindex`, so nothing has to be switched at the cutover.
 
 ## Stack
 - Next.js (App Router), deployed to Vercel (project `alh-website`, team `alh-wc`)
@@ -14,17 +14,58 @@ until that cutover (the Framer pages stay canonical).
 - Fonts: Mixta (licensed display face, self-hosted) + Inter
 
 ## Design system
-`Website/ALH-Design-System-v2.md` (repo-adjacent, in the client project folder)
-is the law: "Warm Paper" tokens, hard rules, page recipes. The renting page is
-the reference implementation; /letting, /buying, /b2b, and /contact compose the
-shared parts in `src/components/service/` (ServiceShell + bands).
+All pages use the approved Site Studio design ("Kobu Light"), in `src/site/`:
+- `pages.json`, `shell.json`, `listings.json`: all copy, menu, footer, homes
+- `facts.json`: figures and fees used in more than one place. The copy says
+  `{{minRent}}`; change the value once and it changes everywhere
+- `imageSizes.json` and `public/s/`: made by `node scripts/image-sizes.mjs`, run
+  it after adding or replacing a picture
+- `render.ts`, `shell.ts`: sections, menu and footer as server-rendered HTML
+- `site.css`, `guide.css`: styles, scoped to `.alh`
+- `behaviour.ts`: menu, scroll effects, hover underscore, forms
+
+## Search engines and AI assistants
+- `site.config.json`: the real domain, in one place. Every other address answers
+  with noindex by itself, so there is nothing to switch at the cutover
+- `src/lib/schema.ts`: structured data. Only what a visitor can also read
+- `src/lib/liveMeta.json`: titles and descriptions of the old site, kept for the
+  move. Delete an entry to let the CMS decide again
+- `src/lib/chapters.json`: the eight chapter pages the old site had
+- `scripts/indexnow.mjs`: tells Bing which pages changed, after the cutover
+
+## Cookies and measuring
+Nothing is measured until `NEXT_PUBLIC_GTM_ID` is set in Vercel (Production).
+Then visitors get a question, and Google Tag Manager only loads after a yes, only
+on the real domain. Look at the question on a test link with `?cookies=1`.
+Approve the new text of the Cookie Policy first: it now says we do not track.
+
+## Hidden portfolio
+The homes in `listings.json` are examples, so visitors get a 404 on
+`/properties` and see no links to it. To see it in your own browser, open
+`/api/preview?key=<PREVIEW_KEY>`; `/api/preview?off=1` hides it again. On test
+links and locally no key is needed. Real homes in? Set `PORTFOLIO_LIVE` to
+`true` in `src/site/portfolio.ts` and add the pages to `src/app/sitemap.ts`.
+
+## Forms
+`/api/lead` and `/api/subscribe` send every request to two places: our inbox
+(through Resend) and one Google Sheet (through the web app in
+`scripts/leads-sheet.gs`). Nothing personal is kept in Sanity. Settings: see
+`.env.local.example`. If both fail, the visitor sees an error, never a false
+"thank you". The labels in the mail are read by our reply script in Gmail:
+change them in both places.
+
+## Articles that are replaced or not ready
+Replaced by a newer article: add the old and new address to
+`src/lib/retired.json`. It redirects, leaves every list and its links follow. A
+link to a guide that is still a draft shows as plain text until it is published.
 
 ## Client rules (non-negotiable)
 - No em dashes anywhere (code, comments, copy, generated content)
-- No author bylines, no avatars, no publish/updated dates. Read time is the only
-  article meta shown. Article JSON-LD omits author and date fields.
+- No author bylines, no avatars, no publish/updated dates on the page. Read time
+  is the only article meta shown. The structured data names the agency as author
+  and gives the dates, for search engines only.
 - No fabricated statistics or testimonials. Verified stats only:
-  250+ expats housed, 3.5 wks average search, 8+ yrs experience, 85% referrals.
+  250+ expats housed, 9+ yrs experience, 85% referrals.
 - Service-page copy is verbatim from the client's approved pages; only obvious
   typos are corrected.
 

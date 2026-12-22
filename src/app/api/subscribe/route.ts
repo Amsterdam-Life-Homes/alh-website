@@ -1,21 +1,14 @@
 import { NextResponse } from 'next/server';
+import { clean, readForm, saveLead } from '../../../lib/leads';
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// Newsletter subscribe. TODO: wire to a real ESP list.
+// Newsletter sign-ups go to our inbox and the sheet, like every other form,
+// until a mailing service is connected.
 export async function POST(request: Request) {
-  let email = '';
-  try {
-    const body = await request.json();
-    email = String(body?.email ?? '').trim();
-  } catch {
-    return NextResponse.json({ ok: false, error: 'Invalid request body.' }, { status: 400 });
-  }
-
-  if (!EMAIL_RE.test(email)) {
-    return NextResponse.json({ ok: false, error: 'Please enter a valid email address.' }, { status: 422 });
-  }
-
-  console.info('[subscribe] captured');
-  return NextResponse.json({ ok: true });
+  const form = await readForm(request);
+  if (form instanceof NextResponse) return form;
+  const { body, email } = form;
+  const ok = await saveLead({ interest: 'Newsletter', email, newsletter: true, page: clean(body.page, 200) });
+  return ok
+    ? NextResponse.json({ ok: true })
+    : NextResponse.json({ ok: false, error: 'We could not sign you up just now. Please try again later.' }, { status: 503 });
 }

@@ -3,17 +3,28 @@ import type { PortableTextBlock } from '@portabletext/types';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getArticleList, getAllSlugs, getArticleBySlug } from '../../../sanity/lib/queries';
-import { PortableBody } from '../../../components/PortableBody';
+import { headingId, headingText, PortableBody } from '../../../components/PortableBody';
 import { JsonLd } from '../../../components/JsonLd';
-import { SiteNav } from '../../../components/SiteNav';
-import { SiteFooter } from '../../../components/SiteFooter';
-import { HelpCta } from '../../../components/HelpCta';
-import { InlineSignup } from '../../../components/InlineSignup';
 import { CityMapHero } from '../../../components/CityMapHero';
+import { withHeadings } from '../../../lib/articleBody';
 import { GUIDE_AREAS } from '../../../lib/neighborhoods';
-import styles from './article.module.css';
+import { CHAPTERS, CHAPTER_OF } from '../../../lib/chapters';
+import liveMeta from '../../../lib/liveMeta.json';
+import { serviceFor } from '../../../lib/serviceFor';
+import { crumbs, graph, ORG, orgNode } from '../../../lib/schema';
+import { SITE_NAME, SITE_URL } from '../../../lib/site';
+import { ChapterPage } from '../ChapterPage';
+import { shareMeta } from '../../../lib/og';
+import { SitePage } from '../../../site/SitePage';
+import { crop, fullSize, Go, Name } from '../../../site/parts';
+import { getPage, sectionInner } from '../../../site/render';
+import '../../../site/guide.css';
 
-const BASE = 'https://amsterdamlifehomes.com';
+const SEC = 'sec v-kobu v-kobul';
+const shared = (page: 'home' | 'reviews', type: string) => {
+  const s = getPage(page).sections.find((x: { type: string }) => x.type === type);
+  return <section className={`${SEC} ${type}`} dangerouslySetInnerHTML={{ __html: sectionInner(s) }} />;
+};
 
 export const revalidate = 60;
 
@@ -44,18 +55,27 @@ function signupIndex(body: PortableTextBlock[]): number {
 
 export async function generateStaticParams() {
   const slugs = await getAllSlugs();
-  return slugs.map((slug) => ({ slug }));
+  return [...Object.keys(CHAPTERS), ...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string }> },
 ): Promise<Metadata> {
   const { slug } = await params;
+  const chapter = CHAPTERS[slug];
+  if (chapter) {
+    const share = shareMeta('blog', `/blog/${slug}`);
+    return { title: { absolute: chapter.title }, description: chapter.description, alternates: { canonical: `/blog/${slug}` }, ...share };
+  }
   const article = await getArticleBySlug(slug);
   if (!article) return { title: 'Guide not found' };
-  const title = article.metaTitle || article.title;
-  const description = article.metaDescription || article.dek;
-  const ogImg = article.ogImageUrl || article.imageUrl;
+  // Articles that were on the old site keep the title and description Google
+  // knows, so a change in rankings after the move has one possible cause less.
+  const known = (liveMeta as Record<string, { title: string; description: string }>)[slug];
+  const title = known ? { absolute: known.title } : article.metaTitle || article.title;
+  const shareTitle = article.title;
+  const description = known?.description || article.metaDescription || article.dek;
+  const ogImg = article.ogImageUrl || article.imageUrl || `${SITE_URL}/og/blog.jpg`;
   return {
     title,
     description,
@@ -63,17 +83,18 @@ export async function generateMetadata(
     alternates: { canonical: `/blog/${slug}` },
     robots: article.noIndex ? { index: false, follow: true } : undefined,
     openGraph: {
-      title,
+      siteName: SITE_NAME,
+      title: shareTitle,
       description,
       url: `/blog/${slug}`,
       type: 'article',
-      images: ogImg ? [{ url: ogImg }] : undefined,
+      images: [{ url: ogImg }],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: shareTitle,
       description,
-      images: ogImg ? [ogImg] : undefined,
+      images: [ogImg],
     },
   };
 }
@@ -82,6 +103,7 @@ export default async function ArticlePage(
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
+  if (CHAPTERS[slug]) return <ChapterPage slug={slug} />;
   const [article, all] = await Promise.all([getArticleBySlug(slug), getArticleList()]);
   if (!article) notFound();
 
@@ -90,6 +112,7 @@ export default async function ArticlePage(
   // the rest by relevance: same chapter, then chapters this article is also
   // relevant to, then anything else. `all` is newest-first throughout.
   const pool = all.filter((a) => a.slug !== article.slug);
+  const live = new Set([...Object.keys(CHAPTERS), ...all.map((a) => a.slug)]);
   const picked = (article.relatedSlugs ?? [])
     .map((rs) => pool.find((a) => a.slug === rs))
     .filter((a): a is (typeof pool)[number] => Boolean(a));
@@ -105,7 +128,7 @@ export default async function ArticlePage(
 
   // Split the body so the newsletter signup lands roughly in the middle
   // (or at the end of very short articles). Every article gets one.
-  const body = article.body ?? [];
+  const body = withHeadings(article.body ?? [], Boolean(article.faqs?.length));
   const insertAt = signupIndex(body);
   const bodyStart = body.slice(0, insertAt);
   const bodyEnd = body.slice(insertAt);
@@ -113,141 +136,117 @@ export default async function ArticlePage(
   // Set only for the guides that are about one mapped area.
   const mapArea = GUIDE_AREAS[article.slug];
 
-  const ogImg = article.ogImageUrl || article.imageUrl;
+  const ogImg = article.ogImageUrl || article.imageUrl || `${SITE_URL}/og/blog.jpg`;
+  const service = serviceFor(article.slug, article.category);
 
-  // Article schema. No author or visible dates on the page, but datePublished is
-  // included here as a freshness signal for search and AI answer engines.
-  const articleLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: article.metaTitle || article.title,
-    description: article.metaDescription || article.dek,
-    image: ogImg ? [ogImg] : undefined,
-    articleSection: article.category,
-    keywords: article.keywords?.length ? article.keywords.join(', ') : undefined,
-    ...(article.publishedAt
-      ? { datePublished: article.publishedAt, dateModified: article.publishedAt }
-      : {}),
-    inLanguage: 'en',
-    about: { '@type': 'Place', name: 'Amsterdam, Netherlands' },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE}/blog/${article.slug}` },
-    publisher: { '@type': 'Organization', name: 'Amsterdam Life Homes', url: BASE },
-    isPartOf: { '@type': 'Blog', name: 'The Amsterdam Guide', url: `${BASE}/blog` },
-  };
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'The Amsterdam Guide', item: `${BASE}/blog` },
-      { '@type': 'ListItem', position: 2, name: article.category, item: `${BASE}/blog` },
-      { '@type': 'ListItem', position: 3, name: article.title, item: `${BASE}/blog/${article.slug}` },
-    ],
-  };
-  const faqLd =
-    article.faqs && article.faqs.length
-      ? {
-          '@context': 'https://schema.org',
+  const chapterPath = `/blog/${CHAPTER_OF[article.category]}`;
+  // Written by the agency, so the author is the agency. Dates only go here, not
+  // on the page: that is our house rule (Claude Files, website docs).
+  const jsonLd = graph(
+    orgNode,
+    {
+      '@type': 'Article',
+      headline: article.title,
+      description: article.metaDescription || article.dek,
+      image: [ogImg],
+      articleSection: article.category,
+      keywords: article.keywords?.length ? article.keywords.join(', ') : undefined,
+      ...(article.publishedAt
+        ? { datePublished: article.publishedAt, dateModified: article.contentUpdatedAt || article.publishedAt }
+        : {}),
+      inLanguage: 'en',
+      about: { '@type': 'Place', name: 'Amsterdam, Netherlands' },
+      mainEntityOfPage: `${SITE_URL}/blog/${article.slug}`,
+      author: ORG,
+      publisher: ORG,
+      isPartOf: { '@type': 'Blog', name: 'The Amsterdam Guide', url: `${SITE_URL}/blog` },
+    },
+    crumbs(['The Amsterdam Guide', '/blog'], [CHAPTERS[CHAPTER_OF[article.category]].label, chapterPath], [article.title, `/blog/${article.slug}`]),
+    ...(article.faqs?.length
+      ? [{
           '@type': 'FAQPage',
-          mainEntity: article.faqs.map((f) => ({
-            '@type': 'Question',
-            name: f.question,
-            acceptedAnswer: { '@type': 'Answer', text: f.answer },
-          })),
-        }
-      : null;
-  const jsonLd = faqLd ? [articleLd, breadcrumbLd, faqLd] : [articleLd, breadcrumbLd];
+          mainEntity: article.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+        }]
+      : []),
+  );
+
+  const contents = body.filter((b) => b.style === 'h2' && headingText(b)).map((b) => ({ id: headingId(b), text: headingText(b) }));
+  const toc = <ol>{contents.map((c) => <li key={c.id}><a href={`#${c.id}`}>{c.text}</a></li>)}</ol>;
+  const { w, h } = fullSize(article.imageUrl);
+  const hasPicture = Boolean(mapArea || article.imageUrl);
 
   return (
-    <>
-      <JsonLd data={jsonLd} />
-      <SiteNav />
-      <div className={styles.page}>
-        <div className={styles.back}>
-          <Link href="/blog" className={styles.backLink}>
-            <span className={styles.ar}>&larr;</span> Back
-          </Link>
-        </div>
-
-        <article>
-          <header className={styles.ahead}>
-            <span className={styles.eyebrow}>{article.category}</span>
-            <h1 className={styles.title}>{article.title}</h1>
-            <div className={styles.meta}>{article.readMinutes} min read</div>
+    <SitePage path="/blog">
+      <section className={`${SEC} pagetitle`}>
+        <div className={`kwrap ahead${hasPicture ? '' : ' solo'}`}>
+          <header>
+            <p className="acrumb"><Link href="/blog">Amsterdam guide</Link> / <Link href={chapterPath}>{CHAPTERS[CHAPTER_OF[article.category]].label}</Link></p>
+            <h1 className="kh">{article.title}</h1>
+            {article.dek ? <p className="adek">{article.dek}</p> : null}
+            <p className="gmin">{article.readMinutes} min read</p>
           </header>
+          {/* Neighbourhood guides show where the area is; the rest their photo. */}
+          {mapArea ? (
+            <CityMapHero active={mapArea} />
+          ) : article.imageUrl ? (
+            <img src={crop(article.imageUrl, w, h)} alt={article.imageAlt} width={w} height={h} fetchPriority="high" />
+          ) : null}
+        </div>
+      </section>
 
-          {article.dek ? <p className={styles.lead}>{article.dek}</p> : null}
-
-          {/* Neighbourhood guides get the city map with their area lit up, so a
-              reader can place it immediately. Everything else keeps its photo. */}
-          <div className={styles.hero}>
-            {mapArea ? (
-              <CityMapHero active={mapArea} />
-            ) : (
-              <div className={styles.heroFrame}>
-                <img src={article.imageUrl} alt={article.imageAlt} />
+      <section className={`${SEC} atext`}>
+        <div className="kwrap agrid">
+          {contents.length > 1 ? (
+            <>
+              <nav className="atoc" aria-label="In this article"><p>In this article</p>{toc}</nav>
+              <details className="atocM"><summary><span>In this article</span><i aria-hidden="true" /></summary>{toc}</details>
+            </>
+          ) : null}
+          <article className="abody">
+            {article.summary ? <p className="asum">{article.summary}</p> : null}
+            {article.keyTakeaways?.length ? (
+              <div className="akey">
+                <h2>Key takeaways</h2>
+                <ul>{article.keyTakeaways.map((k, i) => <li key={i}>{k}</li>)}</ul>
               </div>
-            )}
+            ) : null}
+            <PortableBody value={bodyStart} live={live} />
+            <form className="anews" data-newsletter noValidate>
+              <p className="kh kM">Our Amsterdam guide in your inbox</p>
+              <p>Receive our articles by email. No fluff, no spam. Unsubscribe anytime.</p>
+              <div className="anewsF">
+                <input name="email" type="email" autoComplete="email" required placeholder="name@email.com" aria-label="Email address" />
+                <button className="kgo sm" type="submit"><span>Keep me posted</span><span className="kar" aria-hidden="true">↗</span></button>
+              </div>
+              <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <p className="sent" role="status" />
+            </form>
+            <PortableBody value={bodyEnd} live={live} />
+            <p className="asvc">{service.lead} <Link href={service.href}>{service.label}</Link>.</p>
+          </article>
+        </div>
+      </section>
+
+      {article.faqs?.length ? (
+        <section
+          className={`${SEC} faq`}
+          dangerouslySetInnerHTML={{ __html: sectionInner({ type: 'faq', title: 'Frequently asked questions', items: article.faqs.map((f) => ({ q: f.question, a: f.answer })) }) }}
+        />
+      ) : null}
+
+      {related.length ? (
+        <section className={SEC}>
+          <div className="kwrap kgRow">
+            <div className="khead"><h2 className="kh kL">Keep reading</h2><Go href="/blog">All articles</Go></div>
+            <div className="kgLines">
+              {related.map((a) => <Link key={a._id} href={`/blog/${a.slug}`} className="kgLine"><Name t={a.title} /><span className="gmin">{a.readMinutes} min read</span></Link>)}
+            </div>
           </div>
-
-          {article.summary || (article.keyTakeaways && article.keyTakeaways.length) ? (
-            <aside className={styles.keypoints}>
-              {article.summary ? <p className={styles.keyIntro}>{article.summary}</p> : null}
-              {article.keyTakeaways && article.keyTakeaways.length ? (
-                <>
-                  <span className={styles.keyLabel}>Key takeaways</span>
-                  <ul className={styles.keyList}>
-                    {article.keyTakeaways.map((k, i) => (
-                      <li key={i}>{k}</li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-            </aside>
-          ) : null}
-
-          <div className={styles.body}>
-            <PortableBody value={bodyStart} />
-            <InlineSignup />
-            {bodyEnd.length ? <PortableBody value={bodyEnd} /> : null}
-          </div>
-
-          {article.faqs && article.faqs.length ? (
-            <section className={styles.faqs}>
-              <h2 className={styles.faqTitle}>Frequently asked questions</h2>
-              <div className={styles.faqList}>
-                {article.faqs.map((f, i) => (
-                  <div key={i} className={styles.faqItem}>
-                    <h3 className={styles.faqQ}>{f.question}</h3>
-                    <p className={styles.faqA}>{f.answer}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {related.length ? (
-            <section className={styles.kr}>
-              <div className={styles.khead}>
-                <h2 className={styles.kheadTitle}>Keep reading</h2>
-                <Link href="/blog" className={styles.kheadLink}>
-                  All articles <span className={styles.ar}>&rarr;</span>
-                </Link>
-              </div>
-              <div className={styles.kgrid}>
-                {related.map((a) => (
-                  <Link key={a._id} href={`/blog/${a.slug}`} className={styles.kcard}>
-                    <span className={styles.eyebrow}>{a.category}</span>
-                    <h3 className={styles.kcardTitle}>{a.title}</h3>
-                    <span className={styles.kcardRt}>{a.readMinutes} min read</span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </article>
-      </div>
-      <SiteFooter />
-      <HelpCta />
-    </>
+        </section>
+      ) : null}
+      {shared('reviews', 'svcbar')}
+      {shared('home', 'close')}
+      <JsonLd data={jsonLd} />
+    </SitePage>
   );
 }

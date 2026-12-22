@@ -1,0 +1,361 @@
+{
+ "cats": {
+  "rent": "Rented for our clients",
+  "let": "Let for our landlords",
+  "buy": "Bought for our clients"
+ },
+ "status": {
+  "available": "Available",
+  "rented": "Rented",
+  "rentedout": "Rented out",
+  "bought": "Bought"
+ },
+ "items": [
+  {
+   "id": "jordaan-canal-apartment",
+   "cat": "rent",
+   "status": "rented",
+   "title": "Canal-side apartment with two bedrooms",
+   "area": "Jordaan",
+   "price": "€3,450 per month",
+   "size": 82,
+   "beds": 2,
+   "baths": 1,
+   "furnished": "Furnished",
+   "energy": "C",
+   "when": "Rented in October 2026",
+   "imgs": [
+    "/p/canal.jpg",
+    "/p/living.jpg",
+    "/p/kitchen.jpg",
+    "/p/bedroom.jpg",
+    "/p/bath.jpg"
+   ],
+   "desc": [
+    "A bright second-floor apartment looking straight onto the canal, a five-minute walk from the Noordermarkt. Tall windows on both sides keep it light all day.",
+    "We found it for a couple relocating from Toronto, three weeks after our video intake call. They signed before they landed in Amsterdam."
+   ],
+   "feats": [
+    "Canal view from the living room",
+    "Open kitchen with gas hob",
+    "Two double bedrooms",
+    "Bathroom with bath and rain shower",
+    "Bike storage in the hallway"
+   ]
+  },
+  {
+   "id": "de-pijp-garden-home",
+   "cat": "rent",
+   "status": "rented",
+   "title": "Family home with a south-facing garden",
+   "area": "De Pijp",
+   "price": "€5,200 per month",
+   "size": 145,
+   "beds": 3,
+   "baths": 2,
+   "furnished": "Unfurnished",
+   "energy": "B",
+   "when": "Rented in September 2026",
+   "imgs": [
+    "/p/garden.jpg",
+    "/p/dining.jpg",
+    "/p/kitchen-2.jpg",
+    "/p/stairs.jpg",
+    "/p/bedroom-2.jpg"
+   ],
+   "desc": [
+    "A ground-floor and basement home with its own garden, two streets from the Sarphatipark. The long dining room opens onto the terrace, so summer dinners move outside.",
+    "A family of four with a dog needed space close to an international school. We found this one before it reached the listing sites."
+   ],
+   "feats": [
+    "Private south-facing garden",
+    "Dining room for ten",
+    "Three bedrooms on the lower floor",
+    "Two bathrooms",
+    "Five minutes to the Albert Cuyp market"
+   ]
+  },
+  {
+   "id": "oud-zuid-light-apartment",
+   "cat": "rent",
+   "status": "rented",
+   "title": "Light-filled apartment near the Vondelpark",
+   "area": "Oud-Zuid",
+   "price": "€4,100 per month",
+   "size": 110,
+   "beds": 2,
+   "baths": 2,
+   "furnished": "Furnished",
+   "energy": "A",
+   "when": "Rented in August 2026",
+   "imgs": [
+    "/p/living-4.jpg",
+    "/p/living-2.jpg",
+    "/p/kitchen-3.jpg",
+    "/p/bedroom-3.jpg",
+    "/p/bath-2.jpg"
+   ],
+   "desc": [
+    "A quiet upper apartment on a tree-lined street, with original wooden floors and high ceilings. The Vondelpark is at the end of the road.",
+    "Found for a client moving from London for a role at a fintech on the Zuidas. Ten minutes by bike to the office."
+   ],
+   "feats": [
+    "Original wooden floors",
+    "Two bedrooms, both with their own bathroom",
+    "Balcony on the courtyard side",
+    "Lift in the building",
+    "Ten minutes by bike to the Zuidas"
+   ]
+  },
+  {
+   "id": "oost-loft",
+   "cat": "rent",
+   "status": "rented",
+   "title": "Loft with a floating staircase",
+   "area": "Oost",
+   "price": "€2,650 per month",
+   "size": 68,
+   "beds": 1,
+   "baths": 1,
+   "furnished": "Furnished",
+   "energy": "B",
+   "when": "Rented in July 2026",
+   "imgs": [
+    "/p/stairs-2.jpg",
+    "/p/living-6.jpg",
+    "/p/kitchen-3.jpg",
+    "/p/bedroom.jpg",
+    "/p/bath.jpg"
+   ],
+   "desc": [
+    "A converted workshop with a glass and oak staircase up to the sleeping floor. Close to the Oosterpark and the Dappermarkt.",
+    "Our client, a designer moving from Lisbon, wanted something with character. This one had it."
+   ],
+   "feats": [
+    "Double-height living space",
+    "Glass and oak staircase",
+    "Sleeping loft",
+    "Walking distance to the Oosterpark",
+    "Fibre internet installed"
+   ]
+  },
+  {
+   "id": "westerpark-family-apartment",
+   "cat": "let",
+   "status": "available",
+   "title": "Renovated apartment with a city garden",
+   "area": "Westerpark",
+   "price": "€2,950 per month",
+   "size": 91,
+   "beds": 2,
+   "baths": 1,
+   "furnished": "Upholstered",
+   "energy": "A",
+   "when": "Available from 1 December 2026",
+   "imgs": [
+    "/p/facade-3.jpg",
+    "/p/living-3.jpg",
+    "/p/kitchen.jpg",
+    "/p/garden-2.jpg",
+    "/p/bedroom-2.jpg"
+   ],
+   "desc": [
+    "A fully renovated ground-floor apartment with a shared city garden, a few minutes from the Westergasfabriek. New kitchen, new bathroom, and floor heating throughout.",
+    "The owners are looking for tenants for at least twelve months. Viewings in person or by video."
+   ],
+   "feats": [
+    "Fully renovated in 2025",
+    "Floor heating throughout",
+    "Shared city garden",
+    "Two bedrooms",
+    "Minimum lease of 12 months"
+   ]
+  },
+  {
+   "id": "oud-west-corner-apartment",
+   "cat": "let",
+   "status": "available",
+   "title": "Corner apartment with windows on two sides",
+   "area": "Oud-West",
+   "price": "€3,800 per month",
+   "size": 104,
+   "beds": 3,
+   "baths": 2,
+   "furnished": "Furnished",
+   "energy": "B",
+   "when": "Available from 15 January 2027",
+   "imgs": [
+    "/p/facade-2.jpg",
+    "/p/dining-2.jpg",
+    "/p/living.jpg",
+    "/p/kitchen-2.jpg",
+    "/p/bath-2.jpg"
+   ],
+   "desc": [
+    "A corner apartment on the second floor with light from the east and the south. Around the corner from the Foodhallen and the Ten Katemarkt.",
+    "Furnished in a calm, warm style and ready to move into. The owners prefer a family or a couple."
+   ],
+   "feats": [
+    "Windows on two sides",
+    "Three bedrooms",
+    "Two bathrooms",
+    "Fully furnished",
+    "Ten Katemarkt around the corner"
+   ]
+  },
+  {
+   "id": "centrum-canal-studio",
+   "cat": "let",
+   "status": "rentedout",
+   "title": "Compact canal house apartment",
+   "area": "Centrum",
+   "price": "€2,400 per month",
+   "size": 55,
+   "beds": 1,
+   "baths": 1,
+   "furnished": "Furnished",
+   "energy": "C",
+   "when": "Rented out in October 2026",
+   "imgs": [
+    "/p/canal-2.jpg",
+    "/p/living-5.jpg",
+    "/p/kitchen-3.jpg",
+    "/p/bedroom-3.jpg"
+   ],
+   "desc": [
+    "A one-bedroom apartment in a seventeenth-century canal house, with beams in the ceiling and a view over the water.",
+    "Let for its owner to a tenant who stays for two years. Screening and contract handled by us."
+   ],
+   "feats": [
+    "Canal house from the seventeenth century",
+    "Original beams",
+    "One bedroom",
+    "Canal view"
+   ]
+  },
+  {
+   "id": "rivierenbuurt-apartment",
+   "cat": "let",
+   "status": "rentedout",
+   "title": "Quiet apartment with a balcony",
+   "area": "Rivierenbuurt",
+   "price": "€2,750 per month",
+   "size": 78,
+   "beds": 2,
+   "baths": 1,
+   "furnished": "Unfurnished",
+   "energy": "A",
+   "when": "Rented out in September 2026",
+   "imgs": [
+    "/p/facade-4.jpg",
+    "/p/living-2.jpg",
+    "/p/dining.jpg",
+    "/p/bedroom.jpg",
+    "/p/bath.jpg"
+   ],
+   "desc": [
+    "A calm second-floor apartment with a sunny balcony, close to the Amstel and the RAI.",
+    "Let for its owner within two weeks of listing, to a couple relocating for work."
+   ],
+   "feats": [
+    "Sunny balcony",
+    "Two bedrooms",
+    "Close to the Amstel",
+    "Ten minutes to the RAI"
+   ]
+  },
+  {
+   "id": "oud-zuid-townhouse",
+   "cat": "buy",
+   "status": "bought",
+   "title": "Townhouse with a garden and four bedrooms",
+   "area": "Oud-Zuid",
+   "price": "Price on request",
+   "size": 186,
+   "beds": 4,
+   "baths": 2,
+   "furnished": "",
+   "energy": "B",
+   "when": "Bought in October 2026",
+   "imgs": [
+    "/p/facade-1.jpg",
+    "/p/garden.jpg",
+    "/p/dining.jpg",
+    "/p/living.jpg",
+    "/p/stairs.jpg"
+   ],
+   "desc": [
+    "A townhouse over three floors with a deep garden behind it. Original details, a new kitchen, and room for a family that keeps growing.",
+    "We searched, valued, and bid for a family moving from New York. They got it on the first bid, below the asking price."
+   ],
+   "feats": [
+    "Three floors",
+    "Deep garden",
+    "Four bedrooms",
+    "New kitchen",
+    "Bought on the first bid"
+   ]
+  },
+  {
+   "id": "jordaan-upper-apartment",
+   "cat": "buy",
+   "status": "bought",
+   "title": "Upper apartment with a roof terrace",
+   "area": "Jordaan",
+   "price": "Price on request",
+   "size": 96,
+   "beds": 2,
+   "baths": 1,
+   "furnished": "",
+   "energy": "C",
+   "when": "Bought in August 2026",
+   "imgs": [
+    "/p/facade-2.jpg",
+    "/p/living-3.jpg",
+    "/p/kitchen.jpg",
+    "/p/bedroom-2.jpg",
+    "/p/bath.jpg"
+   ],
+   "desc": [
+    "The top two floors of a canal-side building, with a private roof terrace over the rooftops of the Jordaan.",
+    "Our client, an expat who had rented for five years, wanted to finally own. We guided the bid, the contract, and the notary."
+   ],
+   "feats": [
+    "Private roof terrace",
+    "Two floors",
+    "Two bedrooms",
+    "Leasehold bought off until 2075"
+   ]
+  },
+  {
+   "id": "de-pijp-first-home",
+   "cat": "buy",
+   "status": "bought",
+   "title": "First home near the Sarphatipark",
+   "area": "De Pijp",
+   "price": "Price on request",
+   "size": 64,
+   "beds": 1,
+   "baths": 1,
+   "furnished": "",
+   "energy": "A",
+   "when": "Bought in June 2026",
+   "imgs": [
+    "/p/facade-3.jpg",
+    "/p/living-6.jpg",
+    "/p/kitchen-2.jpg",
+    "/p/bedroom-3.jpg"
+   ],
+   "desc": [
+    "A compact, bright apartment one street from the Sarphatipark, ready to move into.",
+    "A first purchase for a young professional from Singapore. We helped with the mortgage advisor, the valuation, and the bid."
+   ],
+   "feats": [
+    "Ready to move into",
+    "One bedroom",
+    "Energy label A",
+    "One street from the Sarphatipark"
+   ]
+  }
+ ]
+}
