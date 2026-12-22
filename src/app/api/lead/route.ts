@@ -12,6 +12,10 @@ export async function POST(request: Request) {
   if (!isGuide && body.privacy !== 'yes') {
     return NextResponse.json({ ok: false, error: 'Please agree to the privacy policy so we may answer you.' }, { status: 422 });
   }
+  // Every field is mandatory. The form sends each field it shows, so an empty one was skipped.
+  if (Object.entries(body).some(([k, v]) => k !== 'website' && typeof v === 'string' && !v.trim())) {
+    return NextResponse.json({ ok: false, error: 'Please fill in all the fields.' }, { status: 422 });
+  }
   const extra = [
     ['Name and role', body.nameRole], ['Employees relocating per year', body.volume],
     ['Household', body.household], ['Wants to', body.intent], ['Moving', body.moving], ['Notes', body.notes],

@@ -445,7 +445,8 @@
                 "Letting",
                 "Property management",
                 "For companies"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "First name",
@@ -458,7 +459,8 @@
               "label": "Last name",
               "name": "lastName",
               "type": "text",
-              "placeholder": "Your last name"
+              "placeholder": "Your last name",
+              "required": true
             },
             {
               "label": "Email",
@@ -471,7 +473,8 @@
               "label": "Phone number",
               "name": "phone",
               "type": "text",
-              "placeholder": "+1 ..."
+              "placeholder": "+1 ...",
+              "required": true
             },
             {
               "label": "Maximum monthly rent I can pay",
@@ -482,19 +485,20 @@
               "helpLink": {
                 "label": "See our requirements",
                 "href": "#gate"
-              }
+              },
+              "required": true
             },
             {
               "label": "A bit about yourself and what you are looking for",
               "name": "message",
               "type": "textarea",
-              "placeholder": "Tell us about your move"
+              "placeholder": "Tell us about your move",
+              "required": true
             },
             {
               "label": "How did you find us?",
               "name": "source",
               "type": "options",
-              "optional": true,
               "options": [
                 "Google",
                 "ChatGPT or another AI assistant",
@@ -502,7 +506,8 @@
                 "Our Amsterdam guide",
                 "Instagram, LinkedIn, TikTok or YouTube",
                 "Something else"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "Subscribe to our Amsterdam newsletter",
@@ -883,7 +888,8 @@
                 "Letting",
                 "Property management",
                 "For companies"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "First name",
@@ -896,7 +902,8 @@
               "label": "Last name",
               "name": "lastName",
               "type": "text",
-              "placeholder": "Your last name"
+              "placeholder": "Your last name",
+              "required": true
             },
             {
               "label": "Email",
@@ -909,7 +916,8 @@
               "label": "Phone number",
               "name": "phone",
               "type": "text",
-              "placeholder": "+1 ..."
+              "placeholder": "+1 ...",
+              "required": true
             },
             {
               "label": "Budget for your home",
@@ -919,19 +927,20 @@
               "helpLink": {
                 "label": "See our requirements",
                 "href": "/renting#gate"
-              }
+              },
+              "required": true
             },
             {
               "label": "A bit about yourself and what you are looking for",
               "name": "message",
               "type": "textarea",
-              "placeholder": "Tell us about your move"
+              "placeholder": "Tell us about your move",
+              "required": true
             },
             {
               "label": "How did you find us?",
               "name": "source",
               "type": "options",
-              "optional": true,
               "options": [
                 "Google",
                 "ChatGPT or another AI assistant",
@@ -939,7 +948,8 @@
                 "Our Amsterdam guide",
                 "Instagram, LinkedIn, TikTok or YouTube",
                 "Something else"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "Subscribe to our Amsterdam newsletter",
@@ -1279,7 +1289,8 @@
                 "Letting",
                 "Property management",
                 "For companies"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "First name",
@@ -1292,7 +1303,8 @@
               "label": "Last name",
               "name": "lastName",
               "type": "text",
-              "placeholder": "Your last name"
+              "placeholder": "Your last name",
+              "required": true
             },
             {
               "label": "Email",
@@ -1305,19 +1317,20 @@
               "label": "Phone number",
               "name": "phone",
               "type": "text",
-              "placeholder": "+1 ..."
+              "placeholder": "+1 ...",
+              "required": true
             },
             {
               "label": "A bit about yourself and what you are looking for",
               "name": "message",
               "type": "textarea",
-              "placeholder": "Tell us about your move"
+              "placeholder": "Tell us about your move",
+              "required": true
             },
             {
               "label": "How did you find us?",
               "name": "source",
               "type": "options",
-              "optional": true,
               "options": [
                 "Google",
                 "ChatGPT or another AI assistant",
@@ -1325,7 +1338,8 @@
                 "Our Amsterdam guide",
                 "Instagram, LinkedIn, TikTok or YouTube",
                 "Something else"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "Subscribe to our Amsterdam newsletter",
@@ -1601,13 +1615,15 @@
               "label": "Company",
               "name": "company",
               "type": "text",
-              "placeholder": "Company name"
+              "placeholder": "Company name",
+              "required": true
             },
             {
               "label": "Your name and role",
               "name": "nameRole",
               "type": "text",
-              "placeholder": "Name, role"
+              "placeholder": "Name, role",
+              "required": true
             },
             {
               "label": "Work email",
@@ -1620,19 +1636,20 @@
               "label": "Employees relocating per year",
               "name": "volume",
               "type": "text",
-              "placeholder": "1, 3, 10..."
+              "placeholder": "1, 3, 10...",
+              "required": true
             },
             {
               "label": "Anything we should know",
               "name": "message",
               "type": "textarea",
-              "placeholder": "Timelines, budgets, locations"
+              "placeholder": "Timelines, budgets, locations",
+              "required": true
             },
             {
               "label": "How did you find us?",
               "name": "source",
               "type": "options",
-              "optional": true,
               "options": [
                 "Google",
                 "ChatGPT or another AI assistant",
@@ -1640,7 +1657,8 @@
                 "Our Amsterdam guide",
                 "Instagram, LinkedIn, TikTok or YouTube",
                 "Something else"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "I agree to the privacy policy",
@@ -1927,7 +1945,8 @@
                 "Letting",
                 "Property management",
                 "For companies"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "First name",
@@ -1940,7 +1959,8 @@
               "label": "Last name",
               "name": "lastName",
               "type": "text",
-              "placeholder": "Your last name"
+              "placeholder": "Your last name",
+              "required": true
             },
             {
               "label": "Email",
@@ -1953,7 +1973,8 @@
               "label": "Phone number",
               "name": "phone",
               "type": "text",
-              "placeholder": "+1 ..."
+              "placeholder": "+1 ...",
+              "required": true
             },
             {
               "label": "Maximum monthly rent I can pay",
@@ -1964,19 +1985,20 @@
               "helpLink": {
                 "label": "See our requirements",
                 "href": "/renting#gate"
-              }
+              },
+              "required": true
             },
             {
               "label": "A bit about yourself and what you are looking for",
               "name": "message",
               "type": "textarea",
-              "placeholder": "Tell us about your move"
+              "placeholder": "Tell us about your move",
+              "required": true
             },
             {
               "label": "How did you find us?",
               "name": "source",
               "type": "options",
-              "optional": true,
               "options": [
                 "Google",
                 "ChatGPT or another AI assistant",
@@ -1984,7 +2006,8 @@
                 "Our Amsterdam guide",
                 "Instagram, LinkedIn, TikTok or YouTube",
                 "Something else"
-              ]
+              ],
+              "required": true
             },
             {
               "label": "Subscribe to our Amsterdam newsletter",
