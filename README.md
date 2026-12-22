@@ -27,6 +27,8 @@ All pages use the approved Site Studio design ("Kobu Light"), in `src/site/`:
 ## Search engines and AI assistants
 - `site.config.json`: the real domain, in one place. Every other address answers
   with noindex by itself, so there is nothing to switch at the cutover
+- `guidePdf` in the same file: shows the form for the free PDF guide on /blog.
+  Off until the PDF exists
 - `src/lib/schema.ts`: structured data. Only what a visitor can also read
 - `src/lib/liveMeta.json`: titles and descriptions of the old site, kept for the
   move. Delete an entry to let the CMS decide again

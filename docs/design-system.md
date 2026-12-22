@@ -122,7 +122,7 @@ Shared code: `src/components/service/ServiceShell.tsx` (nav, drawer, pop-up, foo
 ---
 
 ## 5. Copy voice
-Short sentences, plain words, honest and warm. Say the hard thing kindly. Every process step ends in something concrete. Qualification framed as honest advice. Currency €80.000 / €2200 style. Sentence case everywhere in Inter. NEVER an em dash. The fourth service is always "Corporate", never "B2B" (the URL stays /b2b).
+Short sentences, plain words, honest and warm. Say the hard thing kindly. Every process step ends in something concrete. Qualification framed as honest advice. Currency €80.000 / €2500 style. Sentence case everywhere in Inter. NEVER an em dash. The fourth service is always "Corporate", never "B2B" (the URL stays /b2b).
 
 ## 6. Sharing and SEO layer
 - **Share cards**: every page passes `...shareMeta('<page>')` (src/lib/og.ts): branded 1200x630 card from `public/og/<page>.jpg` + twitter summary_large_image. `OG_BASE` flips to amsterdamlifehomes.com at cutover.
