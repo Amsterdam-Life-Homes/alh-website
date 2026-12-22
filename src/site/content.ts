@@ -2,9 +2,13 @@
 // appears in more than one place is written as {{name}} in pages.json and
 // shell.json and lives once in facts.json: change it there and it changes in the
 // text, the form hints, the page descriptions and the FAQ data for search.
-import facts from './facts.json';
+import factsRaw from './facts.json';
 import pagesRaw from './pages.json';
 import shellRaw from './shell.json';
+
+// The example of our fee follows from the minimum rent: one month plus 21% VAT.
+const rent = Number(factsRaw.minRent.replace(/\D/g, ''));
+const facts = { ...factsRaw, feeExample: `€${Math.round(rent * 1.21)}` };
 
 const fill = <T,>(raw: T): T =>
   JSON.parse(JSON.stringify(raw).replace(/\{\{(\w+)\}\}/g, (_, key: string) => {

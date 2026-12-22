@@ -9,7 +9,7 @@ import type { ArticleListItem } from '../../lib/types';
 import { CHAPTER_PAGE } from '../../lib/chapters';
 import { shareMeta } from '../../lib/og';
 import { crumbs, graph, ORG, orgNode } from '../../lib/schema';
-import { SITE_URL } from '../../lib/site';
+import { GUIDE_PDF, SITE_URL } from '../../lib/site';
 import { facts } from '../../site/content';
 import { SitePage } from '../../site/SitePage';
 import { crop, fullSize, Go, Name } from '../../site/parts';
@@ -127,7 +127,7 @@ export default async function BlogPage() {
   );
 
   const letter = (
-    <section key="letter" className={SEC}>
+    <section key="letter" id="letter" className={SEC}>
       <div className="kwrap kstate gletter">
         <div dangerouslySetInnerHTML={{ __html: krev(`We write these the way we would explain them to a friend. No jargon, no scare tactics, just what we learned housing ${facts.homes} expats.`, 'p') }} />
         <form data-newsletter noValidate>
@@ -195,7 +195,7 @@ export default async function BlogPage() {
           </div>
         </section>
       );
-      if (s.key === 'housing') return [chapter, guideForm, cityMap];
+      if (s.key === 'housing') return GUIDE_PDF ? [chapter, guideForm, cityMap] : [chapter, cityMap];
       if (s.key === 'money') return [chapter, letter];
       return [chapter];
     }),
@@ -223,7 +223,7 @@ export default async function BlogPage() {
                 We are a boutique real estate agency in Amsterdam, run by local expats. We know how much a move can take
                 out of you, so we gladly share everything we have learned.
               </p>
-              <Go href="#leadmagnet" sm>Get our free step-by-step guide</Go>
+              {GUIDE_PDF ? <Go href="#leadmagnet" sm>Get our free step-by-step guide</Go> : <Go href="#letter" sm>Get our articles by email</Go>}
             </div>
           </div>
         }

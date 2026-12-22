@@ -343,6 +343,7 @@
           "title": "Our fee",
           "price": "{{rentFee}}",
           "paras": [
+            "For a home of {{minRent}} a month, our fee is {{feeExample}} in total, VAT included.",
             "This includes everything: the search, viewings, negotiations, contract review, move-in inspection, and full support after you get the keys, utilities, internet, TV, home and liability insurance, health insurance, and a phone plan setup.",
             "From the moment we start, our team personally searches for your home every day. But it is not just the search. It is {{yearsWord}} years of knowing which streets are quiet, which buildings have good landlords, and which neighbourhoods actually fit the way you live. That kind of knowledge does not show up on a listing."
           ],
@@ -1110,7 +1111,7 @@
               "title": "Tenants and day-to-day",
               "lines": [
                 "First point of contact for your tenants",
-                "Repairs and maintenance arranged with trusted local tradespeople",
+                "Repairs and maintenance through our own network of handymen, plumbers, and other specialists",
                 "Regular check-ins, so small issues stay small"
               ]
             },
