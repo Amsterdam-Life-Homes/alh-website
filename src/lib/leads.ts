@@ -1,5 +1,6 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
+import { checkBotId } from 'botid/server';
 import { after, NextResponse } from 'next/server';
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -20,6 +21,20 @@ function tooMany(ip: string) {
   return recent.length > 6;
 }
 
+// Vercel BotID, an invisible captcha: the browser solves a puzzle in the background
+// (src/instrumentation-client.ts, same level there). If the check itself is down,
+// the request goes through: better one spam message than a lost client.
+async function isScript() {
+  try {
+    const { isBot: bot } = await checkBotId({ advancedOptions: { checkLevel: 'basic' } });
+    if (bot) console.warn('[lead] refused by BotID');
+    return bot;
+  } catch (e) {
+    console.error('[lead] BotID check failed:', (e as Error)?.message);
+    return false;
+  }
+}
+
 const refuse = (error: string, status: number) => NextResponse.json({ ok: false, error }, { status });
 
 /** The checks every form shares. Returns the form's fields, or the refusal to send back. */
@@ -36,6 +51,7 @@ export async function readForm(request: Request): Promise<{ body: Record<string,
     return refuse('Invalid request.', 400);
   }
   if (isBot(body)) return NextResponse.json({ ok: true });
+  if (await isScript()) return refuse('We could not check that you are a person. Please reload the page and try again, or use the email address on this page.', 403);
   const email = clean(body.email, 200);
   if (!EMAIL_RE.test(email)) return refuse('Please enter a valid email address.', 422);
   if (tooMany(request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown')) {
