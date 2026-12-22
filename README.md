@@ -14,14 +14,30 @@ alh-website.vercel.app until the domain cutover, after which this app serves
 - Fonts: Mixta (licensed display face, self-hosted) + Inter
 
 ## Design system
-All pages except the blog use the approved Site Studio design ("Kobu Light"),
-in `src/site/`:
+All pages use the approved Site Studio design ("Kobu Light"), in `src/site/`:
 - `pages.json`, `shell.json`, `listings.json`: all copy, menu, footer, homes
+- `facts.json`: figures and fees used in more than one place. The copy says
+  `{{minRent}}`; change the value once and it changes everywhere
+- `imageSizes.json` and `public/s/`: made by `node scripts/image-sizes.mjs`, run
+  it after adding or replacing a picture
 - `render.ts`, `shell.ts`: sections, menu and footer as server-rendered HTML
-- `site.css`: styles, scoped to `.alh` so the blog keeps its own look
+- `site.css`, `guide.css`: styles, scoped to `.alh`
 - `behaviour.ts`: menu, scroll effects, hover underscore, forms
 
-The blog still follows `Website/ALH-Design-System-v2.md`, with the new menu and footer.
+## Search engines and AI assistants
+- `site.config.json`: the real domain, in one place. Every other address answers
+  with noindex by itself, so there is nothing to switch at the cutover
+- `src/lib/schema.ts`: structured data. Only what a visitor can also read
+- `src/lib/liveMeta.json`: titles and descriptions of the old site, kept for the
+  move. Delete an entry to let the CMS decide again
+- `src/lib/chapters.json`: the eight chapter pages the old site had
+- `scripts/indexnow.mjs`: tells Bing which pages changed, after the cutover
+
+## Cookies and measuring
+Nothing is measured until `NEXT_PUBLIC_GTM_ID` is set in Vercel (Production).
+Then visitors get a question, and Google Tag Manager only loads after a yes, only
+on the real domain. Look at the question on a test link with `?cookies=1`.
+Approve the new text of the Cookie Policy first: it now says we do not track.
 
 ## Hidden portfolio
 The homes in `listings.json` are examples, so visitors get a 404 on
@@ -37,8 +53,9 @@ works, the visitor sees an error, never a false "thank you".
 
 ## Client rules (non-negotiable)
 - No em dashes anywhere (code, comments, copy, generated content)
-- No author bylines, no avatars, no publish/updated dates. Read time is the only
-  article meta shown. Article JSON-LD omits author and date fields.
+- No author bylines, no avatars, no publish/updated dates on the page. Read time
+  is the only article meta shown. The structured data names the agency as author
+  and gives the dates, for search engines only.
 - No fabricated statistics or testimonials. Verified stats only:
   250+ expats housed, 9+ yrs experience, 85% referrals.
 - Service-page copy is verbatim from the client's approved pages; only obvious
