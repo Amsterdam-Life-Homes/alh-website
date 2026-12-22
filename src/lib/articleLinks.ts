@@ -1,7 +1,10 @@
+import retired from './retired.json';
+
 // Repairs links as they were typed in the articles over the years.
 const OLD_PAGES: Record<string, string> = {
   '/expat-housing': '/renting',
   '/blog/neighborhoods': '/blog#neighborhoods',
+  ...Object.fromEntries(Object.entries(retired).map(([from, to]) => [`/blog/${from}`, `/blog/${to}`])),
 };
 
 export function articleHref(raw?: string): string {
@@ -18,4 +21,11 @@ export function articleHref(raw?: string): string {
   const page = OLD_PAGES[path.replace(/\/$/, '')];
   if (page) return page.includes('#') ? page : page + hash;
   return href;
+}
+
+/** The article a link points to, or null when it goes anywhere else. */
+export function articleSlug(href: string): string | null {
+  const m = href.match(/^\/blog\/([^/?#]+)/);
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch { return m[1]; }
 }

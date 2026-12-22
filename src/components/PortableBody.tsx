@@ -1,4 +1,4 @@
-import { articleHref } from '../lib/articleLinks';
+import { articleHref, articleSlug } from '../lib/articleLinks';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import { urlForImage } from '../sanity/lib/image';
@@ -21,7 +21,9 @@ export const headingText = (b: PortableTextBlock) =>
 export const headingId = (b: PortableTextBlock) =>
   `${headingText(b).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)}-${(b._key ?? '').slice(0, 4)}`;
 
-const components: PortableTextComponents = {
+// `live` holds the addresses under /blog that exist. A link to a guide that is
+// still a draft shows as plain text, and turns into a link once it is published.
+const componentsFor = (live: Set<string>): PortableTextComponents => ({
   block: {
     normal: ({ children }) => <p>{children}</p>,
     h2: ({ children, value }) => <h2 id={headingId(value)}>{children}</h2>,
@@ -40,6 +42,8 @@ const components: PortableTextComponents = {
     em: ({ children }) => <em>{children}</em>,
     link: ({ children, value }) => {
       const href = articleHref((value as { href?: string })?.href);
+      const slug = articleSlug(href);
+      if (slug && !live.has(slug)) return <>{children}</>;
       const external = /^https?:\/\//.test(href);
       return (
         <a
@@ -103,9 +107,9 @@ const components: PortableTextComponents = {
       );
     },
   },
-};
+});
 
-export function PortableBody({ value }: { value: PortableTextBlock[] }) {
+export function PortableBody({ value, live }: { value: PortableTextBlock[]; live: Set<string> }) {
   if (!value || value.length === 0) return null;
-  return <PortableText value={value} components={components} />;
+  return <PortableText value={value} components={componentsFor(live)} />;
 }

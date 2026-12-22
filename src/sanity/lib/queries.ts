@@ -3,6 +3,10 @@ import { client } from './client';
 import { urlForImage } from './image';
 import type { Article, ArticleListItem, Category } from '../../lib/types';
 import { normalizeCategory } from '../../lib/sections';
+import retired from '../../lib/retired.json';
+
+// Replaced articles redirect (next.config.mjs), so they are in no list.
+const isLive = (slug: string) => !(slug in retired);
 
 const ARTICLE_PROJECTION = `{
   _id,
@@ -132,7 +136,7 @@ function toListItem(doc: RawDoc): ArticleListItem {
 /** The slim article list for the index and related rails. */
 export async function getArticleList(): Promise<ArticleListItem[]> {
   if (!client) return [];
-  return (await client.fetch<RawDoc[]>(ARTICLE_LIST_QUERY)).map(toListItem);
+  return (await client.fetch<RawDoc[]>(ARTICLE_LIST_QUERY)).filter((d) => isLive(d.slug)).map(toListItem);
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
@@ -143,5 +147,5 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
 
 export async function getAllSlugs(): Promise<string[]> {
   if (!client) return [];
-  return client.fetch<string[]>(SLUGS_QUERY);
+  return (await client.fetch<string[]>(SLUGS_QUERY)).filter(isLive);
 }

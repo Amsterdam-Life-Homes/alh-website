@@ -112,6 +112,7 @@ export default async function ArticlePage(
   // the rest by relevance: same chapter, then chapters this article is also
   // relevant to, then anything else. `all` is newest-first throughout.
   const pool = all.filter((a) => a.slug !== article.slug);
+  const live = new Set([...Object.keys(CHAPTERS), ...all.map((a) => a.slug)]);
   const picked = (article.relatedSlugs ?? [])
     .map((rs) => pool.find((a) => a.slug === rs))
     .filter((a): a is (typeof pool)[number] => Boolean(a));
@@ -209,7 +210,7 @@ export default async function ArticlePage(
                 <ul>{article.keyTakeaways.map((k, i) => <li key={i}>{k}</li>)}</ul>
               </div>
             ) : null}
-            <PortableBody value={bodyStart} />
+            <PortableBody value={bodyStart} live={live} />
             <form className="anews" data-newsletter noValidate>
               <p className="kh kM">Our Amsterdam guide in your inbox</p>
               <p>Receive our articles by email. No fluff, no spam. Unsubscribe anytime.</p>
@@ -220,7 +221,7 @@ export default async function ArticlePage(
               <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <p className="sent" role="status" />
             </form>
-            <PortableBody value={bodyEnd} />
+            <PortableBody value={bodyEnd} live={live} />
             <p className="asvc">{service.lead} <Link href={service.href}>{service.label}</Link>.</p>
           </article>
         </div>
