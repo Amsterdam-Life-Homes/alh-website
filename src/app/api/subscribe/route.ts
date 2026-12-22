@@ -16,6 +16,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Please enter a valid email address.' }, { status: 422 });
   }
 
-  console.info('[subscribe] captured', { email });
+  console.info('[subscribe] captured');
   return NextResponse.json({ ok: true });
 }
