@@ -7,6 +7,10 @@ import { SITE_HOST } from '../lib/site';
 // Vercel. Look at the question on a test link with ?cookies=1 (loads nothing).
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const KEY = 'alh-cookies';
+// Ways to reach us, and the name Analytics gets for a click on them.
+const CONTACT = [
+  ['https://cal.com/', 'booking_click'], ['https://wa.me/', 'whatsapp_click'], ['tel:', 'phone_click'], ['mailto:', 'email_click'],
+];
 type Win = Window & { dataLayer?: unknown[]; alhGtm?: boolean };
 
 function load() {
@@ -41,7 +45,9 @@ export function Consent() {
     const click = (e: MouseEvent) => {
       const t = e.target as Element;
       if (t.closest('[data-cookies]')) setOpen(true);
-      if (t.closest('a[href*="cal.com/"]')) push({ event: 'booking_click', page: window.location.pathname });
+      const href = t.closest('a[href]')?.getAttribute('href') ?? '';
+      const kind = CONTACT.find(([start]) => href.startsWith(start));
+      if (kind) push({ event: kind[1], page: window.location.pathname });
     };
     window.addEventListener('alh:sent', sent);
     document.addEventListener('click', click);

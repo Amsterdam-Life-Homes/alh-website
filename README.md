@@ -41,6 +41,10 @@ Then visitors get a question, and Google Tag Manager only loads after a yes, onl
 on the real domain. Look at the question on a test link with `?cookies=1`.
 Approve the new text of the Cookie Policy first: it now says we do not track.
 
+Events for Tag Manager, never with personal data: `form_sent` (form, interest),
+`booking_click`, `whatsapp_click`, `phone_click` and `email_click` (page). Each needs
+a GA4 event tag in Tag Manager and must be marked as a key event in Analytics.
+
 ## Hidden portfolio
 The homes in `listings.json` are examples, so visitors get a 404 on
 `/properties` and see no links to it. To see it in your own browser, open
