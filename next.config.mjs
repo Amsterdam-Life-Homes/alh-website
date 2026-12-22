@@ -1,9 +1,26 @@
+import site from './site.config.json' with { type: 'json' };
+
+const REAL_HOST = site.host.replace(/\./g, '\\.');
+
+// Watched, not enforced yet: the browser console shows what this would block.
+// Enforce it (rename the header) once the live site has run clean for a while.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://www.googletagmanager.com https://*.google-analytics.com",
+  "font-src 'self'",
+  "media-src 'self'",
+  "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+  'frame-src https://cal.com https://www.googletagmanager.com',
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 /** @type {import('next').NextConfig} */
-
-// Chapter pages of the old Framer blog that have no page of their own here.
-const OLD_CHAPTERS = 'eat-and-drinks|finance|immigration|life-and-culture|need-to-know|neighborhoods|see-and-do|work';
-
 const nextConfig = {
+  poweredByHeader: false,
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.sanity.io' },
@@ -11,8 +28,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: `/blog/:chapter(${OLD_CHAPTERS})`, destination: '/blog', permanent: true },
-      // Not migrated to Sanity yet: temporary, so the address keeps its value.
+      // Still a draft in Sanity: temporary, so the address keeps its value.
       { source: '/blog/ikea-alternatives-netherlands', destination: '/blog', permanent: false },
       { source: '/expat-housing', destination: '/renting', permanent: true },
       { source: '/privacy', destination: '/legal/privacy-policy', permanent: true },
@@ -28,10 +44,22 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         ],
       },
-      // Google only gets the real domain; test links stay out of search.
-      { source: '/:path*', has: [{ type: 'host', value: '.*\\.vercel\\.app' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+      // The Studio brings its own scripts and may be opened inside sanity.io.
+      {
+        source: '/((?!studio).*)',
+        headers: [
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+          { key: 'Content-Security-Policy-Report-Only', value: CSP },
+        ],
+      },
+      { source: '/studio/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+      // Only the real domain may be indexed. Every other address, test links and
+      // *.vercel.app included, says noindex, so there is nothing to switch.
+      { source: '/:path*', missing: [{ type: 'host', value: REAL_HOST }], headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     ];
   },
 };
