@@ -10,7 +10,6 @@ import { HelpCta } from '../../components/HelpCta';
 import { CityMap, type AreaTip } from '../../components/CityMap';
 import { AREA_GUIDES } from '../../lib/neighborhoods';
 import styles from './blog.module.css';
-import navStyles from '../../components/SiteNav.module.css';
 
 function SearchIcon() {
   return (
@@ -21,15 +20,16 @@ function SearchIcon() {
   );
 }
 
-async function postEmail(endpoint: string, payload: Record<string, unknown>) {
+async function postEmail(endpoint: string, payload: Record<string, unknown>): Promise<boolean> {
   try {
-    await fetch(endpoint, {
+    const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    return res.ok;
   } catch {
-    /* stub endpoint */
+    return false;
   }
 }
 
@@ -48,10 +48,6 @@ export default function BlogIndex({ articles }: { articles: ArticleListItem[] })
   // How far (0-64px) the category bar has pushed the site menu off the top.
   // Scroll-linked: 1px of scroll moves both bars exactly 1px.
   const [prog, setProg] = useState(0);
-  // The ALH collapse runs on its own thresholds: it starts before the bar
-  // docks (head start for the 0.65s letters) and re-expands only once the
-  // bar has moved well clear of the logo row on the way back up.
-  const [mini, setMini] = useState(false);
 
   const gmenuRef = useRef<HTMLElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
@@ -116,11 +112,6 @@ export default function BlogIndex({ articles }: { articles: ArticleListItem[] })
       // Hysteresis: docked latches at 64 and releases only below 56, so the
       // layout-affecting docked styles cannot flap at the threshold.
       setCompact((c) => (p >= 64 ? true : p <= 56 ? false : c));
-      // The collapse starts almost as soon as the handoff begins (the bar is
-      // still ~60px below the logo row then), so the logo is small before
-      // the bar carries the menu titles into its row; it re-expands only
-      // when the bar has dropped back out of that row.
-      setMini((m) => (p >= 6 ? true : p <= 2 ? false : m));
       // Soft close: if the scroll comes to rest inside the handoff zone, the
       // page gently scrolls the few remaining pixels toward the nearest end,
       // so the bars never sit half-migrated. The timer resets on every scroll
@@ -256,41 +247,7 @@ export default function BlogIndex({ articles }: { articles: ArticleListItem[] })
 
   return (
     <div className={styles.page}>
-      <SiteNav offset={prog} brandLifted />
-
-      {/* Viewport-fixed logo and contact button at the site menu's exact
-          coordinates. They never move: the menus slide beneath them. */}
-      <div className={styles.brandFix}>
-        {/* Each word's tail lives in a clipped window that narrows to zero
-            while its letters slide left, so on laptop widths the logo closes
-            up to "ALH" once the bar docks: the A never moves, L and then H
-            slide left against it. Full logo everywhere above 1895px. */}
-        <Link
-          href="/"
-          className={`${navStyles.logoWrap}${mini ? ` ${styles.logoMini}` : ''}`}
-          aria-label="Amsterdam Life Homes home"
-        >
-          <span className={navStyles.logo} aria-hidden="true">
-            <span>A</span>
-            <span className={`${styles.lrest} ${styles.lr10}`}>
-              <span className={styles.lin}>msterdam&nbsp;</span>
-            </span>
-            <span>L</span>
-            <span className={`${styles.lrest} ${styles.lr4}`}>
-              <span className={styles.lin}>ife&nbsp;</span>
-            </span>
-            <span>H</span>
-            <span className={`${styles.lrest} ${styles.lr6}`}>
-              <span className={styles.lin}>omes</span>
-            </span>
-          </span>
-        </Link>
-      </div>
-      <div className={`${styles.brandFix} ${styles.brandFixR}`}>
-        <a href="/contact" className={navStyles.cta}>
-          Contact us
-        </a>
-      </div>
+      <SiteNav offset={prog} />
 
       {/* MASTHEAD */}
       <div className={styles.content}>
@@ -591,7 +548,7 @@ export default function BlogIndex({ articles }: { articles: ArticleListItem[] })
           </button>
           <span className={styles.eyebrow}>Stay in the loop</span>
           <h3 className={styles.nlpopTitle}>
-            New guides, <em>straight from us.</em>
+            Our Amsterdam guide <em>in your inbox.</em>
           </h3>
           <p className={styles.nlpopLead}>Receive our articles by email. No fluff, no spam. Unsubscribe anytime.</p>
           <form
@@ -599,11 +556,13 @@ export default function BlogIndex({ articles }: { articles: ArticleListItem[] })
             onSubmit={(e) => {
               e.preventDefault();
               const input = e.currentTarget.querySelector<HTMLInputElement>('input');
-              void postEmail('/api/subscribe', { email: input?.value ?? '' });
-              setPopState('dismissed');
+              void postEmail('/api/subscribe', { email: input?.value ?? '' }).then((ok) => {
+                if (ok) setPopState('dismissed');
+                else window.alert('We could not sign you up just now. Please try again later.');
+              });
             }}
           >
-            <input type="email" placeholder="name@email.com" aria-label="Email address" />
+            <input type="email" required placeholder="name@email.com" aria-label="Email address" />
             <button type="submit">Keep me posted</button>
           </form>
           <p className={styles.nlpopFine}>We treat your inbox the way we treat your house search: with care.</p>
@@ -625,7 +584,7 @@ export default function BlogIndex({ articles }: { articles: ArticleListItem[] })
                   Thank <em>you.</em>
                 </h3>
                 <p style={{ marginTop: 12, fontSize: '15.5px', color: 'var(--body-text)', lineHeight: 1.55 }}>
-                  Your guide is on its way to your inbox. If we can help with your search, we will be in touch.
+                  We have your request and will email you the guide. If we can help with your search, we will be in touch.
                 </p>
                 <div className={styles.modalFoot} style={{ justifyContent: 'flex-end' }}>
                   <button type="button" className={styles.btnDark} onClick={closeGuide}>Close</button>
@@ -652,8 +611,10 @@ export default function BlogIndex({ articles }: { articles: ArticleListItem[] })
                       budget,
                       moving,
                       notes,
+                    }).then((ok) => {
+                      if (ok) setModalSent(true);
+                      else window.alert('Something went wrong and your request was not sent. Please try again later.');
                     });
-                    setModalSent(true);
                   }}
                 >
                   <div className={styles.frow}>

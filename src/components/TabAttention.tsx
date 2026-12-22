@@ -2,55 +2,42 @@
 
 import { useEffect } from 'react';
 
-// Background-tab attention: while the tab is hidden the title crawls like a
-// ticker and the favicon cycles through brand colors; the moment the tab is
-// focused again both snap back to the page's own title and the gold roundel.
-// Browsers throttle hidden-tab timers to roughly one tick per second, which
-// sets the crawl's pace; Safari ignores dynamic favicons (crawl still works).
+// The tab icon is the logo's "A", switching between dark and light. While the
+// tab is hidden the title also crawls like a ticker; on return it snaps back.
+// Safari ignores changing icons and simply shows the first one.
 const CRAWL = 'Amsterdam Life Homes · expat housing in Amsterdam · ';
-const FRAMES = ['/fav/f0.png', '/fav/f1.png', '/fav/f2.png', '/fav/f3.png'];
+const FRAMES = ['/fav/a-dark.png', '/fav/a-light.png'];
 
 export function TabAttention() {
   useEffect(() => {
-    let timer: ReturnType<typeof setInterval> | null = null;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let step = 0;
-    let savedTitle = document.title;
+    const swap = calm ? null : setInterval(() => {
+      step += 1;
+      document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]').forEach((l) => { l.href = FRAMES[step % 2]; });
+    }, 1400);
 
-    const icon = (): HTMLLinkElement => {
-      let l = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-      if (!l) {
-        l = document.createElement('link');
-        l.rel = 'icon';
-        document.head.appendChild(l);
-      }
-      return l;
+    let crawl: ReturnType<typeof setInterval> | null = null;
+    let savedTitle = '';
+    const stop = () => {
+      if (!crawl) return;
+      clearInterval(crawl);
+      crawl = null;
+      document.title = savedTitle;
     };
-    const savedIcon = icon().href;
-
-    const start = () => {
-      if (timer) return;
+    const onVis = () => {
+      if (!document.hidden) return stop();
+      if (crawl || calm) return;
       savedTitle = document.title;
-      step = 0;
-      timer = setInterval(() => {
-        step += 1;
-        const i = step % CRAWL.length;
+      let i = 0;
+      crawl = setInterval(() => {
+        i = (i + 1) % CRAWL.length;
         document.title = CRAWL.slice(i) + CRAWL.slice(0, i);
-        icon().href = FRAMES[step % FRAMES.length];
       }, 700);
     };
-    const stop = () => {
-      if (timer) clearInterval(timer);
-      timer = null;
-      document.title = savedTitle;
-      icon().href = savedIcon;
-    };
-    const onVis = () => (document.hidden ? start() : stop());
-
-    if (process.env.NODE_ENV !== 'production') {
-      (window as unknown as Record<string, unknown>).__tabAttention = true;
-    }
     document.addEventListener('visibilitychange', onVis);
     return () => {
+      if (swap) clearInterval(swap);
       document.removeEventListener('visibilitychange', onVis);
       stop();
     };

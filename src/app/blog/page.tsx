@@ -3,6 +3,9 @@ import { getArticleList } from '../../sanity/lib/queries';
 import { JsonLd } from '../../components/JsonLd';
 import BlogIndex from './BlogIndex';
 import { shareMeta } from '../../lib/og';
+import shell from '../../site/shell.json';
+
+const CONTACT_EMAIL = shell.footer.contact.find((c) => c.includes('@'));
 
 const share = shareMeta('blog');
 
@@ -37,7 +40,7 @@ export default async function BlogPage() {
       '@type': 'Organization',
       name: 'Amsterdam Life Homes',
       url: base,
-      email: 'hello@amsterdamlifehomes.com',
+      email: CONTACT_EMAIL,
       telephone: '+31 6 1374 9944',
       description:
         'We help fellow expats rent, let, and buy their home in Amsterdam.',

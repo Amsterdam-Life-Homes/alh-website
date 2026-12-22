@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { inter, mixta } from '../lib/fonts';
+import { inter, logoSerif, mixta } from '../lib/fonts';
 import { TabAttention } from '../components/TabAttention';
 import './globals.css';
 
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mixta.variable}`}>
+    <html lang="en" className={`${inter.variable} ${mixta.variable} ${logoSerif.variable}`}>
       <body>
         <TabAttention />
         {children}

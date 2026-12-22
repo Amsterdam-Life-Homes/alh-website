@@ -2,10 +2,10 @@
 
 The ALH website, migrated off Framer onto our own stack. Started as the blog
 pilot ("The Amsterdam Guide"); now hosts the full site: the blog plus the
-renting, letting, buying, b2b, and contact pages. Preview at
+renting, letting, buying, b2b, about, reviews, contact and legal pages. Preview at
 alh-website.vercel.app until the domain cutover, after which this app serves
-`amsterdamlifehomes.com`. Service pages ship with `robots: noindex,follow`
-until that cutover (the Framer pages stay canonical).
+`amsterdamlifehomes.com`. Every `*.vercel.app` address answers with
+`X-Robots-Tag: noindex`, so nothing has to be switched at the cutover.
 
 ## Stack
 - Next.js (App Router), deployed to Vercel (project `alh-website`, team `alh-wc`)
@@ -14,17 +14,33 @@ until that cutover (the Framer pages stay canonical).
 - Fonts: Mixta (licensed display face, self-hosted) + Inter
 
 ## Design system
-`Website/ALH-Design-System-v2.md` (repo-adjacent, in the client project folder)
-is the law: "Warm Paper" tokens, hard rules, page recipes. The renting page is
-the reference implementation; /letting, /buying, /b2b, and /contact compose the
-shared parts in `src/components/service/` (ServiceShell + bands).
+All pages except the blog use the approved Site Studio design ("Kobu Light"),
+in `src/site/`:
+- `pages.json`, `shell.json`, `listings.json`: all copy, menu, footer, homes
+- `render.ts`, `shell.ts`: sections, menu and footer as server-rendered HTML
+- `site.css`: styles, scoped to `.alh` so the blog keeps its own look
+- `behaviour.ts`: menu, scroll effects, hover underscore, forms
+
+The blog still follows `Website/ALH-Design-System-v2.md`, with the new menu and footer.
+
+## Hidden portfolio
+The homes in `listings.json` are examples, so visitors get a 404 on
+`/properties` and see no links to it. To see it in your own browser, open
+`/api/preview?key=<PREVIEW_KEY>`; `/api/preview?off=1` hides it again. On test
+links and locally no key is needed. Real homes in? Set `PORTFOLIO_LIVE` to
+`true` in `src/site/portfolio.ts` and add the pages to `src/app/sitemap.ts`.
+
+## Forms
+`/api/lead` and `/api/subscribe` store requests in Sanity (type Lead) and mail
+form requests through Resend. Settings: see `.env.local.example`. If neither
+works, the visitor sees an error, never a false "thank you".
 
 ## Client rules (non-negotiable)
 - No em dashes anywhere (code, comments, copy, generated content)
 - No author bylines, no avatars, no publish/updated dates. Read time is the only
   article meta shown. Article JSON-LD omits author and date fields.
 - No fabricated statistics or testimonials. Verified stats only:
-  250+ expats housed, 3.5 wks average search, 8+ yrs experience, 85% referrals.
+  250+ expats housed, 9+ yrs experience, 85% referrals.
 - Service-page copy is verbatim from the client's approved pages; only obvious
   typos are corrected.
 
