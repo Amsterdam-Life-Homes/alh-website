@@ -24,7 +24,7 @@ export default function Page() {
         <li><strong>When you subscribe to our newsletter:</strong> your email address. We only use it with your consent, and you can withdraw that at any time by emailing us.</li>
         <li><strong>When you visit the website:</strong> technical data such as your IP address and browser type, which our hosting provider processes to deliver the site and keep it secure. The legal basis is our legitimate interest in a safe, working website.</li>
       </ul>
-      <p>Please do not send passports, payslips or other sensitive documents through the forms on this website.</p>
+      <p>Please do not send passports, payslips or other sensitive documents through the forms on this website. We use an automatic check by Vercel to protect our forms against spam.</p>
       <h2>Who processes your data for us</h2>
       <p>We never sell your data. We use service providers who process it on our behalf: Vercel (website hosting), Resend (sending your form request to our own inbox) and Google Workspace (our email and the spreadsheet in which we keep form requests). Some of these companies are based outside the European Economic Area. Where data is transferred there, this happens under the safeguards that European privacy law requires.</p>
       <p>Video calls are booked through Cal.com. When you follow that link, you leave our website and Cal.com&apos;s own privacy policy applies as well.</p>
