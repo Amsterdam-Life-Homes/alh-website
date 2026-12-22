@@ -15,6 +15,7 @@ export const orgNode: Node = {
   name: SITE_NAME,
   ...(legal.name ? { legalName: legal.name } : {}),
   ...(legal.vat ? { vatID: legal.vat } : {}),
+  ...(legal.kvk ? { identifier: { '@type': 'PropertyValue', name: 'KvK', value: legal.kvk } } : {}),
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
   image: `${SITE_URL}/og/home.jpg`,

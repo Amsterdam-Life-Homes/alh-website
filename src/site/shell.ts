@@ -39,8 +39,8 @@ export function footerHTML({ portfolio = false }: ShellOptions = {}) {
     c.includes('@') ? a(`mailto:${c}`, esc(c), 'fLine') : c.startsWith('+') ? a(`tel:${c.replace(/\s/g, '')}`, esc(c), 'fLine') : `<span class="fLine">${esc(c)}</span>`;
   const first = portfolio ? { label: 'View our properties', href: '/properties' } : { label: 'Read our reviews', href: '/reviews' };
   // Company details appear as soon as they are filled in in shell.json.
-  const { name, kvk, vat, street, postcode } = f.company;
-  const company = [name, street && `${street}, ${postcode} Amsterdam`, kvk && `KvK ${kvk}`, vat && `VAT ${vat}`].filter(Boolean).join(' · ');
+  const { kvk, vat, street, postcode } = f.company;
+  const company = [street && `${street}, ${postcode} Amsterdam`, kvk && `CoC ${kvk}`, vat && `VAT ${vat}`].filter(Boolean).join(' · ');
   return (
     '<footer class="footer kfooter">' +
     '<div class="kfHead"><p class="kfAboutBig">A boutique housing agency run by expats, for expats. One point of contact from the first video call to the keys, and long after.</p>' +
@@ -53,7 +53,7 @@ export function footerHTML({ portfolio = false }: ShellOptions = {}) {
     `<form class="kfNews" data-newsletter novalidate>${kmono(f.newsletter.label)}<input class="fEmail" name="email" type="email" autocomplete="email" required placeholder="${esc(f.newsletter.placeholder)}" aria-label="${esc(f.newsletter.placeholder)}">` +
     `<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="fSub kmono" type="submit">${esc(f.newsletter.button)} &nearr;</button><p class="sent" role="status"></p></form></div>` +
     `<div class="kfMark" aria-hidden="true"><span>${LOGO}</span></div>` +
-    `<div class="kfBottom">${f.legalLinks.map((l) => a(l.href, esc(l.label), 'kmono')).join('')}${GTM_ID ? '<button type="button" class="kmono ckOpen" data-cookies>Cookie settings</button>' : ''}${company ? `<span class="kmono dim">${esc(company)}</span>` : ''}<span class="kmono dim">${esc(f.legal)}</span></div></footer>`
+    `<div class="kfBottom">${f.legalLinks.map((l) => a(l.href, esc(l.label), 'kmono')).join('')}${GTM_ID ? '<button type="button" class="kmono ckOpen" data-cookies>Cookie settings</button>' : ''}<span class="kmono dim">${esc(f.legal)}</span>${company ? `<span class="kmono dim">${esc(company)}</span>` : ''}</div></footer>`
   );
 }
 

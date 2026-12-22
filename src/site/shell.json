@@ -154,7 +154,7 @@
       "placeholder": "Your email address",
       "button": "Subscribe"
     },
-    "legal": "© 2026 It's you. It's us. All rights reserved.",
+    "legal": "© 2026 Amsterdam Life Homes. All rights reserved.",
     "legalLinks": [
       {
         "label": "Cookie Policy",
@@ -166,9 +166,9 @@
       }
     ],
     "company": {
-      "name": "",
-      "kvk": "",
-      "vat": "",
+      "name": "Amsterdam Life Homes",
+      "kvk": "90474961",
+      "vat": "NL004823474B90",
       "street": "",
       "postcode": ""
     },
