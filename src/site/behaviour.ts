@@ -221,6 +221,20 @@ export function startSite({ staticNav = false } = {}) {
 
   /* forms: only say "thank you" when the request really arrived */
   const started = Date.now();
+  // Every field is mandatory, so the budget question may only show to people who rent or buy.
+  const fitBudget = (f) => {
+    const want = f.elements.interest?.value, b = f.elements.budget;
+    if (!want || !b) return;
+    const box = b.closest('.kfld'), label = box.querySelector('label'), help = box.querySelector('.khelp');
+    b.dataset.label ??= label.textContent; b.dataset.ph ??= b.placeholder;
+    const own = want === f.dataset.interest, fits = want === 'Renting' || want === 'Buying';
+    box.hidden = b.disabled = !fits;
+    label.textContent = own ? b.dataset.label : want === 'Buying' ? 'Budget for your home *' : 'Maximum monthly rent I can pay *';
+    b.placeholder = own ? b.dataset.ph : want === 'Buying' ? '€...' : 'Per month';
+    if (help) help.hidden = !own;
+  };
+  document.querySelectorAll('form[data-lead]').forEach(fitBudget);
+  on(document, 'change', (e) => { if (e.target.name === 'interest') fitBudget(e.target.form); });
   on(document, 'submit', async (e) => {
     const f = e.target.closest('form[data-lead], form[data-newsletter]');
     if (!f) return;
@@ -234,11 +248,15 @@ export function startSite({ staticNav = false } = {}) {
     data.page = location.pathname; data.elapsed = Date.now() - started;
     b.disabled = true; msg.textContent = 'Sending...';
     try {
-      const res = await fetch(news ? '/api/subscribe' : '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      // The captcha waits for ever when a browser blocks it, so stop after 30 seconds.
+      const res = await Promise.race([
+        fetch(news ? '/api/subscribe' : '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
+        new Promise<never>((_, no) => { setTimeout(() => no(new Error('')), 30_000); }),
+      ]);
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || '');
       msg.textContent = news ? 'Thank you. Our next article will land in your inbox.' : f.dataset.sent;
-      f.reset();
+      f.reset(); fitBudget(f);
       window.dispatchEvent(new CustomEvent('alh:sent', { detail: { form: news ? 'newsletter' : data.interest ? 'contact' : 'guide', interest: data.interest || '' } }));
     } catch (err) {
       msg.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'Something went wrong and your message was not sent. Please try again, or use the email address on this page.';

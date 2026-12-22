@@ -101,12 +101,12 @@ export default async function BlogPage() {
           </p>
         </div>
         <form data-lead data-sent="Thank you. We have your request and will email you the guide." noValidate>
-          <div className="kfld"><label htmlFor="g-house">I am moving as a</label><select id="g-house" name="household"><option>Single or couple</option><option>Family</option></select></div>
-          <div className="kfld"><label htmlFor="g-intent">I would like to</label><select id="g-intent" name="intent"><option>Rent</option><option>Buy</option></select></div>
-          <div className="kfld"><label htmlFor="g-budget">My budget</label><input id="g-budget" name="budget" autoComplete="off" placeholder="Per month, or in total" /></div>
-          <div className="kfld"><label htmlFor="g-moving">I am moving in</label><input id="g-moving" name="moving" autoComplete="off" placeholder="For example, next September" /></div>
+          <div className="kfld"><label htmlFor="g-house">I am moving as a *</label><select id="g-house" name="household" required><option>Single or couple</option><option>Family</option></select></div>
+          <div className="kfld"><label htmlFor="g-intent">I would like to *</label><select id="g-intent" name="intent" required><option>Rent</option><option>Buy</option></select></div>
+          <div className="kfld"><label htmlFor="g-budget">My budget *</label><input id="g-budget" name="budget" autoComplete="off" required placeholder="Per month, or in total" /></div>
+          <div className="kfld"><label htmlFor="g-moving">I am moving in *</label><input id="g-moving" name="moving" autoComplete="off" required placeholder="For example, next September" /></div>
           <div className="kfld full"><label htmlFor="g-email">Email address *</label><input id="g-email" name="email" type="email" autoComplete="email" required placeholder="name@email.com" /></div>
-          <div className="kfld full"><label htmlFor="g-notes">Anything else we should know</label><input id="g-notes" name="notes" autoComplete="off" placeholder="Neighborhoods you like, must haves, work situation" /></div>
+          <div className="kfld full"><label htmlFor="g-notes">Anything else we should know *</label><input id="g-notes" name="notes" autoComplete="off" required placeholder="Neighborhoods you like, must haves, work situation" /></div>
           <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button className="kgo" type="submit"><span>Send me the guide</span><span className="kar" aria-hidden="true">↗</span></button>
           <p className="sent" role="status" />

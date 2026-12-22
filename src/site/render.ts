@@ -151,7 +151,7 @@ K.form = (s: Any) => {
     const type = f.name === 'email' ? 'email' : f.name === 'phone' ? 'tel' : 'text';
     const ac = ({ firstName: 'given-name', lastName: 'family-name', email: 'email', phone: 'tel', company: 'organization' } as Any)[f.name];
     const ctl = f.type === 'options'
-      ? '<select' + at + '>' + (f.optional ? '<option value="">Optional</option>' : '') + f.options.map((o: string) => '<option' + (o === s.defaultInterest ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>'
+      ? '<select' + at + '>' + (f.options.includes(s.defaultInterest) ? '' : '<option value="">Choose one</option>') + f.options.map((o: string) => '<option' + (o === s.defaultInterest ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>'
       : f.type === 'textarea' ? '<textarea' + at + ph + ' maxlength="2000"></textarea>'
       : '<input type="' + type + '"' + at + ph + (ac ? ' autocomplete="' + ac + '"' : '') + ' maxlength="200">';
     return '<div class="kfld' + full + '"><label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>' + ctl + (f.help ? '<p class="khelp">' + esc(f.help) + '</p>' : '') + '</div>';

@@ -60,6 +60,15 @@ links and locally no key is needed. Real homes in? Set `PORTFOLIO_LIVE` to
 "thank you". The labels in the mail are read by our reply script in Gmail:
 change them in both places.
 
+Every field is mandatory, except the newsletter tick box (consent must be a free
+choice). The budget question only shows for renting and buying.
+
+Spam: an invisible captcha (Vercel BotID, free level) checks every request on the
+server. A new form address must be added in `src/instrumentation-client.ts` and go
+through `readForm`, otherwise every visitor is refused. It needs OIDC in the
+Vercel project settings, and only really works on Vercel: locally requests pass.
+There is also a hidden field, a 2 second minimum and a limit per address.
+
 ## Articles that are replaced or not ready
 Replaced by a newer article: add the old and new address to
 `src/lib/retired.json`. It redirects, leaves every list and its links follow. A

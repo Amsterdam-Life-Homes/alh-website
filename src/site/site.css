@@ -354,6 +354,7 @@ div.noLabels .lbl { display: none !important; }
 .kform form { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 28px; align-content: start; }
 .kfld { display: flex; flex-direction: column; gap: 8px; }
 .kfld.full { grid-column: 1 / -1; }
+.kfld[hidden] { display: none; }
 .kfld label { font-family: var(--k-sub); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--k-fg); }
 .kfld input, .kfld select, .kfld textarea { font: inherit; font-size: 17px; color: var(--k-fg); background: transparent; border: 0; border-bottom: 1px solid var(--k-dim); padding: 10px 0; border-radius: 0; outline: none; color-scheme: dark; }
 .kfld textarea { min-height: 110px; resize: vertical; }
