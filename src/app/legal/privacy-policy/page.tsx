@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { shareMeta } from '../../../lib/og';
 import { LegalPage, Mail, Phone } from '../../../site/LegalPage';
 
 export const metadata: Metadata = {
+  ...shareMeta('home', '/legal/privacy-policy'),
   title: 'Privacy Policy | Amsterdam Life Homes',
   description: 'What personal data Amsterdam Life Homes collects through this website, why, and what your rights are.',
   alternates: { canonical: '/legal/privacy-policy' },

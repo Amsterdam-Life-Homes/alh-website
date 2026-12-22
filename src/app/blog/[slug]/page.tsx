@@ -8,7 +8,13 @@ import { JsonLd } from '../../../components/JsonLd';
 import { CityMapHero } from '../../../components/CityMapHero';
 import { withHeadings } from '../../../lib/articleBody';
 import { GUIDE_AREAS } from '../../../lib/neighborhoods';
-import { sectionForCategory } from '../../../lib/sections';
+import { CHAPTERS, CHAPTER_OF } from '../../../lib/chapters';
+import liveMeta from '../../../lib/liveMeta.json';
+import { serviceFor } from '../../../lib/serviceFor';
+import { crumbs, graph, ORG, orgNode } from '../../../lib/schema';
+import { SITE_NAME, SITE_URL } from '../../../lib/site';
+import { ChapterPage } from '../ChapterPage';
+import { shareMeta } from '../../../lib/og';
 import { SitePage } from '../../../site/SitePage';
 import { crop, fullSize, Go, Name } from '../../../site/parts';
 import { getPage, sectionInner } from '../../../site/render';
@@ -19,8 +25,6 @@ const shared = (page: 'home' | 'reviews', type: string) => {
   const s = getPage(page).sections.find((x: { type: string }) => x.type === type);
   return <section className={`${SEC} ${type}`} dangerouslySetInnerHTML={{ __html: sectionInner(s) }} />;
 };
-
-const BASE = 'https://amsterdamlifehomes.com';
 
 export const revalidate = 60;
 
@@ -51,18 +55,27 @@ function signupIndex(body: PortableTextBlock[]): number {
 
 export async function generateStaticParams() {
   const slugs = await getAllSlugs();
-  return slugs.map((slug) => ({ slug }));
+  return [...Object.keys(CHAPTERS), ...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string }> },
 ): Promise<Metadata> {
   const { slug } = await params;
+  const chapter = CHAPTERS[slug];
+  if (chapter) {
+    const share = shareMeta('blog', `/blog/${slug}`);
+    return { title: { absolute: chapter.title }, description: chapter.description, alternates: { canonical: `/blog/${slug}` }, ...share };
+  }
   const article = await getArticleBySlug(slug);
   if (!article) return { title: 'Guide not found' };
-  const title = article.metaTitle || article.title;
-  const description = article.metaDescription || article.dek;
-  const ogImg = article.ogImageUrl || article.imageUrl;
+  // Articles that were on the old site keep the title and description Google
+  // knows, so a change in rankings after the move has one possible cause less.
+  const known = (liveMeta as Record<string, { title: string; description: string }>)[slug];
+  const title = known ? { absolute: known.title } : article.metaTitle || article.title;
+  const shareTitle = article.title;
+  const description = known?.description || article.metaDescription || article.dek;
+  const ogImg = article.ogImageUrl || article.imageUrl || `${SITE_URL}/og/blog.jpg`;
   return {
     title,
     description,
@@ -70,17 +83,18 @@ export async function generateMetadata(
     alternates: { canonical: `/blog/${slug}` },
     robots: article.noIndex ? { index: false, follow: true } : undefined,
     openGraph: {
-      title,
+      siteName: SITE_NAME,
+      title: shareTitle,
       description,
       url: `/blog/${slug}`,
       type: 'article',
-      images: ogImg ? [{ url: ogImg }] : undefined,
+      images: [{ url: ogImg }],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: shareTitle,
       description,
-      images: ogImg ? [ogImg] : undefined,
+      images: [ogImg],
     },
   };
 }
@@ -89,6 +103,7 @@ export default async function ArticlePage(
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
+  if (CHAPTERS[slug]) return <ChapterPage slug={slug} />;
   const [article, all] = await Promise.all([getArticleBySlug(slug), getArticleList()]);
   if (!article) notFound();
 
@@ -120,51 +135,40 @@ export default async function ArticlePage(
   // Set only for the guides that are about one mapped area.
   const mapArea = GUIDE_AREAS[article.slug];
 
-  const ogImg = article.ogImageUrl || article.imageUrl;
+  const ogImg = article.ogImageUrl || article.imageUrl || `${SITE_URL}/og/blog.jpg`;
+  const service = serviceFor(article.slug, article.category);
 
-  // Article schema. No author or visible dates on the page, but datePublished is
-  // included here as a freshness signal for search and AI answer engines.
-  const articleLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: article.metaTitle || article.title,
-    description: article.metaDescription || article.dek,
-    image: ogImg ? [ogImg] : undefined,
-    articleSection: article.category,
-    keywords: article.keywords?.length ? article.keywords.join(', ') : undefined,
-    ...(article.publishedAt
-      ? { datePublished: article.publishedAt, dateModified: article.publishedAt }
-      : {}),
-    inLanguage: 'en',
-    about: { '@type': 'Place', name: 'Amsterdam, Netherlands' },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE}/blog/${article.slug}` },
-    publisher: { '@type': 'Organization', name: 'Amsterdam Life Homes', url: BASE },
-    isPartOf: { '@type': 'Blog', name: 'The Amsterdam Guide', url: `${BASE}/blog` },
-  };
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'The Amsterdam Guide', item: `${BASE}/blog` },
-      { '@type': 'ListItem', position: 2, name: article.category, item: `${BASE}/blog` },
-      { '@type': 'ListItem', position: 3, name: article.title, item: `${BASE}/blog/${article.slug}` },
-    ],
-  };
-  const faqLd =
-    article.faqs && article.faqs.length
-      ? {
-          '@context': 'https://schema.org',
+  const chapterPath = `/blog/${CHAPTER_OF[article.category]}`;
+  // Written by the agency, so the author is the agency. Dates only go here, not
+  // on the page: that is our house rule (Claude Files, website docs).
+  const jsonLd = graph(
+    orgNode,
+    {
+      '@type': 'Article',
+      headline: article.title,
+      description: article.metaDescription || article.dek,
+      image: [ogImg],
+      articleSection: article.category,
+      keywords: article.keywords?.length ? article.keywords.join(', ') : undefined,
+      ...(article.publishedAt
+        ? { datePublished: article.publishedAt, dateModified: article.contentUpdatedAt || article.publishedAt }
+        : {}),
+      inLanguage: 'en',
+      about: { '@type': 'Place', name: 'Amsterdam, Netherlands' },
+      mainEntityOfPage: `${SITE_URL}/blog/${article.slug}`,
+      author: ORG,
+      publisher: ORG,
+      isPartOf: { '@type': 'Blog', name: 'The Amsterdam Guide', url: `${SITE_URL}/blog` },
+    },
+    crumbs(['The Amsterdam Guide', '/blog'], [CHAPTERS[CHAPTER_OF[article.category]].label, chapterPath], [article.title, `/blog/${article.slug}`]),
+    ...(article.faqs?.length
+      ? [{
           '@type': 'FAQPage',
-          mainEntity: article.faqs.map((f) => ({
-            '@type': 'Question',
-            name: f.question,
-            acceptedAnswer: { '@type': 'Answer', text: f.answer },
-          })),
-        }
-      : null;
-  const jsonLd = faqLd ? [articleLd, breadcrumbLd, faqLd] : [articleLd, breadcrumbLd];
+          mainEntity: article.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+        }]
+      : []),
+  );
 
-  const chapter = sectionForCategory(article.category);
   const contents = body.filter((b) => b.style === 'h2' && headingText(b)).map((b) => ({ id: headingId(b), text: headingText(b) }));
   const toc = <ol>{contents.map((c) => <li key={c.id}><a href={`#${c.id}`}>{c.text}</a></li>)}</ol>;
   const { w, h } = fullSize(article.imageUrl);
@@ -175,7 +179,7 @@ export default async function ArticlePage(
       <section className={`${SEC} pagetitle`}>
         <div className={`kwrap ahead${hasPicture ? '' : ' solo'}`}>
           <header>
-            <p className="acrumb"><Link href="/blog">Amsterdam guide</Link> / <Link href={`/blog${chapter ? `#${chapter.key}` : ''}`}>{chapter?.menu ?? article.category}</Link></p>
+            <p className="acrumb"><Link href="/blog">Amsterdam guide</Link> / <Link href={chapterPath}>{CHAPTERS[CHAPTER_OF[article.category]].label}</Link></p>
             <h1 className="kh">{article.title}</h1>
             {article.dek ? <p className="adek">{article.dek}</p> : null}
             <p className="gmin">{article.readMinutes} min read</p>
@@ -217,6 +221,7 @@ export default async function ArticlePage(
               <p className="sent" role="status" />
             </form>
             <PortableBody value={bodyEnd} />
+            <p className="asvc">{service.lead} <Link href={service.href}>{service.label}</Link>.</p>
           </article>
         </div>
       </section>

@@ -22,6 +22,9 @@ export interface ArticleListItem {
   imageUrl: string;
   imageAlt: string;
   noIndex?: boolean;
+  publishedAt?: string;
+  /** Last real change to the text, set by hand in the Studio. */
+  contentUpdatedAt?: string;
 }
 
 export interface Faq {
@@ -46,6 +49,7 @@ export interface Article {
   body: PortableTextBlock[];
 
   // SEO
+  contentUpdatedAt?: string;
   metaTitle?: string;
   metaDescription?: string;
   keywords?: string[];

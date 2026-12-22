@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { shareMeta } from '../../../lib/og';
 import { LegalPage, Mail } from '../../../site/LegalPage';
 
 export const metadata: Metadata = {
+  ...shareMeta('home', '/legal/cookie-policy'),
   title: 'Cookie Policy | Amsterdam Life Homes',
   description: 'Which cookies the Amsterdam Life Homes website uses.',
   alternates: { canonical: '/legal/cookie-policy' },

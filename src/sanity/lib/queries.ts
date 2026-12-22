@@ -24,6 +24,7 @@ const ARTICLE_PROJECTION = `{
   keyTakeaways,
   faqs,
   publishedAt,
+  contentUpdatedAt,
   "relatedSlugs": related[]->slug.current
 }`;
 
@@ -40,7 +41,9 @@ const LIST_PROJECTION = `{
   readMinutes,
   sectionHero,
   heroImage,
-  noIndex
+  noIndex,
+  publishedAt,
+  contentUpdatedAt
 }`;
 
 const ARTICLE_LIST_QUERY = `*[_type == "article" && defined(slug.current)]
@@ -70,6 +73,7 @@ interface RawDoc {
   keyTakeaways?: string[];
   faqs?: { question: string; answer: string }[];
   publishedAt?: string;
+  contentUpdatedAt?: string;
   relatedSlugs?: (string | null)[];
 }
 
@@ -98,6 +102,7 @@ function mapDoc(doc: RawDoc): Article {
     keyTakeaways: doc.keyTakeaways,
     faqs: doc.faqs,
     publishedAt: doc.publishedAt,
+    contentUpdatedAt: doc.contentUpdatedAt,
     relatedSlugs: doc.relatedSlugs?.filter((x): x is string => Boolean(x)),
   };
 }
@@ -116,6 +121,8 @@ function toListItem(doc: RawDoc): ArticleListItem {
     imageUrl: built ? built.width(1200).height(800).url() : '',
     imageAlt: doc.heroImage?.alt ?? doc.title,
     noIndex: doc.noIndex,
+    publishedAt: doc.publishedAt,
+    contentUpdatedAt: doc.contentUpdatedAt,
   };
 }
 

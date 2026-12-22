@@ -174,3 +174,11 @@ main > .v-kobul.atext { background: var(--k-bg); padding-top: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .gbar, .gmapL .grow, .gmapL .grow::before, .gmapR path { transition: none; } }
 .gletter .kdek, .gfree .kdek, .gmapL .kdek { text-wrap: pretty; }
+
+/* ---- chapter pages and the service line under an article ---- */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gchapL { margin-top: 72px; row-gap: 34px; }
+.khead.lft .kgo { margin-top: 14px; }
+.asvc { margin-top: 40px !important; padding-top: 24px; border-top: 1px solid var(--k-line); }
+.asvc a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .gchapL { margin-top: 34px; row-gap: 0; } }

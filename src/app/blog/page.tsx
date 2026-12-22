@@ -6,24 +6,24 @@ import { CityMap } from '../../components/CityMap';
 import { AREA_GUIDES } from '../../lib/neighborhoods';
 import { SECTIONS } from '../../lib/sections';
 import type { ArticleListItem } from '../../lib/types';
+import { CHAPTER_PAGE } from '../../lib/chapters';
 import { shareMeta } from '../../lib/og';
+import { crumbs, graph, ORG, orgNode } from '../../lib/schema';
+import { SITE_URL } from '../../lib/site';
+import { facts } from '../../site/content';
 import { SitePage } from '../../site/SitePage';
 import { crop, fullSize, Go, Name } from '../../site/parts';
 import { getPage, krev, sectionInner } from '../../site/render';
-import shell from '../../site/shell.json';
 import { GuideIndex } from './GuideIndex';
 import '../../site/guide.css';
 
-const CONTACT_EMAIL = shell.footer.contact.find((c) => c.includes('@'));
-
-const share = shareMeta('blog');
+const share = shareMeta('blog', '/blog');
 
 export const metadata: Metadata = {
-  // Full title spelled out: the segment template only covers child routes
-  // (articles), not this page itself.
-  title: 'The guide we wish someone had handed us | The Amsterdam Guide',
+  // Title and description of the old site's guide page, kept for the move.
+  title: 'Amsterdam Expat Guide | Amsterdam Life Homes Blog',
   description:
-    'The Amsterdam Guide: a five-stage relocation guide for expats renting, letting, and buying in Amsterdam. Free, written by fellow expats.',
+    'Tips, guides, and honest advice for expats in Amsterdam. Written by fellow expats covering housing, neighborhoods, work, finance, and daily life.',
   alternates: { canonical: '/blog' },
   openGraph: {
     ...share.openGraph,
@@ -75,41 +75,12 @@ export const revalidate = 60;
 
 export default async function BlogPage() {
   const articles = await getArticleList();
-  const base = 'https://amsterdamlifehomes.com';
-
-  // Note: no author or date fields anywhere, per client rule.
-  const jsonLd = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'Amsterdam Life Homes',
-      url: base,
-      email: CONTACT_EMAIL,
-      telephone: '+31 6 1374 9944',
-      description:
-        'We help fellow expats rent, let, and buy their home in Amsterdam.',
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Blog',
-      name: 'The Amsterdam Guide',
-      url: `${base}/blog`,
-      description:
-        'A five-stage relocation guide for expats moving to Amsterdam, written by fellow expats.',
-      publisher: { '@type': 'Organization', name: 'Amsterdam Life Homes' },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'The Amsterdam Guide articles',
-      itemListElement: articles.map((a, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        url: `${base}/blog/${a.slug}`,
-        name: a.title,
-      })),
-    },
-  ];
+  const jsonLd = graph(
+    orgNode,
+    { '@type': 'Blog', '@id': `${SITE_URL}/blog#guide`, name: 'The Amsterdam Guide', url: `${SITE_URL}/blog`, inLanguage: 'en', publisher: ORG },
+    { '@type': 'ItemList', name: 'The Amsterdam Guide articles', itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/blog/${a.slug}`, name: a.title })) },
+    crumbs(['The Amsterdam Guide', '/blog']),
+  );
 
   const inChapter = (cats: string[]) => articles.filter((a) => cats.includes(a.category));
   const [newest, ...recent] = [...articles.slice(0, 6)].sort((a, b) => Number(Boolean(b.imageUrl)) - Number(Boolean(a.imageUrl)));
@@ -158,7 +129,7 @@ export default async function BlogPage() {
   const letter = (
     <section key="letter" className={SEC}>
       <div className="kwrap kstate gletter">
-        <div dangerouslySetInnerHTML={{ __html: krev('We write these the way we would explain them to a friend. No jargon, no scare tactics, just what we learned housing 250+ expats.', 'p') }} />
+        <div dangerouslySetInnerHTML={{ __html: krev(`We write these the way we would explain them to a friend. No jargon, no scare tactics, just what we learned housing ${facts.homes} expats.`, 'p') }} />
         <form data-newsletter noValidate>
           <h2 className="kh kM">Our Amsterdam guide in your inbox</h2>
           <p className="kdek">Receive our articles by email. No fluff, no spam. Unsubscribe anytime.</p>
@@ -199,6 +170,7 @@ export default async function BlogPage() {
             <div className="khead lft">
               <h2 className="kh kL">{s.title}</h2>
               <p className="kdek">{s.dek}</p>
+              {CHAPTER_PAGE[s.key] ? <Go href={`/blog/${CHAPTER_PAGE[s.key].slug}`} sm>{CHAPTER_PAGE[s.key].link}</Go> : null}
             </div>
             {trio ? (
               <div className="gtrio">

@@ -5,5 +5,5 @@ import { pageMeta } from '../../site/meta';
 export const metadata: Metadata = pageMeta('reviews');
 
 export default function Page() {
-  return <SitePage page="reviews" path="/reviews" />;
+  return <SitePage page="reviews" path="/reviews" name="Reviews" />;
 }
