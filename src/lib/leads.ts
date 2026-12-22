@@ -45,7 +45,7 @@ async function notify(lead: Lead) {
       from,
       to: [to],
       reply_to: String(lead.email),
-      subject: oneLine(`New request: ${lead.interest} - ${name}`),
+      subject: oneLine(lead.interest === 'Newsletter' ? `Newsletter sign-up: ${lead.email}` : `New request: ${lead.interest} - ${name}`),
       text: rows.filter(([, k]) => lead[k]).map(([l, k]) => `${l}: ${lead[k] === true ? 'yes' : lead[k]}`).join('\n'),
     }),
   });
@@ -54,8 +54,8 @@ async function notify(lead: Lead) {
 }
 
 // True when the request arrived somewhere we will see it: stored, mailed or both.
-export async function saveLead(lead: Lead, { mail = true } = {}): Promise<boolean> {
-  const jobs = await Promise.allSettled([store(lead), mail ? notify(lead) : Promise.resolve(false)]);
+export async function saveLead(lead: Lead): Promise<boolean> {
+  const jobs = await Promise.allSettled([store(lead), notify(lead)]);
   jobs.forEach((j, i) => { if (j.status === 'rejected') console.error(`[lead] ${i ? 'mail' : 'store'} failed:`, (j.reason as Error)?.message); });
   const ok = jobs.some((j) => j.status === 'fulfilled' && j.value);
   if (!ok) console.error('[lead] NOT SAVED: check SANITY_API_WRITE_TOKEN and the mail settings');

@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { clean, EMAIL_RE, isBot, saveLead } from '../../../lib/leads';
 
-// Newsletter sign-ups are kept in Sanity (Lead, interest "Newsletter") until
-// a mailing service is connected. No mail per sign-up.
+// Newsletter sign-ups are kept in Sanity (Lead, interest "Newsletter") until a
+// mailing service is connected, and mailed to us so none can go unseen.
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ ok: false, error: 'Please enter a valid email address.' }, { status: 422 });
   }
-  const ok = await saveLead({ interest: 'Newsletter', email, newsletter: true, page: clean(body.page, 200) }, { mail: false });
+  const ok = await saveLead({ interest: 'Newsletter', email, newsletter: true, page: clean(body.page, 200) });
   return ok
     ? NextResponse.json({ ok: true })
     : NextResponse.json({ ok: false, error: 'We could not sign you up just now. Please try again later.' }, { status: 503 });

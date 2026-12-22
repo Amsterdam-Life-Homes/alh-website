@@ -14,6 +14,7 @@ const nextConfig = {
       { source: `/blog/:chapter(${OLD_CHAPTERS})`, destination: '/blog', permanent: true },
       // Not migrated to Sanity yet: temporary, so the address keeps its value.
       { source: '/blog/ikea-alternatives-netherlands', destination: '/blog', permanent: false },
+      { source: '/expat-housing', destination: '/renting', permanent: true },
       { source: '/privacy', destination: '/legal/privacy-policy', permanent: true },
       { source: '/cookies', destination: '/legal/cookie-policy', permanent: true },
       { source: '/management', destination: '/letting#management', permanent: false },

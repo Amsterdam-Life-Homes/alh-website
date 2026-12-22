@@ -1,3 +1,4 @@
+import { articleHref } from '../lib/articleLinks';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import { urlForImage } from '../sanity/lib/image';
@@ -38,8 +39,7 @@ const components: PortableTextComponents = {
     strong: ({ children }) => <strong>{children}</strong>,
     em: ({ children }) => <em>{children}</em>,
     link: ({ children, value }) => {
-      // Links to our own site stay on whichever address the visitor is on.
-      const href = ((value as { href?: string })?.href ?? '#').replace(/^https?:\/\/(www\.)?amsterdamlifehomes\.com(?=\/|$)/, '') || '/';
+      const href = articleHref((value as { href?: string })?.href);
       const external = /^https?:\/\//.test(href);
       return (
         <a
