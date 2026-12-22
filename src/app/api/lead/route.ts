@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { createClient } from 'next-sanity';
 import { apiVersion, dataset, projectId, isSanityConfigured } from '../../../sanity/env';
@@ -31,7 +32,10 @@ export async function POST(request: Request) {
   // The blog guide capture sends {email, audience}; the site forms send the
   // full field set with an interest.
   const isGuide = 'audience' in body && !('interest' in body);
+  // The dataset is publicly readable for the blog. Documents whose id holds a
+  // dot are only readable with a token, so personal data stays private.
   const doc = {
+    _id: `lead.${randomUUID()}`,
     _type: 'lead',
     interest: isGuide ? 'Guide PDF' : s(body.interest) || 'Unknown',
     firstName: s(body.firstName),
@@ -49,7 +53,7 @@ export async function POST(request: Request) {
 
   if (!write) {
     // Local/dev without a token: accept but only log, as the old stub did.
-    console.info('[lead] captured (no store configured)', { email: doc.email, interest: doc.interest });
+    console.info('[lead] captured (no store configured)', { interest: doc.interest });
     return NextResponse.json({ ok: true, stored: false });
   }
 
