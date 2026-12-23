@@ -116,7 +116,7 @@ K.logos = (s: Any) => '<div class="kwrap">' + klogos(s.label || 'Among others, o
 K.cells = (s: Any) => {
   const cells = s.cells || [];
   const head = (s.label || s.title || s.dek) ? '<div class="khead"><div>' + klbl(s.label) + (s.title ? kh(s.title, 'h2', 'kL') : '') + '</div>' + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + '</div>' : '';
-  return '<div class="kwrap">' + head + '<div class="kcells n' + Math.min(cells.length, 4) + '">' + cells.map((c: Any, i: number) => {
+  return '<div class="kwrap">' + head + '<div class="kcells n' + (cells.length === 6 ? 3 : Math.min(cells.length, 4)) + '">' + cells.map((c: Any, i: number) => {
     if (c.quote) return '<div class="kcell q">' + krev(c.quote, 'p', 'kM') + '</div>';
     // One block on its own needs no number.
     const tag = c.label || (cells.filter((x: Any) => !x.quote).length > 1 ? String(i + 1).padStart(2, '0') : '');
