@@ -77,7 +77,7 @@ function mailText(lead: Lead) {
   const message = lead.interest === 'For companies' ? 'Message B2B' : 'Housing needs';
   const rows: [string, string | boolean | undefined][] = [
     ['Form', lead.interest], ['First Name', lead.firstName], ['Last Name', lead.lastName], ['Company', lead.company],
-    ['Email', lead.email], ['Phone Number', lead.phone], [budget, lead.budget], ['Found us via', lead.source], ['Page', lead.page],
+    ['Email', lead.email], ['Phone Number', lead.phone], [budget, lead.budget], ['Page', lead.page],
     [message, lead.message], ['Newsletter', lead.newsletter ? 'yes' : 'no'],
   ];
   return rows.filter(([, v]) => v).map(([l, v]) => `${l}: ${v}`).join('\n');
