@@ -91,9 +91,12 @@ function krv(r: Any, tags?: boolean) {
   if (!r) return '';
   return '<figure class="krv"><blockquote>&ldquo;' + esc(r.quote) + '&rdquo;</blockquote><p>' + esc(r.body) + '</p><figcaption>' + kmono(r.who) + (tags && r.tags ? '<span class="kmono dim">' + r.tags.map(esc).join(' · ') + '</span>' : '') + '</figcaption></figure>';
 }
+// Whatever keeps moving by itself can be stopped (WCAG 2.2.2).
+const kpause = (what: string, name: string) => '<button type="button" class="kpause" data-pause="' + what + '" data-name="' + esc(name) + '" aria-label="Pause ' + esc(name) + '">' +
+  '<svg class="pause" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 0h2.4v10H1.5zM6.1 0h2.4v10H6.1z"/></svg><svg class="play" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.8 0 9.5 5 1.8 10z"/></svg></button>';
 function klogos(label: string) {
   const set = (alt: boolean) => C.logos.map((l: Any) => pic(img(l.file), alt && l.name, { attr: 'style="--h:' + (l.h || 26) + 'px"' })).join('');
-  return '<div class="klogos">' + kmono(label) + '<div class="win"><div class="trk">' + set(true) + set(false) + '</div></div></div>';
+  return '<div class="klogos"><div class="klogosH">' + kmono(label) + kpause('logos', 'the moving logos') + '</div><div class="win"><div class="trk">' + set(true) + set(false) + '</div></div></div>';
 }
 K.reviews = (s: Any) => {
   const list = (s.who || []).map(findReview).filter(Boolean);
@@ -254,7 +257,7 @@ export function heroHTML(h: Any) {
       (m.phone ? '<source media="(max-width: 767px) and (orientation: portrait)" src="' + esc(m.phone) + '" type="video/mp4">' : '') +
       '<source src="' + esc(m.src) + '" type="video/mp4"></video>'
     : pic(m.src, m.alt, { first: true, sizes: '100vw' });
-  return '<header class="hero">' + media + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
+  return '<header class="hero">' + media + (m.type === 'video' ? kpause('video', 'the video') : '') + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
     '</div></div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
 }

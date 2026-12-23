@@ -147,8 +147,19 @@ export function startSite({ staticNav = false } = {}) {
   /* menu and corner card */
   const nav = document.getElementById('nav');
   const heroless = !document.querySelector('.hero');
-  // Asked for less movement: the hero video stands still.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach((v) => v.pause());
+  // Pause buttons. The video can also stop by itself (battery saver), so its button follows the video.
+  function setStill(b, still) {
+    b.classList.toggle('still', still);
+    b.setAttribute('aria-label', (still ? 'Play ' : 'Pause ') + b.dataset.name);
+    if (b.dataset.pause === 'logos') b.closest('.klogos').classList.toggle('still', still);
+  }
+  const vid = document.querySelector('.hero video'), vb = document.querySelector('[data-pause="video"]');
+  if (vid && vb) { on(vid, 'play', () => setStill(vb, false)); on(vid, 'pause', () => setStill(vb, true)); if (vid.paused) setStill(vb, true); }
+  // Asked for less movement: the hero video stands still, and so do the logos.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+    document.querySelectorAll('.klogos .kpause').forEach((b) => { b.hidden = true; });
+  }
   let lastY = 0;
   function onScroll() {
     if (uCur || document.querySelector('.uMark')) uClearAll();
@@ -165,12 +176,12 @@ export function startSite({ staticNav = false } = {}) {
     const foot = document.querySelector('footer');
     if (pop) {
       const nearFoot = foot && foot.getBoundingClientRect().top < window.innerHeight - 60;
-      // never on top of a form: it would cover the send button and the thank-you
-      const form = document.querySelector('form[data-lead]')?.getBoundingClientRect();
-      const atForm = form && form.top < window.innerHeight && form.bottom > 0;
+      // never on top of a form or the closing call to action: it would cover the button it points to
+      const atForm = [...document.querySelectorAll('form[data-lead], .kclose')].some((x) => { const r = x.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
       const show = y > (heroless ? 300 : window.innerHeight * 0.8) && !nearFoot && !atForm;
       pop.classList.toggle('show', show);
       pop.setAttribute('aria-hidden', String(!show));
+      pop.inert = !show;
     }
   }
   on(window, 'scroll', onScroll, { passive: true });
@@ -210,6 +221,12 @@ export function startSite({ staticNav = false } = {}) {
     if (!t.closest('#kdd') || t.closest('.kddPanel a')) setDd(false);
     if (t.closest('#burger')) return setDrawer(true);
     if (t.closest('#mnavClose') || t.closest('#mnav a')) return setDrawer(false);
+    const pb = t.closest('[data-pause]');
+    if (pb) {
+      const v = pb.dataset.pause === 'video' && document.querySelector('.hero video');
+      if (v) { if (v.paused) v.play(); else v.pause(); } else setStill(pb, !pb.classList.contains('still'));
+      return;
+    }
     const lf = t.closest('[data-lf]');
     if (lf) { if (lf.dataset.lf === 'avail') filter.avail = !filter.avail; else filter.cat = lf.dataset.lf; applyFilter(); kReveal(); return; }
     const g = t.closest('[data-gal]');
