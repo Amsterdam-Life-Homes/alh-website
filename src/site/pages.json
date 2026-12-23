@@ -1395,9 +1395,9 @@
         },
         {
           "type": "form",
-          "label": "Get in touch",
-          "title": "Let's talk about your property",
-          "dek": "A free consultation call: your property, realistic rent, and how we would let it. No obligation. Fill in the form and we will get back to you within {{replyWithin}}.",
+          "label": "Free and personal",
+          "title": "What rent can I ask?",
+          "dek": "Tell us five things about your home. We look at it ourselves and reply personally within {{replyWithin}}, with a first indication and what it depends on.",
           "contactLines": [
             {
               "value": "home@amsterdamlifehomes.com",
@@ -1414,15 +1414,55 @@
           "defaultInterest": "Letting",
           "fields": [
             {
-              "label": "I am interested in",
-              "name": "interest",
+              "label": "Neighborhood or postcode",
+              "name": "where",
+              "type": "text",
+              "placeholder": "De Pijp, or 1073",
+              "required": true
+            },
+            {
+              "label": "Living area in m²",
+              "name": "area",
+              "type": "text",
+              "placeholder": "75",
+              "required": true
+            },
+            {
+              "label": "Bedrooms",
+              "name": "bedrooms",
               "type": "options",
               "options": [
-                "Renting",
-                "Buying",
-                "Letting",
-                "Property management",
-                "For companies"
+                "Studio",
+                "1",
+                "2",
+                "3",
+                "4 or more"
+              ],
+              "required": true
+            },
+            {
+              "label": "Energy label",
+              "name": "energy",
+              "type": "options",
+              "options": [
+                "A or better",
+                "B",
+                "C",
+                "D",
+                "E, F, or G",
+                "I don't know"
+              ],
+              "required": true
+            },
+            {
+              "label": "Furnished?",
+              "name": "furnishing",
+              "type": "options",
+              "options": [
+                "Furnished",
+                "Upholstered (floors and curtains)",
+                "Bare",
+                "Not decided yet"
               ],
               "required": true
             },
@@ -1455,25 +1495,13 @@
               "required": true
             },
             {
-              "label": "A bit about your property",
-              "name": "message",
-              "type": "textarea",
-              "placeholder": "Where it is, how big it is, and when it is available",
-              "required": true
-            },
-            {
-              "label": "Subscribe to our Amsterdam newsletter",
-              "name": "newsletter",
-              "type": "checkbox"
-            },
-            {
               "label": "I agree to the privacy policy",
               "name": "privacy",
               "type": "checkbox",
               "required": true
             }
           ],
-          "submit": "Book a free landlord consultation",
+          "submit": "Ask what rent I can ask",
           "messages": {
             "sending": "Sending...",
             "sent": "Thank you. We will get back to you within {{replyWithin}}.",
