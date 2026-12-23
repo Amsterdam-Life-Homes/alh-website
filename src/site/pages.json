@@ -88,7 +88,7 @@
               "n": "04",
               "name": "Managing your property",
               "promise": "Once your home is let, we look after it: the tenants, repairs, maintenance and check-out. You get one contact and no surprises.",
-              "href": "/management"
+              "href": "/property-management"
             },
             {
               "n": "05",
@@ -1151,7 +1151,7 @@
           "id": "management",
           "label": "Property management",
           "title": "After the keys, we stay on",
-          "dek": "Optional, for landlords who want their home looked after while it is let. Your tenants call us, not you, and you hear from us when something needs your decision.",
+          "dek": "Optional, for landlords who want their home looked after while it is let. It costs {{manageFee}} of the rent, VAT included, and nothing in a month without a tenant.",
           "cells": [
             {
               "title": "Tenants and day-to-day",
@@ -1178,39 +1178,9 @@
             }
           ],
           "link": {
-            "label": "Talk to us about management",
-            "href": "#contact"
+            "label": "Everything about management",
+            "href": "/property-management"
           }
-        },
-        {
-          "type": "fee",
-          "label": "Management fee",
-          "title": "What management costs",
-          "price": "{{manageFee}} of the rent, VAT included",
-          "paras": [
-            "You pay {{manageFee}} for every month your home is let, over the rent without service costs and utilities. Finding new tenants is included, and in a month without a tenant you pay nothing.",
-            "Many agencies show their price without VAT. That looks lower, but the 21% VAT still comes on top. So we show you both, and you can compare fairly."
-          ],
-          "cards": [
-            {
-              "label": "What you pay",
-              "value": "{{manageFee}}",
-              "title": "VAT included",
-              "text": "For a home of {{minRent}} a month that is {{manageExample}} a month in total."
-            },
-            {
-              "label": "To compare",
-              "value": "{{manageFeeEx}}",
-              "title": "Without VAT",
-              "text": "The same price, written the way many agencies do: {{manageExampleEx}} a month, plus {{manageExampleVat}} VAT. Together {{manageExample}}."
-            },
-            {
-              "label": "Once, at the start",
-              "value": "{{manageSetup}}",
-              "title": "Set-up, VAT included",
-              "text": "Without VAT that is {{manageSetupEx}}."
-            }
-          ]
         },
         {
           "type": "duo",
@@ -2110,6 +2080,288 @@
             "href": "https://cal.com/amsterdam-life-homes/intake"
           },
           "fine": "Free. Takes 30 minutes. And will give you all the clarity you were looking for."
+        }
+      ]
+    },
+    "management": {
+      "path": "/property-management",
+      "metaTitle": "Property Management Amsterdam | Amsterdam Life Homes",
+      "metaDescription": "We look after your rented home in Amsterdam: tenants, repairs, renewals and check-out. {{manageFee}} of the rent, VAT included, and nothing while it is empty.",
+      "popupTitle": null,
+      "popupFormHref": "#contact",
+      "hero": {
+        "h1": "Property management in Amsterdam. Your tenants call us, not you.",
+        "h1Lines": [
+          "Property management",
+          "in Amsterdam.",
+          "Your tenants call us, not you."
+        ],
+        "sub": "We look after your home while it is let: the tenants, the repairs, the contract, and the next tenant. You hear from us when something needs your decision.",
+        "subLines": [
+          "We look after your home while it is let: the tenants,",
+          "the repairs, the contract, and the next tenant.",
+          "You hear from us when something needs your decision."
+        ],
+        "buttons": [],
+        "media": {
+          "type": "image",
+          "src": "/team/founder-door.webp",
+          "alt": "One of our founders in front of red Amsterdam doors"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Expats housed"
+          ],
+          [
+            "{{years}} yrs",
+            "Of experience"
+          ],
+          [
+            "{{manageFee}}",
+            "Of the rent, VAT included"
+          ],
+          [
+            "1",
+            "Point of contact"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "type": "statement",
+          "label": "Property management",
+          "title": "You own the home. We take the calls.",
+          "dek": "Perhaps you live abroad, or you simply have no time for a leaking tap on a Sunday. We are the first point of contact for your tenants, and we only involve you when it is your decision to make."
+        },
+        {
+          "type": "cells",
+          "label": "What we do",
+          "title": "What we take off your hands",
+          "cells": [
+            {
+              "title": "Choosing the tenant",
+              "paras": [
+                "We find and screen every candidate: income, employment, rental history, and a personal conversation. You approve the tenant before anyone signs."
+              ]
+            },
+            {
+              "title": "Tenant contact",
+              "paras": [
+                "Your tenant can message us at any time. Urgent matters get a response the same day, everything else within one working day."
+              ]
+            },
+            {
+              "title": "Repairs",
+              "paras": [
+                "We arrange repairs through our own network of handymen, plumbers, and other specialists. Under €100 we simply take care of it. From €100 we ask you first. You pay what the tradesperson charges, without a markup."
+              ]
+            },
+            {
+              "title": "Contract and rules",
+              "paras": [
+                "We check the points, the maximum rent, the contract type, and the deposit rules, and we keep track of end dates and renewals."
+              ]
+            },
+            {
+              "title": "Check-in and check-out",
+              "paras": [
+                "We record the home with photos and an inventory at the start, and compare it at the end, so there is no discussion about the deposit."
+              ]
+            },
+            {
+              "title": "The next tenant",
+              "paras": [
+                "When a tenant leaves, we find the next one. That is included, there is no new letting fee."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "label": "How it starts",
+          "title": "Three steps to handing it over",
+          "steps": [
+            {
+              "n": "1",
+              "title": "Free consultation call",
+              "text": "Thirty minutes. We discuss your home, your plans, and what rent is realistic."
+            },
+            {
+              "n": "2",
+              "title": "Agreement and documents",
+              "text": "You sign the service agreement and send us the proof of ownership, the points calculation, and the energy label. Missing one? We can arrange it through our partner."
+            },
+            {
+              "n": "3",
+              "title": "A thorough check of your home",
+              "text": "We look at the state of the home, take photos, and advise you on the rent and the paperwork. Then we find your tenant, or take over the one you have."
+            }
+          ]
+        },
+        {
+          "type": "fee",
+          "label": "Management fee",
+          "title": "What management costs",
+          "price": "{{manageFee}} of the rent, VAT included",
+          "paras": [
+            "You pay {{manageFee}} for every month your home is let, over the rent without service costs and utilities. Finding new tenants is included, and in a month without a tenant you pay nothing.",
+            "Many agencies show their price without VAT. That looks lower, but the 21% VAT still comes on top. So we show you both, and you can compare fairly."
+          ],
+          "cards": [
+            {
+              "label": "What you pay",
+              "value": "{{manageFee}}",
+              "title": "VAT included",
+              "text": "For a home of {{minRent}} a month that is {{manageExample}} a month in total."
+            },
+            {
+              "label": "To compare",
+              "value": "{{manageFeeEx}}",
+              "title": "Without VAT",
+              "text": "The same price, written the way many agencies do: {{manageExampleEx}} a month, plus {{manageExampleVat}} VAT. Together {{manageExample}}."
+            },
+            {
+              "label": "Once, at the start",
+              "value": "{{manageSetup}}",
+              "title": "Set-up, VAT included",
+              "text": "Without VAT that is {{manageSetupEx}}."
+            }
+          ],
+          "id": "price"
+        },
+        {
+          "type": "duo",
+          "img": "/team/cofounder-bench.webp",
+          "alt": "One of our founders on a bench in Amsterdam",
+          "img2": "/detail/taps.webp",
+          "alt2": "Black taps above a washbasin",
+          "tall": true
+        },
+        {
+          "type": "faq",
+          "label": "FAQ",
+          "title": "What owners ask us",
+          "items": [
+            {
+              "q": "What does property management in Amsterdam cost?",
+              "a": "With us {{manageFee}} of the rent, VAT included, for every month your home is let, plus {{manageSetup}} once at the start. For a home of {{minRent}} a month that is {{manageExample}} a month. In a month without a tenant you pay nothing."
+            },
+            {
+              "q": "I already have tenants. Can you take over?",
+              "a": "Yes. We take over the existing tenancy and become the point of contact for your tenants. If they leave later, we find the next ones."
+            },
+            {
+              "q": "I live abroad. Does that work?",
+              "a": "Yes, that is exactly who this is for. We are here in Amsterdam, your tenants come to us, and we keep you informed wherever you are."
+            },
+            {
+              "q": "What happens in an emergency?",
+              "a": "We respond the same day, also outside business hours. If immediate action is needed and we cannot reach you, we may approve urgent work up to a limit you agree to beforehand."
+            },
+            {
+              "q": "Who chooses the tenant?",
+              "a": "You do. We screen every candidate and advise you, and you approve the tenant before signing."
+            }
+          ]
+        },
+        {
+          "type": "statement",
+          "label": "Not rented out yet?",
+          "title": "Start with the right tenant.",
+          "dek": "Good management begins with the person you hand the keys to. See how we find and screen tenants.",
+          "cta": {
+            "label": "Letting your property",
+            "href": "/letting"
+          }
+        },
+        {
+          "type": "form",
+          "label": "Get in touch",
+          "title": "Let's talk about looking after your home",
+          "dek": "Tell us about your property and we will get back to you within {{replyWithin}}. Already have tenants? We can take over from where you are.",
+          "contactLines": [
+            {
+              "value": "home@amsterdamlifehomes.com",
+              "href": "mailto:home@amsterdamlifehomes.com"
+            },
+            {
+              "value": "+31 6 1374 9944",
+              "href": "tel:+31613749944"
+            },
+            {
+              "value": "Mon - Fri: 9 AM - 5 PM"
+            }
+          ],
+          "defaultInterest": "Property management",
+          "fields": [
+            {
+              "label": "I am interested in",
+              "name": "interest",
+              "type": "options",
+              "options": [
+                "Renting",
+                "Buying",
+                "Letting",
+                "Property management",
+                "For companies"
+              ],
+              "required": true
+            },
+            {
+              "label": "First name",
+              "name": "firstName",
+              "type": "text",
+              "placeholder": "Your first name",
+              "required": true
+            },
+            {
+              "label": "Last name",
+              "name": "lastName",
+              "type": "text",
+              "placeholder": "Your last name",
+              "required": true
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@email.com",
+              "required": true
+            },
+            {
+              "label": "Phone number",
+              "name": "phone",
+              "type": "text",
+              "placeholder": "+1 ...",
+              "required": true
+            },
+            {
+              "label": "A bit about your property",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Where it is, how big it is, and when it is available",
+              "required": true
+            },
+            {
+              "label": "Subscribe to our Amsterdam newsletter",
+              "name": "newsletter",
+              "type": "checkbox"
+            },
+            {
+              "label": "I agree to the privacy policy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Ask us about management",
+          "messages": {
+            "sending": "Sending...",
+            "sent": "Thank you. We will get back to you within {{replyWithin}}.",
+            "error": "Something went wrong. Please try again, or email us directly."
+          },
+          "id": "contact"
         }
       ]
     }

@@ -11,8 +11,8 @@ const STATUS = LISTINGS.status;
 const isAvail = (l: Any) => l.status === 'available';
 const img = (p?: string) => p || '';
 const findReview = (name: string) => C.reviews.find((r: Any) => r.who === name) || C.reviews.find((r: Any) => r.who.includes(name.split(' ')[0]));
-const SVC_IMG: Record<string, string> = { '/renting': '/detail/palm.webp', '/letting': '/detail/red-door.webp', '/management': '/detail/taps.webp', '/buying': '/detail/planter.webp', '/b2b': '/detail/lamps.webp' };
-const SVC_SHORT: Record<string, string> = { '/renting': 'Renting', '/letting': 'Letting', '/management': 'Property management', '/buying': 'Buying', '/b2b': 'For companies' };
+const SVC_IMG: Record<string, string> = { '/renting': '/detail/palm.webp', '/letting': '/detail/red-door.webp', '/property-management': '/detail/taps.webp', '/buying': '/detail/planter.webp', '/b2b': '/detail/lamps.webp' };
+const SVC_SHORT: Record<string, string> = { '/renting': 'Renting', '/letting': 'Letting', '/property-management': 'Property management', '/buying': 'Buying', '/b2b': 'For companies' };
 
 // title + arrow where the arrow can never drop to a line of its own
 const tNE = (t: Any) => { const w = String(t || '').trim().split(' '); const last = w.pop(); return (w.length ? esc(w.join(' ')) + ' ' : '') + '<span class="nw">' + esc(last) + '&nbsp;' + NE + '</span>'; };
@@ -236,7 +236,7 @@ K.listingDetail = (s: Any) => {
 };
 K.custom = (s: Any) => '<div class="kwrap">' + kparas(Object.values(s.fields || {}).filter((x: Any) => typeof x === 'string')) + '</div>';
 
-export type PageKey = 'home' | 'renting' | 'buying' | 'letting' | 'b2b' | 'about' | 'reviews' | 'contact' | 'properties';
+export type PageKey = 'home' | 'renting' | 'buying' | 'letting' | 'management' | 'b2b' | 'about' | 'reviews' | 'contact' | 'properties';
 export const getPage = (key: PageKey): Any => C.pages[key];
 export const getListing = (id: string): Any => LISTINGS.items.find((l: Any) => l.id === id);
 export const listingIds = (): string[] => LISTINGS.items.map((l: Any) => l.id);

@@ -17,7 +17,6 @@ export const lines = (arr: string[] | undefined, str?: string) =>
 function link(href?: string) {
   if (!href) return { href: '/', attr: '' };
   if (/^https?:/.test(href)) return { href, attr: ' target="_blank" rel="noreferrer"' };
-  if (href === '/management') return { href: '/letting#management', attr: '' };
   const cat = href.match(/^\/properties-(rent|let|buy)$/);
   if (cat) return { href: `/properties?type=${cat[1]}`, attr: '' };
   return { href, attr: '' };

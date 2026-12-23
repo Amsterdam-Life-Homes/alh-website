@@ -4,7 +4,7 @@ import { shell } from './content';
 import { a, esc, kgo, kmono, INTAKE_URL, type Any } from './html';
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-const SERVICES = ['/buying', '/renting', '/letting', '/management', '/b2b'];
+const SERVICES = ['/buying', '/renting', '/letting', '/property-management', '/b2b'];
 const LOGO =
   '<span class="lg lg-stack"><span>Amsterdam Life</span><span class="lg-acc">Homes<span class="lgU" aria-hidden="true"></span></span></span>';
 

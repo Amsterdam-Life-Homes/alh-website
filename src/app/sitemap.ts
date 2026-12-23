@@ -8,7 +8,7 @@ export const revalidate = 3600;
 // Only pages that may be indexed. A date is given only where we know the real
 // one: when an article was published or, if filled in, last updated.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ['', '/renting', '/buying', '/letting', '/b2b', '/about', '/reviews', '/contact', '/blog', ...Object.keys(CHAPTERS).map((c) => `/blog/${c}`), '/legal/privacy-policy', '/legal/cookie-policy'];
+  const pages = ['', '/renting', '/buying', '/letting', '/property-management', '/b2b', '/about', '/reviews', '/contact', '/blog', ...Object.keys(CHAPTERS).map((c) => `/blog/${c}`), '/legal/privacy-policy', '/legal/cookie-policy'];
   const articles = (await getArticleList()).filter((a) => !a.noIndex);
   return [
     ...pages.map((p) => ({ url: SITE_URL + p })),
