@@ -662,41 +662,105 @@
           ]
         },
         {
-          "type": "steps",
+          "type": "journey",
           "label": "The buying process",
-          "title": "Six steps from intake to keys",
-          "steps": [
+          "title": "Your buying journey, step by step",
+          "dek": "What happens when, from our first conversation to the keys. We plan, explain, and check every step, so you always know what comes next.",
+          "phases": [
             {
-              "n": "01",
-              "title": "Intake call",
-              "text": "Free, thirty minutes: your budget, wishes, and honest advice on what is realistic."
+              "title": "Prepare",
+              "steps": [
+                {
+                  "title": "Intake call",
+                  "text": "Free, thirty minutes: your budget, wishes, and honest advice on what is realistic."
+                },
+                {
+                  "title": "Talk to a mortgage advisor",
+                  "text": "You find out your maximum budget: the mortgage plus your own money, including costs such as transfer tax and the notary. We can introduce you to advisors who work with expats."
+                },
+                {
+                  "title": "We start",
+                  "text": "You sign our agreement and pay the retainer. Then the search begins."
+                }
+              ]
             },
             {
-              "n": "02",
               "title": "Search and viewings",
-              "text": "We monitor the market daily and view with you, or for you with a video tour."
+              "steps": [
+                {
+                  "title": "Search",
+                  "text": "We monitor the market daily and send you the homes that fit your budget and wishes."
+                },
+                {
+                  "title": "Viewings and analysis",
+                  "text": "We view with you, or for you with a video tour. We check the owners’ association, the ground lease, the energy label, the value, and all other documents the seller shares."
+                }
+              ]
             },
             {
-              "n": "03",
-              "title": "Value and strategy",
-              "text": "We assess what the home is actually worth and design your bid: price, conditions, timing."
+              "title": "The deal",
+              "steps": [
+                {
+                  "title": "Bid and negotiate",
+                  "text": "We advise on the price and the conditions, such as financing, valuation, and inspection, and negotiate for you. If it is not worth it, we tell you to walk away."
+                },
+                {
+                  "title": "Building inspection and valuation",
+                  "text": "An independent inspector checks the home, and a valuer determines what it is worth. We can book both for you."
+                }
+              ]
             },
             {
-              "n": "04",
-              "title": "The bid",
-              "text": "We negotiate for you. If it is not worth it, we tell you to walk away."
+              "title": "Contract to keys",
+              "steps": [
+                {
+                  "title": "Work out the purchase agreement",
+                  "text": "Price, transfer date, conditions, and every other detail, together with you, the seller, and the notary."
+                },
+                {
+                  "title": "Sign the purchase agreement",
+                  "text": "You sign at the notary. Bring your passport.",
+                  "when": "1 to 2 weeks after the deal"
+                },
+                {
+                  "title": "Three days to reconsider",
+                  "text": "By law you can still cancel within three days, starting the day after you receive the agreement signed by both sides. We tell you the exact end date.",
+                  "when": "3 days"
+                },
+                {
+                  "title": "Mortgage offer and deposit",
+                  "text": "Your mortgage advisor arranges the bank’s binding offer before the financing deadline. You pay a 10% deposit to the notary, or give a bank guarantee.",
+                  "when": "Usually 4 to 6 weeks"
+                },
+                {
+                  "title": "The notary prepares the transfer",
+                  "text": "You receive the draft deeds and an overview of all costs. You pay everything to the notary, and your money has to arrive two working days before the transfer.",
+                  "when": "1 to 2 weeks before"
+                },
+                {
+                  "title": "Final inspection",
+                  "text": "We check together that the home is empty, clean, and as agreed.",
+                  "when": "Morning of the transfer"
+                },
+                {
+                  "title": "Transfer and keys",
+                  "text": "You sign the deeds and receive the keys. Congratulations on your new home.",
+                  "when": "Transfer day",
+                  "key": true
+                }
+              ]
             },
             {
-              "n": "05",
-              "title": "Contract and notary",
-              "text": "We review the purchase contract, arrange the valuation, and guide you through the notary process in plain English."
-            },
-            {
-              "n": "06",
-              "title": "Keys and beyond",
-              "text": "Transfer inspection, key handover, and help with everything that comes after."
+              "title": "After",
+              "steps": [
+                {
+                  "title": "Settle in",
+                  "text": "You register at your new address within five days, and arrange insurance and utilities. We help you with everything that comes after."
+                }
+              ]
             }
-          ]
+          ],
+          "foot": "This is an example for a home you will live in yourself. Your own dates depend on the seller, the bank, and the notary."
         },
         {
           "type": "listings",

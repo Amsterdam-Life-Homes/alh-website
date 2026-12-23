@@ -124,6 +124,16 @@ K.steps = (s: Any) => '<div class="kwrap"><div class="khead"><div>' + klbl(s.lab
   '<ol class="ksteps">' + (s.steps || []).map((x: Any, i: number) => '<li>' + kmono(x.n || String(i + 1).padStart(2, '0')) + '<h3 class="kh kM">' + esc(x.title) + '</h3><div><p>' + esc(x.text) + '</p>' +
     (x.note ? '<span class="kmono dim">' + esc(x.note) + '</span>' : '') + (x.link ? kgo(x.link, 'sm') : '') + '</div></li>').join('') + '</ol></div>';
 
+// A process as a timeline: phases on the left, numbered steps on a line, and when
+// each one happens on the right. The numbers run on through all phases.
+K.journey = (s: Any) => {
+  let n = 0;
+  return '<div class="kwrap"><div class="khead"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + '</div>' + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + '</div>' +
+    (s.phases || []).map((p: Any) => '<div class="kphase">' + kh(p.title, 'h3', 'kM') + '<ol start="' + (n + 1) + '">' + p.steps.map((x: Any) =>
+      '<li' + (x.key ? ' class="key"' : '') + '><span class="kjn" aria-hidden="true">' + ++n + '</span><div><h4>' + esc(x.title) + '</h4><p>' + esc(x.text) + '</p></div>' + (x.when ? '<span class="kjw">' + esc(x.when) + '</span>' : '') + '</li>').join('') + '</ol></div>').join('') +
+    (s.foot ? '<p class="kfoot">' + esc(s.foot) + '</p>' : '') + '</div>';
+};
+
 K.fee = (s: Any) => '<div class="kwrap kfee"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + (s.price ? '<p class="kprice">' + esc(s.price) + '</p>' : '') + kparas(s.paras, 'small') + (s.quote ? '<p class="kpq">' + esc(s.quote.text) + '</p>' : '') + '</div>' +
   '<div class="kfcards">' + (s.cards || []).map((c: Any) => '<div class="kfcard">' + (c.label ? kmono(c.label) : '') + (c.value ? '<span class="kfv">' + esc(c.value) + '</span>' : '') + (c.title ? '<span class="kft">' + esc(c.title) + '</span>' : '') +
     (c.text ? '<p>' + esc(c.text) + '</p>' : '') + (c.lines ? '<ul class="klines">' + c.lines.map((l: Any) => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '') + '</div>').join('') + '</div></div>';
