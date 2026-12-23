@@ -37,13 +37,15 @@ async function isScript() {
 
 const refuse = (error: string, status: number) => NextResponse.json({ ok: false, error }, { status });
 
-/** The checks every form shares. Returns the form's fields, or the refusal to send back. */
-export async function readForm(request: Request): Promise<{ body: Record<string, unknown>; email: string } | NextResponse> {
+type Body = Record<string, unknown>;
+
+/** Our own page, not too long, readable, and sent by a person. Returns the fields, or the refusal to send back. */
+export async function readBody(request: Request, max = 20_000): Promise<Body | NextResponse> {
   const origin = request.headers.get('origin');
   if (origin && origin.replace(/^https?:\/\//, '') !== request.headers.get('host')) return refuse('Invalid request.', 403);
   const text = await request.text();
-  if (text.length > 20_000) return refuse('Your message is too long. Please shorten it, or email us.', 413);
-  let body: Record<string, unknown>;
+  if (text.length > max) return refuse('Your message is too long. Please shorten it, or email us.', 413);
+  let body: Body;
   try {
     body = JSON.parse(text);
     if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error();
@@ -52,12 +54,21 @@ export async function readForm(request: Request): Promise<{ body: Record<string,
   }
   if (isBot(body)) return NextResponse.json({ ok: true });
   if (await isScript()) return refuse('We could not check that you are a person. Please reload the page and try again, or use the email address on this page.', 403);
+  return body;
+}
+
+/** Refuses an address that sends too much in a short time. */
+export const busy = (request: Request) => (tooMany(request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown')
+  ? refuse('You have sent several requests in a short time. Please wait a few minutes, or use the email address on this page.', 429)
+  : null);
+
+/** The checks every form shares. */
+export async function readForm(request: Request): Promise<{ body: Body; email: string } | NextResponse> {
+  const body = await readBody(request);
+  if (body instanceof NextResponse) return body;
   const email = clean(body.email, 200);
   if (!EMAIL_RE.test(email)) return refuse('Please enter a valid email address.', 422);
-  if (tooMany(request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown')) {
-    return refuse('You have sent several requests in a short time. Please wait a few minutes, or use the email address on this page.', 429);
-  }
-  return { body, email };
+  return busy(request) ?? { body, email };
 }
 
 export type Lead = Record<string, string | boolean>;

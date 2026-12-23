@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { inter, logoSerif, mixta } from '../lib/fonts';
 import { TabAttention } from '../components/TabAttention';
+import { FeedbackMode } from '../components/FeedbackMode';
 import { SITE_NAME, SITE_URL } from '../lib/site';
 import './globals.css';
 
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body>
         <TabAttention />
         {children}
+        <FeedbackMode />
       </body>
     </html>
   );
