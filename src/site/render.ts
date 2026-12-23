@@ -158,7 +158,7 @@ K.form = (s: Any) => {
     const req = f.required ? ' required' : '';
     const at = ' id="' + id + '" name="' + esc(f.name) + '"' + req;
     if (f.type === 'checkbox') {
-      const label = f.name === 'privacy' ? 'I agree to the <a href="/legal/privacy-policy" target="_blank">privacy policy</a>' : esc(f.label);
+      const label = f.name === 'privacy' ? s.lang === 'nl' ? 'Ik ga akkoord met het <a href="/legal/privacy-policy" target="_blank">privacybeleid</a>' : 'I agree to the <a href="/legal/privacy-policy" target="_blank">privacy policy</a>' : esc(f.label);
       return '<div class="kfld full kchk"><input type="checkbox" value="yes"' + at + '><label for="' + id + '">' + label + (f.required ? ' *' : '') + '</label></div>';
     }
     const full = f.type === 'textarea' || f.type === 'options' ? ' full' : '';
@@ -173,7 +173,7 @@ K.form = (s: Any) => {
   }).join('');
   return '<div class="kwrap kform"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + kparas(s.points, 'small') +
     (s.contactLines ? '<div class="kcl">' + s.contactLines.map((c: Any) => '<p>' + (c.href ? a(c.href, esc(c.value)) : esc(c.value)) + '</p>').join('') + '</div>' : '') + (s.img ? kfig(s.img, s.alt, 'side') : '') + '</div>' +
-    '<form data-lead data-interest="' + esc(s.defaultInterest || '') + '" data-sent="' + esc(s.messages.sent) + '">' + fields +
+    '<form data-lead data-interest="' + esc(s.defaultInterest || '') + '" data-sent="' + esc(s.messages.sent) + '"' + (s.lang ? ' data-sending="' + esc(s.messages.sending) + '" data-failed="' + esc(s.messages.error) + '"' : '') + '>' + fields +
     '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<button type="submit" class="kgo"><span>' + esc(s.submit || 'Send') + '</span>' + NE + '</button><p class="sent" role="status"></p></form></div>';
 };
@@ -236,7 +236,7 @@ K.listingDetail = (s: Any) => {
 };
 K.custom = (s: Any) => '<div class="kwrap">' + kparas(Object.values(s.fields || {}).filter((x: Any) => typeof x === 'string')) + '</div>';
 
-export type PageKey = 'home' | 'renting' | 'buying' | 'letting' | 'management' | 'b2b' | 'about' | 'reviews' | 'contact' | 'properties';
+export type PageKey = 'home' | 'renting' | 'buying' | 'letting' | 'management' | 'verhuren' | 'b2b' | 'about' | 'reviews' | 'contact' | 'properties';
 export const getPage = (key: PageKey): Any => C.pages[key];
 export const getListing = (id: string): Any => LISTINGS.items.find((l: Any) => l.id === id);
 export const listingIds = (): string[] => LISTINGS.items.map((l: Any) => l.id);
@@ -257,7 +257,7 @@ export function heroHTML(h: Any) {
       (m.phone ? '<source media="(max-width: 767px) and (orientation: portrait)" src="' + esc(m.phone) + '" type="video/mp4">' : '') +
       '<source src="' + esc(m.src) + '" type="video/mp4"></video>'
     : pic(m.src, m.alt, { first: true, sizes: '100vw' });
-  return '<header class="hero">' + media + (m.type === 'video' ? kpause('video', 'the video') : '') + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
+  return '<header class="hero"' + (h.lang ? ' lang="' + esc(h.lang) + '"' : '') + '>' + media + (m.type === 'video' ? kpause('video', 'the video') : '') + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
     '</div></div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
 }

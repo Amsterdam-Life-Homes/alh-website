@@ -1292,7 +1292,11 @@
         {
           "type": "statement",
           "title": "One clear fee. No surprises.",
-          "dek": "Do you only want us to find a tenant? Every property is different, so we quote your fee in the consultation, before anything starts. It covers the listing, viewings, screening, and contract."
+          "dek": "Do you only want us to find a tenant? Every property is different, so we quote your fee in the consultation, before anything starts. It covers the listing, viewings, screening, and contract.",
+          "cta": {
+            "label": "Lees dit in het Nederlands",
+            "href": "/nl/huis-verhuren-aan-expats"
+          }
         },
         {
           "type": "statement",
@@ -2488,6 +2492,279 @@
             "error": "Something went wrong. Please try again, or email us directly."
           },
           "id": "contact"
+        }
+      ]
+    },
+    "verhuren": {
+      "path": "/nl/huis-verhuren-aan-expats",
+      "metaTitle": "Huis verhuren aan expats in Amsterdam | Amsterdam Life Homes",
+      "metaDescription": "Je huis in Amsterdam verhuren aan expats? Wij vinden en screenen de huurder, regelen het contract en doen als je wilt het beheer. Eerlijk over regels en kosten.",
+      "popupTitle": null,
+      "popupFormHref": "#contact",
+      "hero": {
+        "h1": "Je huis verhuren aan expats? Wij regelen het voor je.",
+        "h1Lines": [
+          "Je huis verhuren aan expats?",
+          "Wij regelen het voor je."
+        ],
+        "sub": "We vinden de huurder, doen de screening en het contract, en zorgen daarna als je wilt voor je woning. Wij zijn zelf expats en kennen onze huurders.",
+        "subLines": [
+          "We vinden de huurder, doen de screening en het contract,",
+          "en zorgen daarna als je wilt voor je woning.",
+          "Wij zijn zelf expats en kennen onze huurders."
+        ],
+        "buttons": [],
+        "media": {
+          "type": "image",
+          "src": "/team/founder-door.webp",
+          "alt": "Een van de oprichters voor rode deuren in Amsterdam"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Expats aan een woning geholpen"
+          ],
+          [
+            "{{years}} jaar",
+            "Ervaring in Amsterdam"
+          ],
+          [
+            "{{googleScore}}",
+            "Op Google, {{googleReviews}} reviews"
+          ],
+          [
+            "{{referrals}}",
+            "Via aanbeveling"
+          ]
+        ],
+        "lang": "nl"
+      },
+      "sections": [
+        {
+          "type": "statement",
+          "label": "Verhuren aan expats",
+          "title": "Een goede huurder begint bij iemand die hem echt gesproken heeft.",
+          "dek": "De mensen die bij ons huren, komen voor hun werk naar Amsterdam. We spreken ze persoonlijk, controleren hun inkomen en weten wat ze zoeken. Jij kiest wie er in je huis komt wonen."
+        },
+        {
+          "type": "cells",
+          "label": "Wat we doen",
+          "title": "Alles tussen “ik wil verhuren” en “het is verhuurd”",
+          "cells": [
+            {
+              "title": "Huuradvies",
+              "paras": [
+                "Wat is een realistische huur, en wat mag je volgens de regels vragen? Dat zoeken we eerst uit, voordat je woning online komt."
+              ]
+            },
+            {
+              "title": "Foto's en advertentie",
+              "paras": [
+                "Wij maken de foto's, schrijven de tekst en plaatsen je woning op de belangrijke huursites en in ons eigen netwerk."
+              ]
+            },
+            {
+              "title": "Bezichtigingen en screening",
+              "paras": [
+                "We doen alle bezichtigingen en controleren inkomen, werk en huurverleden. We kijken naar het dossier, nooit naar afkomst."
+              ]
+            },
+            {
+              "title": "Contract en sleutels",
+              "paras": [
+                "We maken het huurcontract en leggen de staat van je woning vast met foto's, meterstanden en een inventarislijst."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cells",
+          "label": "De regels",
+          "title": "Drie dingen die je vooraf moet weten",
+          "cells": [
+            {
+              "title": "De huurprijs",
+              "paras": [
+                "Elke woning krijgt punten voor onder meer oppervlakte, energielabel en WOZ-waarde. Vanaf 187 punten bepaal je de huur zelf. Daaronder geldt een maximum. Je moet de puntentelling bij het begin van de huur aan je huurder laten zien."
+              ]
+            },
+            {
+              "title": "Het contract",
+              "paras": [
+                "Sinds 1 juli 2024 is een vast contract de norm. Ga je tijdelijk naar het buitenland en kom je terug? Dan kan tussenhuur met een diplomatenclausule passen. We vertellen je eerlijk welk contract bij jouw situatie hoort."
+              ]
+            },
+            {
+              "title": "De toestemming",
+              "paras": [
+                "Heb je een hypotheek, dan heb je bijna altijd schriftelijke toestemming van je bank nodig. Kijk ook naar de regels van je VvE en, bij erfpacht, naar de voorwaarden van de gemeente."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "label": "Zo werkt het",
+          "title": "Van eerste gesprek tot sleutels",
+          "steps": [
+            {
+              "n": "1",
+              "title": "Gratis gesprek",
+              "text": "Dertig minuten, in het Nederlands of Engels. We bespreken je woning, je plannen en een realistische huur."
+            },
+            {
+              "n": "2",
+              "title": "Papieren op orde",
+              "text": "Eigendomsbewijs, puntentelling en energielabel. Mis je iets? Dan kunnen we het via onze partner laten maken."
+            },
+            {
+              "n": "3",
+              "title": "Bezichtigingen en keuze",
+              "text": "Wij ontvangen de kandidaten, controleren hun gegevens en geven je advies. Jij kiest."
+            },
+            {
+              "n": "4",
+              "title": "Contract en check-in",
+              "text": "We regelen het contract en leggen de staat van je woning vast bij de overdracht van de sleutels."
+            },
+            {
+              "n": "5",
+              "title": "Beheer",
+              "note": "(als je wilt)",
+              "text": "Je huurder belt ons, niet jou. Jij hoort van ons als je iets moet beslissen."
+            }
+          ]
+        },
+        {
+          "type": "fee",
+          "label": "Beheer",
+          "title": "Wat beheer kost",
+          "price": "{{manageFee}} van de huur, inclusief btw",
+          "paras": [
+            "Je betaalt {{manageFee}} van de kale huur voor elke maand dat je woning verhuurd is. Een nieuwe huurder zoeken zit erbij in, en in een maand zonder huurder betaal je niets.",
+            "Veel kantoren noemen hun prijs zonder btw. Dat lijkt lager, maar de 21% btw komt er dan nog bij. Daarom laten we allebei zien."
+          ],
+          "cards": [
+            {
+              "label": "Wat je betaalt",
+              "value": "{{manageFee}}",
+              "title": "Inclusief btw",
+              "text": "Bij {{minRent}} huur is dat {{manageExample}} per maand."
+            },
+            {
+              "label": "Ter vergelijking",
+              "value": "{{manageFeeExNl}}",
+              "title": "Zonder btw",
+              "text": "Dezelfde prijs, zoals veel kantoren hem noemen."
+            },
+            {
+              "label": "Eenmalig, aan het begin",
+              "value": "{{manageSetup}}",
+              "title": "Opstartkosten, inclusief btw",
+              "text": "Per woning."
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "label": "Veelgestelde vragen",
+          "title": "Wat eigenaren ons vragen",
+          "items": [
+            {
+              "q": "Mag ik mijn huis tijdelijk verhuren aan een expat?",
+              "a": "Soms. Een vast contract is sinds 1 juli 2024 de norm. Ben je zelf tijdelijk weg en kom je terug in je woning, dan is tussenhuur met een diplomatenclausule mogelijk. Dat je huurder een expat is, is op zichzelf geen reden voor een tijdelijk contract."
+            },
+            {
+              "q": "Hoe weet ik wat ik mag vragen?",
+              "a": "Dat hangt af van het aantal punten van je woning. Met de gratis Huurprijscheck van de Huurcommissie krijg je een eerste beeld. Wij kijken daarna met je mee naar wat realistisch is."
+            },
+            {
+              "q": "Hoeveel borg mag ik vragen?",
+              "a": "Maximaal twee maanden kale huur."
+            },
+            {
+              "q": "Wat controleren jullie bij een huurder?",
+              "a": "Inkomen en werk met documenten, het huurverleden en waar mogelijk een referentie van de vorige verhuurder. En we spreken elke serieuze kandidaat persoonlijk."
+            },
+            {
+              "q": "Moet ik mijn bank om toestemming vragen?",
+              "a": "Heb je een hypotheek, dan bijna altijd. Verhuren zonder toestemming kan gevolgen hebben voor je hypotheek. Vraag het schriftelijk aan voordat je je woning aanbiedt."
+            },
+            {
+              "q": "Ik woon zelf in het buitenland. Kan dat?",
+              "a": "Ja. We bespreken alles via videogesprek en houden je op de hoogte."
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "lang": "nl",
+          "label": "Neem contact op",
+          "title": "Vertel ons over je woning",
+          "dek": "Vul het formulier in en we reageren binnen 24 uur.",
+          "contactLines": [
+            {
+              "value": "home@amsterdamlifehomes.com",
+              "href": "mailto:home@amsterdamlifehomes.com"
+            },
+            {
+              "value": "+31 6 1374 9944",
+              "href": "tel:+31613749944"
+            },
+            {
+              "value": "Ma t/m vr: 9.00 tot 17.00 uur"
+            }
+          ],
+          "defaultInterest": "Letting",
+          "fields": [
+            {
+              "label": "Voornaam",
+              "name": "firstName",
+              "type": "text",
+              "placeholder": "Je voornaam",
+              "required": true
+            },
+            {
+              "label": "Achternaam",
+              "name": "lastName",
+              "type": "text",
+              "placeholder": "Je achternaam",
+              "required": true
+            },
+            {
+              "label": "E-mail",
+              "name": "email",
+              "type": "email",
+              "placeholder": "jij@email.nl",
+              "required": true
+            },
+            {
+              "label": "Telefoonnummer",
+              "name": "phone",
+              "type": "text",
+              "placeholder": "06 ...",
+              "required": true
+            },
+            {
+              "label": "Over je woning",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Waar is het, hoe groot, en vanaf wanneer is het beschikbaar?",
+              "required": true
+            },
+            {
+              "label": "privacy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Vraag een gratis gesprek aan",
+          "messages": {
+            "sending": "Bezig met versturen...",
+            "sent": "Bedankt. We reageren binnen 24 uur.",
+            "error": "Er ging iets mis en je bericht is niet verstuurd. Probeer het nog eens, of mail ons via het adres op deze pagina."
+          }
         }
       ]
     }

@@ -263,7 +263,7 @@ export function startSite({ staticNav = false } = {}) {
     if (!data.interest && f.dataset.interest) data.interest = f.dataset.interest;
     data.newsletter = data.newsletter === 'yes';
     data.page = location.pathname; data.elapsed = Date.now() - started;
-    b.disabled = true; msg.textContent = 'Sending...';
+    b.disabled = true; msg.textContent = f.dataset.sending || 'Sending...';
     try {
       // The captcha waits for ever when a browser blocks it, so stop after 30 seconds.
       const res = await Promise.race([
@@ -276,7 +276,7 @@ export function startSite({ staticNav = false } = {}) {
       f.reset(); fitBudget(f);
       window.dispatchEvent(new CustomEvent('alh:sent', { detail: { form: news ? 'newsletter' : data.interest ? 'contact' : 'guide', interest: data.interest || '' } }));
     } catch (err) {
-      msg.textContent = err.message && err.message !== 'Failed to fetch' ? err.message : 'Something went wrong and your message was not sent. Please try again, or use the email address on this page.';
+      msg.textContent = f.dataset.failed || (err.message && err.message !== 'Failed to fetch' ? err.message : 'Something went wrong and your message was not sent. Please try again, or use the email address on this page.');
     }
     b.disabled = false;
   });
