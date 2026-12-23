@@ -2383,7 +2383,7 @@
             },
             {
               "q": "I already have tenants. Can you take over?",
-              "a": "Yes. We take over the existing tenancy and become the point of contact for your tenants. If they leave later, we find the next ones."
+              "a": "Yes, we take it over. Your tenants stay, and from then on call us instead of you. The price is the same."
             },
             {
               "q": "I live abroad. Does that work?",
@@ -2396,10 +2396,6 @@
             {
               "q": "Who chooses the tenant?",
               "a": "You do. We screen every candidate and advise you, and you approve the tenant before signing."
-            },
-            {
-              "q": "Can you manage a home that already has a tenant?",
-              "a": "Yes, we take it over. Your tenant stays, and from then on calls us instead of you. The price is the same."
             }
           ]
         },
