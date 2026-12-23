@@ -2396,6 +2396,10 @@
             {
               "q": "Who chooses the tenant?",
               "a": "You do. We screen every candidate and advise you, and you approve the tenant before signing."
+            },
+            {
+              "q": "Can you manage a home that already has a tenant?",
+              "a": "Yes, we take it over. Your tenant stays, and from then on calls us instead of you. The price is the same."
             }
           ]
         },
