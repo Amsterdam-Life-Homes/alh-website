@@ -44,7 +44,7 @@
         {
           "type": "statement",
           "title": "Amsterdam's boutique housing agency, run by local expats.",
-          "dek": "We have been in your shoes, know what you are looking for, and simply treat you the way we want to be treated."
+          "dek": "We are the expat housing agency we wish we had when we moved to Amsterdam ourselves. We know what you are looking for, and we treat you the way we want to be treated."
         },
         {
           "type": "split",
@@ -179,8 +179,8 @@
     },
     "renting": {
       "path": "/renting",
-      "metaTitle": "Rent a Home in Amsterdam as an Expat | Amsterdam Life Homes",
-      "metaDescription": "Amsterdam’s boutique housing agency, run by local expats. We search, view, and negotiate for you, until the keys are in your hand.",
+      "metaTitle": "Rental Agency Amsterdam for Expats | Amsterdam Life Homes",
+      "metaDescription": "A rental agency in Amsterdam that works for you, not for the landlord. We search, view, and negotiate for expats, from {{minRent}} a month.",
       "popupTitle": null,
       "popupFormHref": "#contact",
       "hero": {
@@ -225,12 +225,39 @@
         {
           "type": "statement",
           "label": "Renting in Amsterdam",
-          "title": "Amsterdam's boutique housing agency, run by local expats.",
+          "title": "A rental agency in Amsterdam that works for you, not for the landlord.",
           "dek": "We have been in your shoes, we know what you are looking for, and we simply treat you the way we want to be treated. We search, view, and negotiate for you, until the keys are in your hand.",
           "cta": {
             "label": "Schedule a free video call",
             "href": "https://cal.com/amsterdam-life-homes/intake"
           }
+        },
+        {
+          "type": "cells",
+          "label": "The market",
+          "title": "What makes the search hard, and what we take over",
+          "cells": [
+            {
+              "label": "On your own",
+              "title": "What you run into",
+              "lines": [
+                "Homes that are gone within hours",
+                "Group viewings with little time for questions",
+                "Landlords who want a complete file the same day",
+                "Contracts in legal Dutch, and rules you do not know yet"
+              ]
+            },
+            {
+              "label": "With us",
+              "title": "What we do about it",
+              "lines": [
+                "We search every day and respond straight away",
+                "We join you at every viewing, in person or on video",
+                "We prepare your file before the first viewing",
+                "We check the contract and explain it in plain language"
+              ]
+            }
+          ]
         },
         {
           "type": "cells",
