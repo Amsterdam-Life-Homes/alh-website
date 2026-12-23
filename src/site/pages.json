@@ -212,8 +212,8 @@
             "Average search"
           ],
           [
-            "{{years}} yrs",
-            "Of experience"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ],
           [
             "{{referrals}}",
@@ -610,8 +610,8 @@
             "Average search"
           ],
           [
-            "{{years}} yrs",
-            "Of experience"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ],
           [
             "{{referrals}}",
@@ -1036,8 +1036,8 @@
         },
         "stats": [
           [
-            "{{years}} yrs",
-            "In the market"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ],
           [
             "{{homes}}",
@@ -1424,8 +1424,8 @@
             "In the market"
           ],
           [
-            "1",
-            "Point of contact"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ]
         ]
       },
@@ -2114,8 +2114,8 @@
             "Expats housed"
           ],
           [
-            "{{years}} yrs",
-            "Of experience"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ],
           [
             "{{manageFee}}",
