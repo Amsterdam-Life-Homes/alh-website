@@ -1405,7 +1405,6 @@
           "type": "form",
           "label": "Free and personal",
           "title": "What rent can I ask?",
-          "dek": "Tell us five things about your home. We look at it ourselves and reply personally within {{replyWithin}}, with a first indication and what it depends on.",
           "contactLines": [
             {
               "value": "home@amsterdamlifehomes.com",
@@ -1515,7 +1514,8 @@
             "sent": "Thank you. We will get back to you within {{replyWithin}}.",
             "error": "Something went wrong. Please try again, or email us directly."
           },
-          "id": "contact"
+          "id": "contact",
+          "intro": "Tell us five things about your home. We look at it ourselves and reply personally within {{replyWithin}}. Then we tell you what is realistic, and what it depends on."
         }
       ]
     },
@@ -2413,7 +2413,6 @@
           "type": "form",
           "label": "Get in touch",
           "title": "Let's talk about looking after your home",
-          "dek": "Tell us about your property and we will get back to you within {{replyWithin}}. Already have tenants? We can take over from where you are.",
           "contactLines": [
             {
               "value": "home@amsterdamlifehomes.com",
@@ -2495,7 +2494,8 @@
             "sent": "Thank you. We will get back to you within {{replyWithin}}.",
             "error": "Something went wrong. Please try again, or email us directly."
           },
-          "id": "contact"
+          "id": "contact",
+          "intro": "Tell us about your property and we will get back to you within {{replyWithin}}. Already have tenants? We can take over from where you are."
         }
       ]
     },
@@ -2705,7 +2705,6 @@
           "lang": "nl",
           "label": "Neem contact op",
           "title": "Vertel ons over je woning",
-          "dek": "Vul het formulier in en we reageren binnen 24 uur.",
           "contactLines": [
             {
               "value": "home@amsterdamlifehomes.com",
@@ -2768,7 +2767,8 @@
             "sending": "Bezig met versturen...",
             "sent": "Bedankt. We reageren binnen 24 uur.",
             "error": "Er ging iets mis en je bericht is niet verstuurd. Probeer het nog eens, of mail ons via het adres op deze pagina."
-          }
+          },
+          "intro": "Vul het formulier in en we reageren binnen 24 uur."
         }
       ]
     }

@@ -172,6 +172,7 @@ K.form = (s: Any) => {
     return '<div class="kfld' + full + '"><label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>' + ctl + (f.help ? '<p class="khelp">' + esc(f.help) + '</p>' : '') + '</div>';
   }).join('');
   return '<div class="kwrap kform"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + kparas(s.points, 'small') +
+    (s.intro ? '<p class="kdek">' + esc(s.intro) + '</p>' : '') +
     (s.contactLines ? '<div class="kcl">' + s.contactLines.map((c: Any) => '<p>' + (c.href ? a(c.href, esc(c.value)) : esc(c.value)) + '</p>').join('') + '</div>' : '') + (s.img ? kfig(s.img, s.alt, 'side') : '') + '</div>' +
     '<form data-lead data-interest="' + esc(s.defaultInterest || '') + '" data-sent="' + esc(s.messages.sent) + '"' + (s.lang ? ' data-sending="' + esc(s.messages.sending) + '" data-failed="' + esc(s.messages.error) + '"' : '') + '>' + fields +
     '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
