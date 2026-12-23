@@ -22,6 +22,7 @@
         "media": {
           "type": "video",
           "src": "/home/hero.mp4",
+          "phone": "/home/hero-phone.mp4",
           "poster": "/home/hero.webp"
         },
         "stats": [
