@@ -857,6 +857,23 @@ export const CITY_LABELS: CityLabel[] = ${JSON.stringify(labelsOut, null, 2)};
 
 fs.writeFileSync(OUT, ts);
 
+// ---------- the map on the page for school families ----------
+// Same city, but the south in smaller parts, because the travel times on that
+// page are per neighbourhood. Everything else reuses the shapes above.
+const SCHOOL = [4.8560209, 52.349988]; // The British School, Havenstraat 6 (OpenStreetMap)
+const SPLIT = {
+  'Oud-Zuid': { Hoofddorppleinbuurt: ['KA'], Stadionbuurt: ['KH'], 'Oud-Zuid': ['KB', 'KC', 'KD', 'KJ'] },
+  Zuidas: { Zuidas: ['KN', 'KP'], Buitenveldert: ['KQ', 'KR'] },
+};
+const schoolAreas = areas.flatMap((a) => SPLIT[a.name]
+  ? Object.entries(SPLIT[a.name]).map(([name, codes]) => {
+    const rings = unionRings(codes.flatMap((c) => ringsOf(exclByCode.get(c).geometry)));
+    const { x, y } = anchor(rings);
+    return { name, d: toPath(rings, 60, { soft: true }), cx: x, cy: y };
+  })
+  : [{ name: a.name, d: a.d, cx: a.cx, cy: a.cy }]);
+fs.writeFileSync(path.join(process.cwd(), 'src', 'lib', 'schoolMap.json'), JSON.stringify({ viewBox: `0 0 ${W} ${H}`, school: proj(SCHOOL), areas: schoolAreas }) + '\n');
+
 console.log(`areas: ${areas.length} | viewBox 0 0 ${W} ${H} | label overlaps: ${overlaps} | gravity ${usedGravity} | max pill drift ${maxDrift.toFixed(0)} units`);
 areas.forEach((a) => console.log(`  ${a.name.padEnd(32)} ${a.color}`));
 console.log(`greens: ${parkRingsMain.length + parkRingsBig.length} candidate rings from ${parkNames.size} named places (parks, forests, reserves only)`);

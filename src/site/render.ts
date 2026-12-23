@@ -1,6 +1,8 @@
 // The page sections (Kobu Light), rendered to HTML on the server. Design and
 // markup come from the approved Site Studio; copy lives in pages.json.
 import { GUIDES } from '../lib/guides';
+import { AREA_GUIDES } from '../lib/neighborhoods';
+import schoolMap from '../lib/schoolMap.json';
 import listingData from './listings.json';
 import { landlordSums, money, type Amounts } from './calc';
 import { facts, pages as content, shell } from './content';
@@ -35,7 +37,7 @@ K.pagetitle = (s: Any) => '<div class="kwrap kstate">' + '<div class="kmain">' +
 K.statement = (s: Any, ctx: Ctx) => {
   const go = s.cta ? kgo(s.cta) : (ctx.page === 'home' ? kgo({ label: 'Schedule a call', href: INTAKE_URL }) : '');
   return '<div class="kwrap kstate"><div class="kmain">' + klbl(s.label) + krev(s.title, 'h2') + '</div>' +
-    '<div class="kside">' + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + go + '</div></div>';
+    '<div class="kside">' + (s.logo ? pic(img(s.logo.src), s.logo.alt, { attr: 'class="kplogo"' }) : '') + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + go + '</div></div>';
 };
 
 K.split = (s: Any, ctx: Ctx) => ctx.light
@@ -188,6 +190,36 @@ K.table = (s: Any) => {
   const th = s.head && s.head.length ? '<thead><tr>' + s.head.map((x: Any) => '<th>' + esc(x) + '</th>').join('') + '</tr></thead>' : '';
   const rows = (s.rows || []).map((r: Any) => '<tr>' + r.map((x: Any) => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('');
   return '<div class="kwrap"><div class="khead"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + '</div>' + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + '</div><div class="ktbl"><table>' + th + '<tbody>' + rows + '</tbody></table></div>' + (s.foot ? '<p class="kfoot">' + esc(s.foot) + '</p>' : '') + '</div>';
+};
+
+// Travel times to a school: the list and the map light each other up (behaviour.ts).
+// The darker the red, the shorter the ride. A neighborhood with its own guide
+// links there by itself; the others link to the text that `href` names.
+K.schoolmap = (s: Any) => {
+  const rows = s.rows as Any[];
+  const mins = rows.map((r) => r.min);
+  const lo = Math.min(...mins), hi = Math.max(...mins);
+  const FROM = [244, 208, 196], TO = [201, 45, 14];
+  const shade = (m: number) => { const t = (1 - (m - lo) / (hi - lo)) ** 1.4; return 'rgb(' + FROM.map((v, i) => Math.round(v + (TO[i] - v) * t)).join(' ') + ')'; };
+  const to = (r: Any) => (AREA_GUIDES[r.name] ? '/blog/' + AREA_GUIDES[r.name] : r.href);
+  const [W, H] = schoolMap.viewBox.split(' ').slice(2).map(Number);
+  const at = (x: number, y: number) => 'left:' + (x / W * 100).toFixed(2) + '%;top:' + (y / H * 100).toFixed(2) + '%';
+  const byName = new Map(rows.map((r) => [r.name, r]));
+  const shapes = schoolMap.areas.map((a) => {
+    const r = byName.get(a.name);
+    return r
+      ? '<a href="' + esc(to(r)) + '" tabindex="-1" data-area="' + esc(a.name) + '"><path d="' + a.d + '" fill="' + shade(r.min) + '" fill-rule="evenodd"/></a>'
+      : '<path d="' + a.d + '" fill="#e6dfd3" fill-rule="evenodd"/>';
+  }).join('');
+  const tips = schoolMap.areas.filter((a) => byName.has(a.name)).map((a) => {
+    const r = byName.get(a.name);
+    return '<div class="smTip' + (a.cx > W * 0.48 ? ' left' : '') + '" data-tip="' + esc(a.name) + '" style="' + at(a.cx, a.cy) + '"><b>' + esc(a.name) + '</b><span>' + r.min + ' min by bike</span></div>';
+  }).join('');
+  const list = rows.map((r) => '<li><a class="smRow" href="' + esc(to(r)) + '" data-area="' + esc(r.name) + '"><span class="smN">' + tNE(r.name) + '</span><span class="smT">' + r.min + ' min</span><span class="smD">' + esc(r.note) + '</span></a></li>').join('');
+  return '<div class="kwrap"><div class="khead"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + '</div>' + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + '</div>' +
+    '<div class="smap" data-smap><div class="smR"><div class="smBox"><svg viewBox="' + schoolMap.viewBox + '" aria-hidden="true" focusable="false">' + shapes + '</svg>' +
+    '<span class="smDot" style="' + at(schoolMap.school[0], schoolMap.school[1]) + '" aria-hidden="true"><i>' + esc(s.school) + '</i></span><div aria-hidden="true">' + tips + '</div></div></div>' +
+    '<div class="smL"><ul>' + list + '</ul>' + (s.cta ? kgo(s.cta) : '') + '</div></div>' + (s.foot ? '<p class="kfoot">' + esc(s.foot) + '</p>' : '') + '</div>';
 };
 
 K.faq = (s: Any) => '<div class="kwrap kfaq"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + '' + (s.img ? kfig(s.img, s.alt, 'side') : '') + '</div><div class="klist">' +
