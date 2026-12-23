@@ -212,8 +212,8 @@
             "Average search"
           ],
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
+            "{{years}} yrs",
+            "Of experience"
           ],
           [
             "{{referrals}}",
@@ -637,8 +637,8 @@
             "Maximum reply time"
           ],
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
+            "{{years}} yrs",
+            "Of experience"
           ],
           [
             "{{referrals}}",
@@ -1108,8 +1108,8 @@
         },
         "stats": [
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
+            "{{years}} yrs",
+            "In the market"
           ],
           [
             "{{homes}}",
@@ -1193,7 +1193,11 @@
                 "If you have a mortgage, your bank usually has to give permission. In an apartment building, check the rules of the owners' association, and with ground lease the conditions of the lease."
               ]
             }
-          ]
+          ],
+          "link": {
+            "label": "Calculate what you keep",
+            "href": "/property-management#calculator"
+          }
         },
         {
           "type": "cells",
@@ -1558,8 +1562,8 @@
             "In the market"
           ],
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
+            "1",
+            "Point of contact"
           ]
         ]
       },
@@ -2248,10 +2252,6 @@
             "Expats housed"
           ],
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
-          ],
-          [
             "{{manageFee}}",
             "Of the rent, VAT included"
           ],
@@ -2363,6 +2363,82 @@
             }
           ],
           "id": "price"
+        },
+        {
+          "type": "calc",
+          "id": "calculator",
+          "label": "Do the math",
+          "title": "What do you keep each month?",
+          "dek": "Move the sliders to your own amounts. You see what is left of the rent, with our fee already taken off.",
+          "fields": [
+            {
+              "name": "rent",
+              "label": "Rent per month",
+              "help": "Without service costs and utilities.",
+              "min": 2500,
+              "max": 10000,
+              "step": 50,
+              "value": 2500
+            },
+            {
+              "name": "months",
+              "label": "Months let per year",
+              "help": "Leave room for an empty month between two tenants.",
+              "min": 1,
+              "max": 12,
+              "step": 1,
+              "value": 11,
+              "unit": "n"
+            },
+            {
+              "name": "mortgage",
+              "label": "Mortgage per month",
+              "help": "Interest and repayment together. No mortgage? Set it to 0.",
+              "min": 0,
+              "max": 6000,
+              "step": 50,
+              "value": 1200
+            },
+            {
+              "name": "vve",
+              "label": "Owners' association per month",
+              "min": 0,
+              "max": 1000,
+              "step": 5,
+              "value": 175
+            },
+            {
+              "name": "other",
+              "label": "Other costs per year",
+              "help": "Insurance, local taxes, and maintenance.",
+              "min": 0,
+              "max": 15000,
+              "step": 100,
+              "value": 2400
+            }
+          ],
+          "text": {
+            "keep": "You keep each month",
+            "add": "You add each month",
+            "sub": "On average over the year, before tax.",
+            "manage": "We manage your home",
+            "manageHelp": "{{manageFee}} of the rent, VAT included. Nothing in an empty month.",
+            "income": "Rent you receive in a year",
+            "fee": "Our fee, VAT included",
+            "mortgage": "Mortgage",
+            "vve": "Owners' association",
+            "other": "Other costs",
+            "left": "Left over in a year",
+            "need": "To cover all your costs, you need a rent of",
+            "needAfter": "a month.",
+            "setup": "In the first year {{manageSetup}} comes off once, for the set-up.",
+            "without": "Do you only want us to find a tenant? We tell you our fee for that before anything starts.",
+            "note": "The amounts we filled in are an example. This is an estimate before tax, so ask a tax advisor what applies to you. What you fill in stays on your own screen."
+          },
+          "link": {
+            "label": "What rent can I ask?",
+            "href": "/letting#contact"
+          }
         },
         {
           "type": "duo",
@@ -2533,15 +2609,12 @@
             "Ervaring in Amsterdam"
           ],
           [
-            "{{googleScore}}",
-            "Op Google, {{googleReviews}} reviews"
-          ],
-          [
             "{{referrals}}",
             "Via aanbeveling"
           ]
         ],
-        "lang": "nl"
+        "lang": "nl",
+        "google": "op Google, {{googleReviews}} reviews"
       },
       "sections": [
         {
@@ -2670,6 +2743,82 @@
           ]
         },
         {
+          "type": "calc",
+          "id": "rekenhulp",
+          "label": "Reken het uit",
+          "title": "Wat houd je per maand over?",
+          "dek": "Schuif naar je eigen bedragen. Je ziet wat er van de huur overblijft, met onze kosten er al af.",
+          "fields": [
+            {
+              "name": "rent",
+              "label": "Huur per maand",
+              "help": "De kale huur, zonder servicekosten en gas, water en licht.",
+              "min": 2500,
+              "max": 10000,
+              "step": 50,
+              "value": 2500
+            },
+            {
+              "name": "months",
+              "label": "Maanden verhuurd per jaar",
+              "help": "Houd rekening met een lege maand tussen twee huurders.",
+              "min": 1,
+              "max": 12,
+              "step": 1,
+              "value": 11,
+              "unit": "n"
+            },
+            {
+              "name": "mortgage",
+              "label": "Hypotheek per maand",
+              "help": "Rente en aflossing samen. Geen hypotheek? Zet hem op 0.",
+              "min": 0,
+              "max": 6000,
+              "step": 50,
+              "value": 1200
+            },
+            {
+              "name": "vve",
+              "label": "VvE per maand",
+              "min": 0,
+              "max": 1000,
+              "step": 5,
+              "value": 175
+            },
+            {
+              "name": "other",
+              "label": "Overige kosten per jaar",
+              "help": "Verzekering, gemeentelijke belastingen en onderhoud.",
+              "min": 0,
+              "max": 15000,
+              "step": 100,
+              "value": 2400
+            }
+          ],
+          "text": {
+            "keep": "Je houdt per maand over",
+            "add": "Je legt per maand bij",
+            "sub": "Gemiddeld over het jaar, voor belasting.",
+            "manage": "Wij doen het beheer",
+            "manageHelp": "{{manageFee}} van de huur, inclusief btw. Niets in een lege maand.",
+            "income": "Huur die je per jaar ontvangt",
+            "fee": "Onze kosten, inclusief btw",
+            "mortgage": "Hypotheek",
+            "vve": "VvE",
+            "other": "Overige kosten",
+            "left": "Blijft over per jaar",
+            "need": "Om al je kosten te dekken heb je een huur nodig van",
+            "needAfter": "per maand.",
+            "setup": "In het eerste jaar gaat er eenmalig {{manageSetup}} opstartkosten af.",
+            "without": "Zoek je alleen een huurder? Dan vertellen we je vooraf wat dat kost.",
+            "note": "De ingevulde bedragen zijn een voorbeeld. Dit is een schatting voor belasting, dus vraag een belastingadviseur wat voor jou geldt. Wat je invult, blijft op je eigen scherm."
+          },
+          "link": {
+            "label": "Vraag ons wat realistisch is",
+            "href": "#contact"
+          }
+        },
+        {
           "type": "faq",
           "label": "Veelgestelde vragen",
           "title": "Wat eigenaren ons vragen",
@@ -2768,7 +2917,8 @@
             "sent": "Bedankt. We reageren binnen 24 uur.",
             "error": "Er ging iets mis en je bericht is niet verstuurd. Probeer het nog eens, of mail ons via het adres op deze pagina."
           },
-          "intro": "Vul het formulier in en we reageren binnen 24 uur."
+          "intro": "Vul het formulier in en we reageren binnen 24 uur.",
+          "id": "contact"
         }
       ]
     }

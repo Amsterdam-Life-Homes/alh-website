@@ -1,5 +1,7 @@
 // @ts-nocheck: DOM behaviour carried over one to one from the approved Site Studio.
 // Runs once per page load on server-rendered HTML; it never changes the text itself.
+import { landlordSums, money } from './calc';
+
 export function startSite({ staticNav = false } = {}) {
   const root = document.querySelector('.alh');
   if (!root) return () => {};
@@ -177,7 +179,7 @@ export function startSite({ staticNav = false } = {}) {
     if (pop) {
       const nearFoot = foot && foot.getBoundingClientRect().top < window.innerHeight - 60;
       // never on top of a form or the closing call to action: it would cover the button it points to
-      const atForm = [...document.querySelectorAll('form[data-lead], .kclose')].some((x) => { const r = x.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+      const atForm = [...document.querySelectorAll('form[data-lead], .kclose, .kcalc')].some((x) => { const r = x.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
       const show = y > (heroless ? 300 : window.innerHeight * 0.8) && !nearFoot && !atForm;
       pop.classList.toggle('show', show);
       pop.setAttribute('aria-hidden', String(!show));
@@ -234,6 +236,41 @@ export function startSite({ staticNav = false } = {}) {
       document.getElementById('galMain').src = g.dataset.gal;
       document.querySelectorAll('[data-gal]').forEach((b) => b.setAttribute('aria-pressed', String(b === g)));
     }
+  });
+
+  /* calculator for landlords: slider and number field move together, nothing is sent */
+  document.querySelectorAll('[data-calc]').forEach((box) => {
+    const num = (k) => box.querySelector('input[type="number"][data-in="' + k + '"]');
+    const slide = (k) => box.querySelector('[data-slide="' + k + '"]');
+    const read = (k) => { const n = num(k); return Math.min(Number(n.max), Math.max(k === 'months' ? 1 : 0, Math.round(Number(n.value) || 0))); };
+    const paint = (k) => {
+      const s = slide(k), v = read(k);
+      s.value = String(v);
+      s.style.setProperty('--p', ((Number(s.value) - Number(s.min)) / (Number(s.max) - Number(s.min))) * 100 + '%');
+      s.setAttribute('aria-valuetext', k === 'months' ? String(v) : money(v));
+    };
+    const names = [...box.querySelectorAll('[data-slide]')].map((s) => s.dataset.slide);
+    const update = () => {
+      const manage = box.querySelector('[data-in="manage"]').checked;
+      const r = landlordSums({ ...Object.fromEntries(names.map((k) => [k, read(k)])), manage }, Number(box.dataset.percent));
+      box.querySelectorAll('[data-out]').forEach((o) => { o.textContent = money(r[o.dataset.out]); });
+      box.querySelector('[data-word]').textContent = r.left < 0 ? box.dataset.add : box.dataset.keep;
+      box.querySelector('[data-minus]').hidden = r.left >= 0;
+      box.querySelector('[data-row="fee"]').hidden = !manage;
+      box.querySelector('[data-with]').hidden = !manage;
+      box.querySelector('[data-without]').hidden = manage;
+    };
+    on(box, 'input', (e) => {
+      const t = e.target;
+      if (t.dataset.slide) num(t.dataset.slide).value = t.value;
+      const k = t.dataset.slide || t.dataset.in;
+      if (k !== 'manage') paint(k);
+      update();
+    });
+    // an empty or impossible number becomes the number we calculate with
+    on(box, 'change', (e) => { if (e.target.type === 'number') e.target.value = String(read(e.target.dataset.in)); });
+    names.forEach(paint);
+    update(); // the browser may bring back earlier amounts after "back"
   });
 
   /* forms: only say "thank you" when the request really arrived */

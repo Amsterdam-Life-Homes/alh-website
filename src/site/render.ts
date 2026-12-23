@@ -1,7 +1,8 @@
 // The page sections (Kobu Light), rendered to HTML on the server. Design and
 // markup come from the approved Site Studio; copy lives in pages.json.
 import listingData from './listings.json';
-import { pages as content, shell } from './content';
+import { landlordSums, money, type Amounts } from './calc';
+import { facts, pages as content, shell } from './content';
 import { a, esc, kgo, kmono, lines, INTAKE_URL, NE, pic, type Any } from './html';
 
 interface Ctx { page: string; light: true }
@@ -143,6 +144,32 @@ K.fee = (s: Any) => '<div class="kwrap kfee"><div>' + klbl(s.label) + kh(s.title
   '<div class="kfcards">' + (s.cards || []).map((c: Any) => '<div class="kfcard">' + (c.label ? kmono(c.label) : '') + (c.value ? '<span class="kfv">' + esc(c.value) + '</span>' : '') + (c.title ? '<span class="kft">' + esc(c.title) + '</span>' : '') +
     (c.text ? '<p>' + esc(c.text) + '</p>' : '') + (c.lines ? '<ul class="klines">' + c.lines.map((l: Any) => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '') + '</div>').join('') + '</div></div>';
 
+// Sliders for landlords: what is left of the rent. The first picture is complete
+// without JavaScript; behaviour.ts recalculates it with the same sums.
+K.calc = (s: Any) => {
+  const percent = parseFloat(facts.manageFee);
+  const start = Object.fromEntries(s.fields.map((f: Any) => [f.name, f.value])) as unknown as Amounts;
+  const r = landlordSums({ ...start, manage: true }, percent) as Record<string, number>;
+  const T = s.text;
+  const field = (f: Any) => {
+    const id = 'calc-' + f.name;
+    const p = Math.round(((f.value - f.min) / (f.max - f.min)) * 1000) / 10;
+    return '<div class="kcF"><div class="kcTop"><label for="' + id + '">' + esc(f.label) + '</label><span class="kcNum">' + (f.unit ? '' : '<i aria-hidden="true">€</i>') +
+      '<input id="' + id + '" type="number" inputmode="numeric" min="0" max="' + (f.unit ? f.max : 99999) + '" step="1" value="' + f.value + '" data-in="' + f.name + '"' + (f.help ? ' aria-describedby="' + id + '-h"' : '') + ' /></span></div>' +
+      '<input class="kcR" type="range" min="' + f.min + '" max="' + f.max + '" step="' + f.step + '" value="' + f.value + '" data-slide="' + f.name + '" aria-label="' + esc(f.label) + '" style="--p:' + p + '%" />' +
+      (f.help ? '<p class="khelp" id="' + id + '-h">' + esc(f.help) + '</p>' : '') + '</div>';
+  };
+  const row = (k: string, minus: boolean) => '<li data-row="' + k + '"><span>' + esc(T[k]) + '</span><b>' + (minus ? '&minus; ' : '') + '<span data-out="' + k + '">' + money(r[k]) + '</span></b></li>';
+  return '<div class="kwrap"><div class="khead"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + '</div><p class="kdek">' + esc(s.dek) + '</p></div>' +
+    '<div class="kcalc" data-calc data-percent="' + percent + '" data-keep="' + esc(T.keep) + '" data-add="' + esc(T.add) + '"><div class="kcIn">' + s.fields.map(field).join('') +
+    '<label class="kcCheck"><input type="checkbox" data-in="manage" checked /><span>' + esc(T.manage) + '<small>' + esc(T.manageHelp) + '</small></span></label></div>' +
+    '<div class="kcOut"><div class="kcBig" aria-live="polite"><p data-word>' + esc(r.left < 0 ? T.add : T.keep) + '</p><strong data-out="perMonth">' + money(r.perMonth) + '</strong><p class="kcSub">' + esc(T.sub) + '</p></div>' +
+    '<ul class="kcRows">' + row('income', false) + row('fee', true) + row('mortgage', true) + row('vve', true) + row('other', true) +
+    '<li class="sum"><span>' + esc(T.left) + '</span><b><span data-minus' + (r.left < 0 ? '' : ' hidden') + '>&minus; </span><span data-out="left">' + money(r.left) + '</span></b></li></ul>' +
+    '<p class="kcNeed">' + esc(T.need) + ' <b data-out="need">' + money(r.need) + '</b> ' + esc(T.needAfter) + '</p>' +
+    '<p class="kfoot" data-with>' + esc(T.setup) + '</p><p class="kfoot" data-without hidden>' + esc(T.without) + '</p><p class="kfoot">' + esc(T.note) + '</p>' + kgo(s.link) + '</div></div></div>';
+};
+
 K.table = (s: Any) => {
   const th = s.head && s.head.length ? '<thead><tr>' + s.head.map((x: Any) => '<th>' + esc(x) + '</th>').join('') + '</tr></thead>' : '';
   const rows = (s.rows || []).map((r: Any) => '<tr>' + r.map((x: Any) => '<td>' + esc(x) + '</td>').join('') + '</tr>').join('');
@@ -249,6 +276,9 @@ export const listingSections = (id: string): Any[] => {
   ];
 };
 
+// Our Google score, on every page that opens with a photo or video, phones included.
+const heroGoogle = (h: Any) => a('/reviews', '<span class="hgS" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>' + esc(h.lang === 'nl' ? facts.googleScore.replace('.', ',') : facts.googleScore) + '</b> <span>' + esc(h.google || shell.heroGoogle) + '</span>', 'heroG');
+
 export function heroHTML(h: Any) {
   if (!h) return '';
   const m = h.media;
@@ -260,7 +290,7 @@ export function heroHTML(h: Any) {
     : pic(m.src, m.alt, { first: true, sizes: '100vw' });
   return '<header class="hero"' + (h.lang ? ' lang="' + esc(h.lang) + '"' : '') + '>' + media + (m.type === 'video' ? kpause('video', 'the video') : '') + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
-    '</div></div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
+    '</div>' + heroGoogle(h) + '</div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
 }
 
 // Inner HTML of one section, for pages that build their own <section> (the guide).
