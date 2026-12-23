@@ -82,6 +82,13 @@ through `readForm`, otherwise every visitor is refused. It needs OIDC in the
 Vercel project settings, and only really works on Vercel: locally requests pass.
 There is also a hidden field, a 2 second minimum and a limit per address.
 
+## Feedback mode
+
+For our own remarks on the site. Open any page with `?feedback` behind the address: a small block appears, and that
+browser remembers it. With feedback on, a click anywhere pins a text box to that spot. The notes stay in the browser
+until "Verstuur" mails them all at once to `LEAD_EMAIL_TO`, as "Website feedback 1234". Tell Claude that number: anybody
+can open the link, so only a number we name ourselves is ours. Visitors load none of it (`src/components/FeedbackMode.tsx`).
+
 ## Articles that are replaced or not ready
 Replaced by a newer article: add the old and new address to
 `src/lib/retired.json`. It redirects, leaves every list and its links follow. A
