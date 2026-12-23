@@ -928,3 +928,44 @@ div.kLight .kpop .kgo.sm { min-height: 24px; align-items: center; }
   .v-kobu .ktbl tr:has(> td:nth-child(3)) { border-bottom: 1px solid var(--k-line); }
   .v-kobu .ktbl thead tr > th:nth-child(3) { display: none; }
 }
+/* logo of a partner, in its own colors */
+.kplogo { width: 150px; height: auto; margin-bottom: 8px; }
+/* ---- travel times to a school: list and map light each other up ---- */
+.smap { --smbg: var(--k-bg); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
+:where(.alh) main > .v-kobul:nth-child(even) .smap { --smbg: #f6f3ee; }
+.smL { grid-column: 1 / span 5; grid-row: 1; }
+.smL ul { list-style: none; margin: 0 0 44px; padding: 0; border-bottom: 1px solid var(--k-line); }
+.smRow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; align-items: baseline; padding: 14px 0 15px; border-top: 1px solid var(--k-line); color: var(--k-body); text-decoration: none; transition: padding-left .4s cubic-bezier(.22, 1, .36, 1); }
+.smRow::before { content: ''; position: absolute; left: 0; top: 28px; width: 14px; height: 3px; background: var(--u); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+.smRow.on { padding-left: 24px; }
+.smRow.on::before { transform: none; }
+.smN, .smT { font-size: 21px; line-height: 1.28; color: var(--k-fg); }
+.smT { white-space: nowrap; }
+.smD { grid-column: 1 / -1; font-size: 14px; line-height: 1.5; }
+.smR { grid-column: 7 / span 6; grid-row: 1; position: sticky; top: 100px; }
+.smBox { position: relative; }
+.smBox svg { display: block; width: 100%; height: auto; }
+.smBox path { stroke: var(--smbg); stroke-width: 3; stroke-linejoin: round; transition: opacity .3s ease, fill .3s ease; }
+.smBox a { outline: 0; -webkit-tap-highlight-color: transparent; }
+.smap.on .smBox path { opacity: .4; }
+.smap.on .smBox a.on path { opacity: 1; fill: var(--u); }
+.smDot { position: absolute; z-index: 2; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #141414; border: 2px solid #fff; pointer-events: none; }
+.smDot::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 1px solid #141414; animation: smPulse 2.6s ease-out infinite; }
+.smDot i { position: absolute; right: 12px; bottom: 12px; padding: 5px 9px 6px; border-radius: 3px; background: #141414; color: #fff; font-style: normal; font-size: 12px; line-height: 1.2; white-space: nowrap; }
+@keyframes smPulse { from { transform: none; opacity: .8; } to { transform: scale(2.8); opacity: 0; } }
+.smTip { position: absolute; z-index: 3; pointer-events: none; transform: translate(20px, 14px); padding: 10px 15px 11px; border-radius: 4px; background: #fff; color: #141414; box-shadow: 0 10px 30px rgba(20, 20, 20, .14); font-size: 13px; line-height: 1.45; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .2s ease; }
+.smTip.left { transform: translate(calc(-100% - 20px), 14px); }
+.smTip.on { opacity: 1; visibility: visible; }
+.smTip b { display: block; font-size: 17px; font-weight: 400; letter-spacing: -.01em; }
+@media (max-width: 900px) {
+  .smap { display: block; }
+  .smR { top: 0; z-index: 3; margin: 0 -4px 10px; padding: 14px 0; background: var(--smbg); }
+  .smBox { max-width: 520px; margin: 0 auto; }
+  .smN, .smT { font-size: 19px; }
+  .smRow::before { top: 26px; }
+  .smDot { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+  .smDot i { font-size: 11px; padding: 4px 7px 5px; right: 10px; bottom: 10px; }
+}
+/* too low for a map that stays in view */
+@media (max-width: 900px) and (max-height: 640px) { .smR { position: static; } }
+@media (prefers-reduced-motion: reduce) { .smDot::after { animation: none; display: none; } .smRow, .smRow::before, .smBox path, .smTip { transition: none; } }

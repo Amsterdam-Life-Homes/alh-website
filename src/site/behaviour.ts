@@ -179,7 +179,7 @@ export function startSite({ staticNav = false } = {}) {
     if (pop) {
       const nearFoot = foot && foot.getBoundingClientRect().top < window.innerHeight - 60;
       // never on top of a form or the closing call to action: it would cover the button it points to
-      const atForm = [...document.querySelectorAll('form[data-lead], .kclose, .kcalc')].some((x) => { const r = x.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+      const atForm = [...document.querySelectorAll('form[data-lead], .kclose, .kcalc, .smap')].some((x) => { const r = x.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
       const show = y > (heroless ? 300 : window.innerHeight * 0.8) && !nearFoot && !atForm;
       pop.classList.toggle('show', show);
       pop.setAttribute('aria-hidden', String(!show));
@@ -327,6 +327,35 @@ export function startSite({ staticNav = false } = {}) {
       msg.textContent = f.dataset.failed || (err.message && err.message !== 'Failed to fetch' ? err.message : 'Something went wrong and your message was not sent. Please try again, or use the email address on this page.');
     }
     b.disabled = false;
+  });
+
+  /* map with travel times: list and map light each other up */
+  document.querySelectorAll('[data-smap]').forEach((box) => {
+    const map = box.querySelector('.smR'), rows = [...box.querySelectorAll('.smRow')];
+    const small = window.matchMedia('(max-width: 900px)');
+    let now = '', touch = false;
+    const light = (name) => {
+      if (name === now) return;
+      now = name;
+      box.classList.toggle('on', !!name);
+      box.querySelectorAll('[data-area]').forEach((x) => x.classList.toggle('on', x.dataset.area === name));
+      box.querySelectorAll('[data-tip]').forEach((x) => x.classList.toggle('on', x.dataset.tip === name));
+    };
+    on(box, 'pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
+    on(box, 'pointerover', (e) => { if (e.pointerType === 'mouse') light(e.target.closest('[data-area]')?.dataset.area || ''); });
+    on(box, 'pointerleave', (e) => { if (e.pointerType === 'mouse') light(''); });
+    on(box, 'focusin', (e) => { const a = e.target.closest('.smRow'); if (a?.matches(':focus-visible')) light(a.dataset.area); });
+    on(box, 'focusout', () => { if (!touch) light(''); });
+    // a finger cannot hover: the first tap on the map shows the name, the second one opens the guide
+    on(map, 'click', (e) => { const a = e.target.closest('[data-area]'); if (touch && a && a.dataset.area !== now) { e.preventDefault(); light(a.dataset.area); } });
+    // on a phone the map stays in view, and the line you are reading lights up on it
+    on(window, 'scroll', () => {
+      if (!small.matches || getComputedStyle(map).position !== 'sticky') return;
+      const m = map.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (b.top > m.top - 8 || b.bottom < m.bottom) { light(''); return; }
+      const y = m.bottom + 56;
+      light(rows.find((r) => r.getBoundingClientRect().bottom > y)?.dataset.area || '');
+    }, { passive: true });
   });
 
   applyFilter(); kFit(); onScroll();

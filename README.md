@@ -43,6 +43,13 @@ Events for Tag Manager, never with personal data: `form_sent` (form, interest),
 `booking_click`, `whatsapp_click`, `phone_click` and `email_click` (page). Each needs
 a GA4 event tag in Tag Manager and must be marked as a key event in Analytics.
 
+## Map with travel times to a school
+
+Section type `schoolmap` (on `/british-school-of-amsterdam`). The rows with minutes, notes and links are in
+`src/site/pages.json`; the shapes and the dot for the school are in `src/lib/schoolMap.json`, made by
+`scripts/build-city-map.mjs` together with the city map. A neighborhood that gets its own guide in
+`src/lib/neighborhoods.ts` links there by itself.
+
 ## Free guides
 Two PDFs in `guides/`, outside `public/`: one about renting and buying, one for
 families. The section `guideform` asks for one (on /blog and on the page for The

@@ -159,6 +159,10 @@
           "cta": {
             "label": "Homes for school families",
             "href": "/british-school-of-amsterdam"
+          },
+          "logo": {
+            "src": "/logos/british-school-of-amsterdam.webp",
+            "alt": "The British School of Amsterdam"
           }
         },
         {
@@ -1986,6 +1990,10 @@
           "cta": {
             "label": "Homes for school families",
             "href": "/british-school-of-amsterdam"
+          },
+          "logo": {
+            "src": "/logos/british-school-of-amsterdam.webp",
+            "alt": "The British School of Amsterdam"
           }
         },
         {
@@ -3177,6 +3185,10 @@
           "cta": {
             "label": "Schedule a free video call",
             "href": "https://cal.com/amsterdam-life-homes/intake"
+          },
+          "logo": {
+            "src": "/logos/british-school-of-amsterdam.webp",
+            "alt": "The British School of Amsterdam"
           }
         },
         {
@@ -3211,73 +3223,84 @@
           ]
         },
         {
-          "type": "table",
+          "type": "schoolmap",
           "id": "by-bike",
           "label": "The school run",
           "title": "How far is it by bike?",
-          "dek": "The school is in Amsterdam Zuid, close to Vondelpark. This is how long the trip takes from the neighborhoods around it, and from a few farther away.",
-          "head": [
-            "Neighborhood",
-            "To school",
-            "Good to know"
-          ],
+          "dek": "The school is in Amsterdam Zuid, close to Vondelpark. Pick a neighborhood to see where it is. The darker the red, the shorter the ride.",
+          "school": "The British School",
           "rows": [
-            [
-              "Hoofddorppleinbuurt",
-              "3 min",
-              "Around the corner, with shops and cafes"
-            ],
-            [
-              "Stadionbuurt",
-              "5 min",
-              "Wide streets and brick blocks from the 1920s"
-            ],
-            [
-              "Oud-Zuid",
-              "6 min",
-              "Stately streets next to Vondelpark, top of the market"
-            ],
-            [
-              "Oud-West",
-              "11 min",
-              "Lively, on the other side of the park"
-            ],
-            [
-              "De Pijp",
-              "15 min",
-              "Market and cafes, with smaller homes"
-            ],
-            [
-              "Rivierenbuurt",
-              "16 min",
-              "Quiet and green, better value than Oud-Zuid"
-            ],
-            [
-              "Zuidas",
-              "16 min",
-              "Modern apartments with a lift"
-            ],
-            [
-              "Buitenveldert",
-              "18 min",
-              "A lot of green, and more space"
-            ],
-            [
-              "Amstelveen",
-              "29 min",
-              "Houses with gardens, in a town of its own"
-            ],
-            [
-              "Watergraafsmeer",
-              "30 min",
-              "A village feeling, far for small children"
-            ],
-            [
-              "IJburg",
-              "49 min",
-              "A lot of space, but too far for most families"
-            ]
+            {
+              "name": "Hoofddorppleinbuurt",
+              "min": 3,
+              "note": "Around the corner, with shops and cafes",
+              "href": "/blog/the-best-family-friendly-neighborhoods-in-amsterdam#amsterdam-oud-zuid-prestige-with-parks-and-schools-oqic"
+            },
+            {
+              "name": "Stadionbuurt",
+              "min": 5,
+              "note": "Wide streets and brick blocks from the 1920s",
+              "href": "/blog/the-best-family-friendly-neighborhoods-in-amsterdam#amsterdam-oud-zuid-prestige-with-parks-and-schools-oqic"
+            },
+            {
+              "name": "Oud-Zuid",
+              "min": 6,
+              "note": "Stately streets next to Vondelpark, top of the market",
+              "href": "/blog/the-best-family-friendly-neighborhoods-in-amsterdam#amsterdam-oud-zuid-prestige-with-parks-and-schools-oqic"
+            },
+            {
+              "name": "Oud-West",
+              "min": 11,
+              "note": "Lively, on the other side of the park",
+              "href": "/blog/top-neighborhoods-in-amsterdam-for-expats-to-live#the-neighborhoods-compared-hb11"
+            },
+            {
+              "name": "De Pijp",
+              "min": 15,
+              "note": "Market and cafes, with smaller homes",
+              "href": "/blog/top-neighborhoods-in-amsterdam-for-expats-to-live#the-neighborhoods-compared-hb11"
+            },
+            {
+              "name": "Rivierenbuurt",
+              "min": 16,
+              "note": "Quiet and green, better value than Oud-Zuid",
+              "href": "/blog/top-neighborhoods-in-amsterdam-for-expats-to-live#the-neighborhoods-compared-hb11"
+            },
+            {
+              "name": "Zuidas",
+              "min": 16,
+              "note": "Modern apartments with a lift",
+              "href": "/blog/top-neighborhoods-in-amsterdam-for-expats-to-live#the-neighborhoods-compared-hb11"
+            },
+            {
+              "name": "Buitenveldert",
+              "min": 18,
+              "note": "A lot of green, and more space",
+              "href": "#guide"
+            },
+            {
+              "name": "Amstelveen",
+              "min": 29,
+              "note": "Houses with gardens, in a town of its own",
+              "href": "/blog/the-best-family-friendly-neighborhoods-in-amsterdam#amstelveen-suburban-life-with-city-perks-xg9v"
+            },
+            {
+              "name": "Watergraafsmeer",
+              "min": 30,
+              "note": "A village feeling, far for small children",
+              "href": "/blog/the-best-family-friendly-neighborhoods-in-amsterdam#watergraafsmeer-a-hidden-gem-czra"
+            },
+            {
+              "name": "IJburg",
+              "min": 49,
+              "note": "A lot of space, but too far for most families",
+              "href": "/blog/the-best-family-friendly-neighborhoods-in-amsterdam#ijburg-modern-family-friendly-living-by-the-water-kcrw"
+            }
           ],
+          "cta": {
+            "label": "Compare all neighborhoods",
+            "href": "/blog/top-neighborhoods-in-amsterdam-for-expats-to-live"
+          },
           "foot": "One way for one adult, from a central place in each neighborhood, calculated with the route planner of OpenStreetMap. With a child on the back, count a few minutes more."
         },
         {
