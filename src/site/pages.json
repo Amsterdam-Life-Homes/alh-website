@@ -52,7 +52,7 @@
           "title": "Foreigners ourselves.",
           "paras": [
             "We get it. New country, new rules, new everything. When we moved to Amsterdam, finding a home felt like a full time job we were not qualified for. {{YearsWord}} years on, we have helped over 250 people through the same process. Not because we learned it from a textbook, but because we lived it.",
-            "We are a boutique agency and that is intentional. Every client works directly with us. We know Amsterdam's neighbourhoods, its landlords, its contracts, and the unwritten rules that make all the difference. We handle everything so you can focus on the move itself."
+            "We are a boutique agency and that is intentional. Every client works directly with us. We know Amsterdam's neighborhoods, its landlords, its contracts, and the unwritten rules that make all the difference. We handle everything so you can focus on the move itself."
           ],
           "link": {
             "label": "More about us",
@@ -149,7 +149,7 @@
         {
           "type": "reviews",
           "label": "What our clients say",
-          "title": "Do not just take our word for it",
+          "title": "Don't just take our word for it",
           "dek": "The true measure of our work is what our clients say afterwards. {{referrals}} of our business comes from referrals.",
           "link": {
             "label": "Read all our reviews",
@@ -322,13 +322,13 @@
             {
               "n": "02",
               "title": "We have a free video call",
-              "text": "If your profile is a good fit, we schedule a free video intake call. We listen to what matters to you, your lifestyle, your daily routine, what you need from a home. Based on that, we recommend the neighbourhoods we think suit you best. We know this city inside out, and we use that to guide you. But we also tell you exactly what to expect. We are honest about the market, realistic about timelines, and clear about what is achievable. No utopias. Just a shared plan we both believe in.",
+              "text": "If your profile is a good fit, we schedule a free video intake call. We listen to what matters to you, your lifestyle, your daily routine, what you need from a home. Based on that, we recommend the neighborhoods we think suit you best. We know this city inside out, and we use that to guide you. But we also tell you exactly what to expect. We are honest about the market, realistic about timelines, and clear about what is achievable. No utopias. Just a shared plan we both believe in.",
               "note": "Free, 30 minutes, no commitment"
             },
             {
               "n": "03",
               "title": "We search and shortlist on your behalf",
-              "text": "Once we start, we set up a WhatsApp group where we communicate directly. You can ask us anything, not just about the search but about Amsterdam itself: neighbourhoods, restaurants, taxes, schools, traditions. Meanwhile, we monitor the market daily and tap our network of landlords and agents. When something matches your brief, we move fast. We come to every viewing with you, or do video viewings if you are still abroad. We handle all negotiations and take care of the paperwork. You are involved in every decision. We just make sure you have as little friction as possible.",
+              "text": "Once we start, we set up a WhatsApp group where we communicate directly. You can ask us anything, not just about the search but about Amsterdam itself: neighborhoods, restaurants, taxes, schools, traditions. Meanwhile, we monitor the market daily and tap our network of landlords and agents. When something matches your brief, we move fast. We come to every viewing with you, or do video viewings if you are still abroad. We handle all negotiations and take care of the paperwork. You are involved in every decision. We just make sure you have as little friction as possible.",
               "note": "Average search: {{search}}"
             },
             {
@@ -346,7 +346,7 @@
           "paras": [
             "For a home of {{minRent}} a month, our fee is {{feeExample}} in total, VAT included.",
             "This includes everything: the search, viewings, negotiations, contract review, move-in inspection, and full support after you get the keys, utilities, internet, TV, home and liability insurance, health insurance, and a phone plan setup.",
-            "From the moment we start, our team personally searches for your home every day. But it is not just the search. It is {{yearsWord}} years of knowing which streets are quiet, which buildings have good landlords, and which neighbourhoods actually fit the way you live. That kind of knowledge does not show up on a listing."
+            "From the moment we start, our team personally searches for your home every day. But it is not just the search. It is {{yearsWord}} years of knowing which streets are quiet, which buildings have good landlords, and which neighborhoods actually fit the way you live. That kind of knowledge does not show up on a listing."
           ],
           "quote": {
             "text": "Most expats who search alone spend weeks or months, get frustrated and anxious, and still end up compromising. With us, you do not have to. We do the searching, the calling, the scheduling, and the negotiating. You just show up to the viewings or watch the video tours we send you and make the final call."
@@ -373,7 +373,7 @@
         {
           "type": "reviews",
           "label": "Google reviews",
-          "title": "Do not just take our word for it",
+          "title": "Don't just take our word for it",
           "dek": "The true measure of our work is what our clients say afterwards. {{referrals}} of our business comes from referrals.",
           "link": {
             "label": "Read all our reviews",
@@ -431,7 +431,7 @@
               "href": "tel:+31613749944"
             },
             {
-              "value": "Mon to Fri, 9 to 5"
+              "value": "Mon - Fri: 9 AM - 5 PM"
             }
           ],
           "defaultInterest": "Renting",
@@ -643,7 +643,7 @@
           "title": "A partner, not a portal",
           "cells": [
             {
-              "title": "In-depth Knowledge",
+              "title": "In-depth knowledge",
               "paras": [
                 "We’re deeply familiar with Amsterdam’s unique market trends. Our knowledge keeps you informed on the best options, ensuring you’re always one step ahead in your home search."
               ]
@@ -985,7 +985,7 @@
               "label": "A bit about yourself and what you are looking for",
               "name": "message",
               "type": "textarea",
-              "placeholder": "Tell us about your move",
+              "placeholder": "Tell us what kind of home you have in mind",
               "required": true
             },
             {
@@ -1101,7 +1101,7 @@
           "type": "cells",
           "label": "Tenant screening",
           "title": "Who we let into your home",
-          "dek": "Choosing the right tenants makes all the difference. Before anyone signs, we verify:",
+          "dek": "Before anyone signs, we verify:",
           "cells": [
             {
               "lines": [
@@ -1109,8 +1109,7 @@
                 "References from previous landlords",
                 "Complete rental history and background",
                 "A personal conversation. We rent to people we would rent to ourselves."
-              ],
-              "footnote": "Our vetting process ensures your property is in good hands."
+              ]
             }
           ]
         },
@@ -1388,10 +1387,10 @@
               "required": true
             },
             {
-              "label": "A bit about yourself and what you are looking for",
+              "label": "A bit about your property",
               "name": "message",
               "type": "textarea",
-              "placeholder": "Tell us about your move",
+              "placeholder": "Where it is, how big it is, and when it is available",
               "required": true
             },
             {
@@ -1935,7 +1934,7 @@
     "contact": {
       "path": "/contact",
       "metaTitle": "Contact Amsterdam Life Homes",
-      "metaDescription": "Contact Amsterdam Life Homes. Tell us your budget, desired move date, and neighbourhoods, and we reply within {{replyWithin}}. Or book a free video intake call.",
+      "metaDescription": "Contact Amsterdam Life Homes. Tell us your budget, desired move date, and neighborhoods, and we reply within {{replyWithin}}. Or book a free video intake call.",
       "popupTitle": null,
       "popupFormHref": "#contact",
       "hero": null,
@@ -1944,9 +1943,9 @@
           "type": "pagetitle",
           "label": "Contact",
           "title": "Contact Amsterdam Life Homes",
-          "dek": "The fastest route is the form below. Tell us your budget, your desired move date, and the neighbourhoods you have in mind, and we will get back to you within {{replyWithin}}.",
+          "dek": "The fastest route is the form below. Tell us your budget, your desired move date, and the neighborhoods you have in mind, and we will get back to you within {{replyWithin}}.",
           "paras": [
-            "The fastest route is the form below. Tell us your budget, your desired move date, and the neighbourhoods you have in mind, and we will get back to you within {{replyWithin}}.",
+            "The fastest route is the form below. Tell us your budget, your desired move date, and the neighborhoods you have in mind, and we will get back to you within {{replyWithin}}.",
             "Prefer to talk first? Schedule a free video intake call: thirty minutes, no obligation, and you will know exactly how we can help."
           ],
           "cta": {
