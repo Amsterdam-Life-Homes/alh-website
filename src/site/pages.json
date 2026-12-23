@@ -44,7 +44,7 @@
         {
           "type": "statement",
           "title": "Amsterdam's boutique housing agency, run by local expats.",
-          "dek": "We have been in your shoes, know what you are looking for, and simply treat you the way we want to be treated."
+          "dek": "We are the expat housing agency we wish we had when we moved to Amsterdam ourselves. We know what you are looking for, and we treat you the way we want to be treated."
         },
         {
           "type": "split",
@@ -88,7 +88,7 @@
               "n": "04",
               "name": "Managing your property",
               "promise": "Once your home is let, we look after it: the tenants, repairs, maintenance and check-out. You get one contact and no surprises.",
-              "href": "/management"
+              "href": "/property-management"
             },
             {
               "n": "05",
@@ -179,8 +179,8 @@
     },
     "renting": {
       "path": "/renting",
-      "metaTitle": "Rent a Home in Amsterdam as an Expat | Amsterdam Life Homes",
-      "metaDescription": "Amsterdam’s boutique housing agency, run by local expats. We search, view, and negotiate for you, until the keys are in your hand.",
+      "metaTitle": "Rental Agency Amsterdam for Expats | Amsterdam Life Homes",
+      "metaDescription": "A rental agency in Amsterdam that works for you, not for the landlord. We search, view, and negotiate for expats, from {{minRent}} a month.",
       "popupTitle": null,
       "popupFormHref": "#contact",
       "hero": {
@@ -212,8 +212,8 @@
             "Average search"
           ],
           [
-            "{{years}} yrs",
-            "Of experience"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ],
           [
             "{{referrals}}",
@@ -225,12 +225,39 @@
         {
           "type": "statement",
           "label": "Renting in Amsterdam",
-          "title": "Amsterdam's boutique housing agency, run by local expats.",
+          "title": "A rental agency in Amsterdam that works for you, not for the landlord.",
           "dek": "We have been in your shoes, we know what you are looking for, and we simply treat you the way we want to be treated. We search, view, and negotiate for you, until the keys are in your hand.",
           "cta": {
             "label": "Schedule a free video call",
             "href": "https://cal.com/amsterdam-life-homes/intake"
           }
+        },
+        {
+          "type": "cells",
+          "label": "The market",
+          "title": "What makes the search hard, and what we take over",
+          "cells": [
+            {
+              "label": "On your own",
+              "title": "What you run into",
+              "lines": [
+                "Homes that are gone within hours",
+                "Group viewings with little time for questions",
+                "Landlords who want a complete file the same day",
+                "Contracts in legal Dutch, and rules you do not know yet"
+              ]
+            },
+            {
+              "label": "With us",
+              "title": "What we do about it",
+              "lines": [
+                "We search every day and respond straight away",
+                "We join you at every viewing, in person or on video",
+                "We prepare your file before the first viewing",
+                "We check the contract and explain it in plain language"
+              ]
+            }
+          ]
         },
         {
           "type": "cells",
@@ -610,8 +637,8 @@
             "Maximum reply time"
           ],
           [
-            "{{years}} yrs",
-            "Of experience"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ],
           [
             "{{referrals}}",
@@ -762,6 +789,51 @@
             }
           ],
           "foot": "This is an example for a home you will live in yourself. Your own dates depend on the seller, the bank, and the notary."
+        },
+        {
+          "type": "cells",
+          "id": "viewing",
+          "label": "At the viewing",
+          "title": "What we look at while you look at the light",
+          "dek": "A viewing often takes no more than fifteen minutes. This is the list we work through.",
+          "cells": [
+            {
+              "title": "The building",
+              "lines": [
+                "Foundation: is there a report, and how old is it?",
+                "Cracks, sloping floors, doors that stick",
+                "Roof, facade, and window frames: age and last maintenance",
+                "Damp in the ground floor, bathroom, and corners"
+              ]
+            },
+            {
+              "title": "The home",
+              "lines": [
+                "Measured living area, and whether an extension is included",
+                "Energy label, insulation, and the type of heating",
+                "Electricity, plumbing, and the age of the boiler",
+                "Noise from neighbors, street, and trams"
+              ]
+            },
+            {
+              "title": "The owners' association",
+              "lines": [
+                "Money in reserve, and the monthly contribution",
+                "A long-term maintenance plan, or the lack of one",
+                "Minutes of recent meetings: what is about to cost money?",
+                "Works done without permission of the association"
+              ]
+            },
+            {
+              "title": "The ground and the papers",
+              "lines": [
+                "Own ground or ground lease (erfpacht), and what it costs",
+                "Permits for extensions, roof terraces, and conversions",
+                "The seller's questionnaire, compared with the other documents",
+                "What stays behind, and when you can have the keys"
+              ]
+            }
+          ]
         },
         {
           "type": "listings",
@@ -1036,8 +1108,8 @@
         },
         "stats": [
           [
-            "{{years}} yrs",
-            "In the market"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ],
           [
             "{{homes}}",
@@ -1099,6 +1171,32 @@
         },
         {
           "type": "cells",
+          "label": "Before you let",
+          "title": "Three questions to answer first",
+          "dek": "The rules changed in recent years. We go through them with you before your home goes online.",
+          "cells": [
+            {
+              "title": "What rent may you ask?",
+              "paras": [
+                "Every home has points for size, energy label, value, and facilities. From 187 points you agree the rent freely. Below that, the law sets a maximum. We let homes in the free sector, so the points calculation comes first."
+              ]
+            },
+            {
+              "title": "Which contract fits?",
+              "paras": [
+                "A permanent contract has been the standard since July 2024. Do you live abroad for a while and are you coming back? Then a contract with a diplomatic clause may fit, so you can return to your own home."
+              ]
+            },
+            {
+              "title": "Who else has to agree?",
+              "paras": [
+                "If you have a mortgage, your bank usually has to give permission. In an apartment building, check the rules of the owners' association, and with ground lease the conditions of the lease."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cells",
           "label": "Tenant screening",
           "title": "Who we let into your home",
           "dek": "Before anyone signs, we verify:",
@@ -1151,7 +1249,7 @@
           "id": "management",
           "label": "Property management",
           "title": "After the keys, we stay on",
-          "dek": "Optional, for landlords who want their home looked after while it is let. Your tenants call us, not you, and you hear from us when something needs your decision.",
+          "dek": "Optional, for landlords who want their home looked after while it is let. It costs {{manageFee}} of the rent, VAT included, and nothing in a month without a tenant.",
           "cells": [
             {
               "title": "Tenants and day-to-day",
@@ -1178,39 +1276,9 @@
             }
           ],
           "link": {
-            "label": "Talk to us about management",
-            "href": "#contact"
+            "label": "Everything about management",
+            "href": "/property-management"
           }
-        },
-        {
-          "type": "fee",
-          "label": "Management fee",
-          "title": "What management costs",
-          "price": "{{manageFee}} of the rent, VAT included",
-          "paras": [
-            "You pay {{manageFee}} for every month your home is let, over the rent without service costs and utilities. Finding new tenants is included, and in a month without a tenant you pay nothing.",
-            "Many agencies show their price without VAT. That looks lower, but the 21% VAT still comes on top. So we show you both, and you can compare fairly."
-          ],
-          "cards": [
-            {
-              "label": "What you pay",
-              "value": "{{manageFee}}",
-              "title": "VAT included",
-              "text": "For a home of {{minRent}} a month that is {{manageExample}} a month in total."
-            },
-            {
-              "label": "To compare",
-              "value": "{{manageFeeEx}}",
-              "title": "Without VAT",
-              "text": "The same price, written the way many agencies do: {{manageExampleEx}} a month, plus {{manageExampleVat}} VAT. Together {{manageExample}}."
-            },
-            {
-              "label": "Once, at the start",
-              "value": "{{manageSetup}}",
-              "title": "Set-up, VAT included",
-              "text": "Without VAT that is {{manageSetupEx}}."
-            }
-          ]
         },
         {
           "type": "duo",
@@ -1224,7 +1292,11 @@
         {
           "type": "statement",
           "title": "One clear fee. No surprises.",
-          "dek": "Do you only want us to find a tenant? Every property is different, so we quote your fee in the consultation, before anything starts. It covers the listing, viewings, screening, and contract."
+          "dek": "Do you only want us to find a tenant? Every property is different, so we quote your fee in the consultation, before anything starts. It covers the listing, viewings, screening, and contract.",
+          "cta": {
+            "label": "Lees dit in het Nederlands",
+            "href": "/nl/huis-verhuren-aan-expats"
+          }
         },
         {
           "type": "statement",
@@ -1331,9 +1403,8 @@
         },
         {
           "type": "form",
-          "label": "Get in touch",
-          "title": "Let's talk about your property",
-          "dek": "A free consultation call: your property, realistic rent, and how we would let it. No obligation. Fill in the form and we will get back to you within {{replyWithin}}.",
+          "label": "Free and personal",
+          "title": "What rent can I ask?",
           "contactLines": [
             {
               "value": "home@amsterdamlifehomes.com",
@@ -1350,15 +1421,55 @@
           "defaultInterest": "Letting",
           "fields": [
             {
-              "label": "I am interested in",
-              "name": "interest",
+              "label": "Neighborhood or postcode",
+              "name": "where",
+              "type": "text",
+              "placeholder": "De Pijp, or 1073",
+              "required": true
+            },
+            {
+              "label": "Living area in m²",
+              "name": "area",
+              "type": "text",
+              "placeholder": "75",
+              "required": true
+            },
+            {
+              "label": "Bedrooms",
+              "name": "bedrooms",
               "type": "options",
               "options": [
-                "Renting",
-                "Buying",
-                "Letting",
-                "Property management",
-                "For companies"
+                "Studio",
+                "1",
+                "2",
+                "3",
+                "4 or more"
+              ],
+              "required": true
+            },
+            {
+              "label": "Energy label",
+              "name": "energy",
+              "type": "options",
+              "options": [
+                "A or better",
+                "B",
+                "C",
+                "D",
+                "E, F, or G",
+                "I don't know"
+              ],
+              "required": true
+            },
+            {
+              "label": "Furnished?",
+              "name": "furnishing",
+              "type": "options",
+              "options": [
+                "Furnished",
+                "Upholstered (floors and curtains)",
+                "Bare",
+                "Not decided yet"
               ],
               "required": true
             },
@@ -1391,44 +1502,33 @@
               "required": true
             },
             {
-              "label": "A bit about your property",
-              "name": "message",
-              "type": "textarea",
-              "placeholder": "Where it is, how big it is, and when it is available",
-              "required": true
-            },
-            {
-              "label": "Subscribe to our Amsterdam newsletter",
-              "name": "newsletter",
-              "type": "checkbox"
-            },
-            {
               "label": "I agree to the privacy policy",
               "name": "privacy",
               "type": "checkbox",
               "required": true
             }
           ],
-          "submit": "Book a free landlord consultation",
+          "submit": "Ask what rent I can ask",
           "messages": {
             "sending": "Sending...",
             "sent": "Thank you. We will get back to you within {{replyWithin}}.",
             "error": "Something went wrong. Please try again, or email us directly."
           },
-          "id": "contact"
+          "id": "contact",
+          "intro": "Tell us five things about your home. We look at it ourselves and reply personally within {{replyWithin}}. Then we tell you what is realistic, and what it depends on."
         }
       ]
     },
     "b2b": {
       "path": "/b2b",
-      "metaTitle": "Corporate Housing for Expat Employees | Amsterdam Life Homes",
-      "metaDescription": "We house your expat employees in Amsterdam. One point of contact, {{search}} average placement, invoiced to the company. Request a corporate quote.",
+      "metaTitle": "Housing for Your Employees in Amsterdam | Amsterdam Life Homes",
+      "metaDescription": "Relocating employees to Amsterdam? We do the home search for them: viewings, contract, and move-in. One point of contact, {{search}} on average.",
       "popupTitle": "Let's house your team.",
       "popupFormHref": "#contact",
       "hero": {
-        "h1": "Housing your expat employees in Amsterdam. Sorted.",
+        "h1": "Housing for your employees in Amsterdam. Sorted.",
         "h1Lines": [
-          "Housing your expat employees",
+          "Housing for your employees",
           "in Amsterdam.",
           "Sorted."
         ],
@@ -1458,8 +1558,8 @@
             "In the market"
           ],
           [
-            "1",
-            "Point of contact"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
           ]
         ]
       },
@@ -1501,7 +1601,7 @@
           "cells": [
             {
               "label": "01",
-              "title": "Full housing search",
+              "title": "Home search for employees",
               "paras": [
                 "Daily monitoring, viewings, negotiations, and paperwork for every employee, for homes from {{minRent}} a month."
               ]
@@ -2114,6 +2214,561 @@
             "href": "https://cal.com/amsterdam-life-homes/intake"
           },
           "fine": "Free. Takes 30 minutes. And will give you all the clarity you were looking for."
+        }
+      ]
+    },
+    "management": {
+      "path": "/property-management",
+      "metaTitle": "Property Management Amsterdam | Amsterdam Life Homes",
+      "metaDescription": "We look after your rented home in Amsterdam: tenants, repairs, renewals and check-out. {{manageFee}} of the rent, VAT included, and nothing while it is empty.",
+      "popupTitle": null,
+      "popupFormHref": "#contact",
+      "hero": {
+        "h1": "Property management in Amsterdam. Your tenants call us, not you.",
+        "h1Lines": [
+          "Property management",
+          "in Amsterdam.",
+          "Your tenants call us, not you."
+        ],
+        "sub": "We look after your home while it is let: the tenants, the repairs, the contract, and the next tenant. You hear from us when something needs your decision.",
+        "subLines": [
+          "We look after your home while it is let: the tenants,",
+          "the repairs, the contract, and the next tenant.",
+          "You hear from us when something needs your decision."
+        ],
+        "buttons": [],
+        "media": {
+          "type": "image",
+          "src": "/team/founder-door.webp",
+          "alt": "One of our founders in front of red Amsterdam doors"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Expats housed"
+          ],
+          [
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews"
+          ],
+          [
+            "{{manageFee}}",
+            "Of the rent, VAT included"
+          ],
+          [
+            "1",
+            "Point of contact"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "type": "statement",
+          "label": "Property management",
+          "title": "You own the home. We take the calls.",
+          "dek": "Perhaps you live abroad, or you simply have no time for a leaking tap on a Sunday. We are the first point of contact for your tenants, and we only involve you when it is your decision to make."
+        },
+        {
+          "type": "cells",
+          "label": "What we do",
+          "title": "What we take off your hands",
+          "cells": [
+            {
+              "title": "Choosing the tenant",
+              "paras": [
+                "We find and screen every candidate: income, employment, rental history, and a personal conversation. You approve the tenant before anyone signs."
+              ]
+            },
+            {
+              "title": "Tenant contact",
+              "paras": [
+                "Your tenant can message us at any time. Urgent matters get a response the same day, everything else within one working day."
+              ]
+            },
+            {
+              "title": "Repairs",
+              "paras": [
+                "We arrange repairs through our own network of handymen, plumbers, and other specialists. Under €100 we simply take care of it. From €100 we ask you first. You pay what the tradesperson charges, without a markup."
+              ]
+            },
+            {
+              "title": "Contract and rules",
+              "paras": [
+                "We check the points, the maximum rent, the contract type, and the deposit rules, and we keep track of end dates and renewals."
+              ]
+            },
+            {
+              "title": "Check-in and check-out",
+              "paras": [
+                "We record the home with photos and an inventory at the start, and compare it at the end, so there is no discussion about the deposit."
+              ]
+            },
+            {
+              "title": "The next tenant",
+              "paras": [
+                "When a tenant leaves, we find the next one. That is included, there is no new letting fee."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "label": "How it starts",
+          "title": "Three steps to handing it over",
+          "steps": [
+            {
+              "n": "1",
+              "title": "Free consultation call",
+              "text": "Thirty minutes. We discuss your home, your plans, and what rent is realistic."
+            },
+            {
+              "n": "2",
+              "title": "Agreement and documents",
+              "text": "You sign the service agreement and send us the proof of ownership, the points calculation, and the energy label. Missing one? We can arrange it through our partner."
+            },
+            {
+              "n": "3",
+              "title": "A thorough check of your home",
+              "text": "We look at the state of the home, take photos, and advise you on the rent and the paperwork. Then we find your tenant, or take over the one you have."
+            }
+          ]
+        },
+        {
+          "type": "fee",
+          "label": "Management fee",
+          "title": "What management costs",
+          "price": "{{manageFee}} of the rent, VAT included",
+          "paras": [
+            "You pay {{manageFee}} for every month your home is let, over the rent without service costs and utilities. Finding new tenants is included, and in a month without a tenant you pay nothing.",
+            "Many agencies show their price without VAT. That looks lower, but the 21% VAT still comes on top. So we show you both, and you can compare fairly."
+          ],
+          "cards": [
+            {
+              "label": "What you pay",
+              "value": "{{manageFee}}",
+              "title": "VAT included",
+              "text": "For a home of {{minRent}} a month that is {{manageExample}} a month in total."
+            },
+            {
+              "label": "To compare",
+              "value": "{{manageFeeEx}}",
+              "title": "Without VAT",
+              "text": "The same price, written the way many agencies do: {{manageExampleEx}} a month, plus {{manageExampleVat}} VAT. Together {{manageExample}}."
+            },
+            {
+              "label": "Once, at the start",
+              "value": "{{manageSetup}}",
+              "title": "Set-up, VAT included",
+              "text": "Without VAT that is {{manageSetupEx}}."
+            }
+          ],
+          "id": "price"
+        },
+        {
+          "type": "duo",
+          "img": "/team/cofounder-bench.webp",
+          "alt": "One of our founders on a bench in Amsterdam",
+          "img2": "/detail/taps.webp",
+          "alt2": "Black taps above a washbasin",
+          "tall": true
+        },
+        {
+          "type": "faq",
+          "label": "FAQ",
+          "title": "What owners ask us",
+          "items": [
+            {
+              "q": "What does property management in Amsterdam cost?",
+              "a": "With us {{manageFee}} of the rent, VAT included, for every month your home is let, plus {{manageSetup}} once at the start. For a home of {{minRent}} a month that is {{manageExample}} a month. In a month without a tenant you pay nothing."
+            },
+            {
+              "q": "I already have tenants. Can you take over?",
+              "a": "Yes, we take it over. Your tenants stay, and from then on call us instead of you. The price is the same."
+            },
+            {
+              "q": "I live abroad. Does that work?",
+              "a": "Yes, that is exactly who this is for. We are here in Amsterdam, your tenants come to us, and we keep you informed wherever you are."
+            },
+            {
+              "q": "What happens in an emergency?",
+              "a": "We respond the same day, also outside business hours. If immediate action is needed and we cannot reach you, we may approve urgent work up to a limit you agree to beforehand."
+            },
+            {
+              "q": "Who chooses the tenant?",
+              "a": "You do. We screen every candidate and advise you, and you approve the tenant before signing."
+            }
+          ]
+        },
+        {
+          "type": "statement",
+          "label": "Not rented out yet?",
+          "title": "Start with the right tenant.",
+          "dek": "Good management begins with the person you hand the keys to. See how we find and screen tenants.",
+          "cta": {
+            "label": "Letting your property",
+            "href": "/letting"
+          }
+        },
+        {
+          "type": "form",
+          "label": "Get in touch",
+          "title": "Let's talk about looking after your home",
+          "contactLines": [
+            {
+              "value": "home@amsterdamlifehomes.com",
+              "href": "mailto:home@amsterdamlifehomes.com"
+            },
+            {
+              "value": "+31 6 1374 9944",
+              "href": "tel:+31613749944"
+            },
+            {
+              "value": "Mon - Fri: 9 AM - 5 PM"
+            }
+          ],
+          "defaultInterest": "Property management",
+          "fields": [
+            {
+              "label": "I am interested in",
+              "name": "interest",
+              "type": "options",
+              "options": [
+                "Renting",
+                "Buying",
+                "Letting",
+                "Property management",
+                "For companies"
+              ],
+              "required": true
+            },
+            {
+              "label": "First name",
+              "name": "firstName",
+              "type": "text",
+              "placeholder": "Your first name",
+              "required": true
+            },
+            {
+              "label": "Last name",
+              "name": "lastName",
+              "type": "text",
+              "placeholder": "Your last name",
+              "required": true
+            },
+            {
+              "label": "Email",
+              "name": "email",
+              "type": "email",
+              "placeholder": "you@email.com",
+              "required": true
+            },
+            {
+              "label": "Phone number",
+              "name": "phone",
+              "type": "text",
+              "placeholder": "+1 ...",
+              "required": true
+            },
+            {
+              "label": "A bit about your property",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Where it is, how big it is, and when it is available",
+              "required": true
+            },
+            {
+              "label": "Subscribe to our Amsterdam newsletter",
+              "name": "newsletter",
+              "type": "checkbox"
+            },
+            {
+              "label": "I agree to the privacy policy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Ask us about management",
+          "messages": {
+            "sending": "Sending...",
+            "sent": "Thank you. We will get back to you within {{replyWithin}}.",
+            "error": "Something went wrong. Please try again, or email us directly."
+          },
+          "id": "contact",
+          "intro": "Tell us about your property and we will get back to you within {{replyWithin}}. Already have tenants? We can take over from where you are."
+        }
+      ]
+    },
+    "verhuren": {
+      "path": "/nl/huis-verhuren-aan-expats",
+      "metaTitle": "Huis verhuren aan expats in Amsterdam | Amsterdam Life Homes",
+      "metaDescription": "Je huis in Amsterdam verhuren aan expats? Wij vinden en screenen de huurder, regelen het contract en doen als je wilt het beheer. Eerlijk over regels en kosten.",
+      "popupTitle": null,
+      "popupFormHref": "#contact",
+      "hero": {
+        "h1": "Je huis verhuren aan expats? Wij regelen het voor je.",
+        "h1Lines": [
+          "Je huis verhuren aan expats?",
+          "Wij regelen het voor je."
+        ],
+        "sub": "We vinden de huurder, doen de screening en het contract, en zorgen daarna als je wilt voor je woning. Wij zijn zelf expats en kennen onze huurders.",
+        "subLines": [
+          "We vinden de huurder, doen de screening en het contract,",
+          "en zorgen daarna als je wilt voor je woning.",
+          "Wij zijn zelf expats en kennen onze huurders."
+        ],
+        "buttons": [],
+        "media": {
+          "type": "image",
+          "src": "/team/founder-door.webp",
+          "alt": "Een van de oprichters voor rode deuren in Amsterdam"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Expats aan een woning geholpen"
+          ],
+          [
+            "{{years}} jaar",
+            "Ervaring in Amsterdam"
+          ],
+          [
+            "{{googleScore}}",
+            "Op Google, {{googleReviews}} reviews"
+          ],
+          [
+            "{{referrals}}",
+            "Via aanbeveling"
+          ]
+        ],
+        "lang": "nl"
+      },
+      "sections": [
+        {
+          "type": "statement",
+          "label": "Verhuren aan expats",
+          "title": "Een goede huurder begint bij iemand die hem echt gesproken heeft.",
+          "dek": "De mensen die bij ons huren, komen voor hun werk naar Amsterdam. We spreken ze persoonlijk, controleren hun inkomen en weten wat ze zoeken. Jij kiest wie er in je huis komt wonen."
+        },
+        {
+          "type": "cells",
+          "label": "Wat we doen",
+          "title": "Alles tussen “ik wil verhuren” en “het is verhuurd”",
+          "cells": [
+            {
+              "title": "Huuradvies",
+              "paras": [
+                "Wat is een realistische huur, en wat mag je volgens de regels vragen? Dat zoeken we eerst uit, voordat je woning online komt."
+              ]
+            },
+            {
+              "title": "Foto's en advertentie",
+              "paras": [
+                "Wij maken de foto's, schrijven de tekst en plaatsen je woning op de belangrijke huursites en in ons eigen netwerk."
+              ]
+            },
+            {
+              "title": "Bezichtigingen en screening",
+              "paras": [
+                "We doen alle bezichtigingen en controleren inkomen, werk en huurverleden. We kijken naar het dossier, nooit naar afkomst."
+              ]
+            },
+            {
+              "title": "Contract en sleutels",
+              "paras": [
+                "We maken het huurcontract en leggen de staat van je woning vast met foto's, meterstanden en een inventarislijst."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cells",
+          "label": "De regels",
+          "title": "Drie dingen die je vooraf moet weten",
+          "cells": [
+            {
+              "title": "De huurprijs",
+              "paras": [
+                "Elke woning krijgt punten voor onder meer oppervlakte, energielabel en WOZ-waarde. Vanaf 187 punten bepaal je de huur zelf. Daaronder geldt een maximum. Je moet de puntentelling bij het begin van de huur aan je huurder laten zien."
+              ]
+            },
+            {
+              "title": "Het contract",
+              "paras": [
+                "Sinds 1 juli 2024 is een vast contract de norm. Ga je tijdelijk naar het buitenland en kom je terug? Dan kan tussenhuur met een diplomatenclausule passen. We vertellen je eerlijk welk contract bij jouw situatie hoort."
+              ]
+            },
+            {
+              "title": "De toestemming",
+              "paras": [
+                "Heb je een hypotheek, dan heb je bijna altijd schriftelijke toestemming van je bank nodig. Kijk ook naar de regels van je VvE en, bij erfpacht, naar de voorwaarden van de gemeente."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "label": "Zo werkt het",
+          "title": "Van eerste gesprek tot sleutels",
+          "steps": [
+            {
+              "n": "1",
+              "title": "Gratis gesprek",
+              "text": "Dertig minuten, in het Nederlands of Engels. We bespreken je woning, je plannen en een realistische huur."
+            },
+            {
+              "n": "2",
+              "title": "Papieren op orde",
+              "text": "Eigendomsbewijs, puntentelling en energielabel. Mis je iets? Dan kunnen we het via onze partner laten maken."
+            },
+            {
+              "n": "3",
+              "title": "Bezichtigingen en keuze",
+              "text": "Wij ontvangen de kandidaten, controleren hun gegevens en geven je advies. Jij kiest."
+            },
+            {
+              "n": "4",
+              "title": "Contract en check-in",
+              "text": "We regelen het contract en leggen de staat van je woning vast bij de overdracht van de sleutels."
+            },
+            {
+              "n": "5",
+              "title": "Beheer",
+              "note": "(als je wilt)",
+              "text": "Je huurder belt ons, niet jou. Jij hoort van ons als je iets moet beslissen."
+            }
+          ]
+        },
+        {
+          "type": "fee",
+          "label": "Beheer",
+          "title": "Wat beheer kost",
+          "price": "{{manageFee}} van de huur, inclusief btw",
+          "paras": [
+            "Je betaalt {{manageFee}} van de kale huur voor elke maand dat je woning verhuurd is. Een nieuwe huurder zoeken zit erbij in, en in een maand zonder huurder betaal je niets.",
+            "Veel kantoren noemen hun prijs zonder btw. Dat lijkt lager, maar de 21% btw komt er dan nog bij. Daarom laten we allebei zien."
+          ],
+          "cards": [
+            {
+              "label": "Wat je betaalt",
+              "value": "{{manageFee}}",
+              "title": "Inclusief btw",
+              "text": "Bij {{minRent}} huur is dat {{manageExample}} per maand."
+            },
+            {
+              "label": "Ter vergelijking",
+              "value": "{{manageFeeExNl}}",
+              "title": "Zonder btw",
+              "text": "Dezelfde prijs, zoals veel kantoren hem noemen."
+            },
+            {
+              "label": "Eenmalig, aan het begin",
+              "value": "{{manageSetup}}",
+              "title": "Opstartkosten, inclusief btw",
+              "text": "Per woning."
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "label": "Veelgestelde vragen",
+          "title": "Wat eigenaren ons vragen",
+          "items": [
+            {
+              "q": "Mag ik mijn huis tijdelijk verhuren aan een expat?",
+              "a": "Soms. Een vast contract is sinds 1 juli 2024 de norm. Ben je zelf tijdelijk weg en kom je terug in je woning, dan is tussenhuur met een diplomatenclausule mogelijk. Dat je huurder een expat is, is op zichzelf geen reden voor een tijdelijk contract."
+            },
+            {
+              "q": "Hoe weet ik wat ik mag vragen?",
+              "a": "Dat hangt af van het aantal punten van je woning. Met de gratis Huurprijscheck van de Huurcommissie krijg je een eerste beeld. Wij kijken daarna met je mee naar wat realistisch is."
+            },
+            {
+              "q": "Hoeveel borg mag ik vragen?",
+              "a": "Maximaal twee maanden kale huur."
+            },
+            {
+              "q": "Wat controleren jullie bij een huurder?",
+              "a": "Inkomen en werk met documenten, het huurverleden en waar mogelijk een referentie van de vorige verhuurder. En we spreken elke serieuze kandidaat persoonlijk."
+            },
+            {
+              "q": "Moet ik mijn bank om toestemming vragen?",
+              "a": "Heb je een hypotheek, dan bijna altijd. Verhuren zonder toestemming kan gevolgen hebben voor je hypotheek. Vraag het schriftelijk aan voordat je je woning aanbiedt."
+            },
+            {
+              "q": "Ik woon zelf in het buitenland. Kan dat?",
+              "a": "Ja. We bespreken alles via videogesprek en houden je op de hoogte."
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "lang": "nl",
+          "label": "Neem contact op",
+          "title": "Vertel ons over je woning",
+          "contactLines": [
+            {
+              "value": "home@amsterdamlifehomes.com",
+              "href": "mailto:home@amsterdamlifehomes.com"
+            },
+            {
+              "value": "+31 6 1374 9944",
+              "href": "tel:+31613749944"
+            },
+            {
+              "value": "Ma t/m vr: 9.00 tot 17.00 uur"
+            }
+          ],
+          "defaultInterest": "Letting",
+          "fields": [
+            {
+              "label": "Voornaam",
+              "name": "firstName",
+              "type": "text",
+              "placeholder": "Je voornaam",
+              "required": true
+            },
+            {
+              "label": "Achternaam",
+              "name": "lastName",
+              "type": "text",
+              "placeholder": "Je achternaam",
+              "required": true
+            },
+            {
+              "label": "E-mail",
+              "name": "email",
+              "type": "email",
+              "placeholder": "jij@email.nl",
+              "required": true
+            },
+            {
+              "label": "Telefoonnummer",
+              "name": "phone",
+              "type": "text",
+              "placeholder": "06 ...",
+              "required": true
+            },
+            {
+              "label": "Over je woning",
+              "name": "message",
+              "type": "textarea",
+              "placeholder": "Waar is het, hoe groot, en vanaf wanneer is het beschikbaar?",
+              "required": true
+            },
+            {
+              "label": "privacy",
+              "name": "privacy",
+              "type": "checkbox",
+              "required": true
+            }
+          ],
+          "submit": "Vraag een gratis gesprek aan",
+          "messages": {
+            "sending": "Bezig met versturen...",
+            "sent": "Bedankt. We reageren binnen 24 uur.",
+            "error": "Er ging iets mis en je bericht is niet verstuurd. Probeer het nog eens, of mail ons via het adres op deze pagina."
+          },
+          "intro": "Vul het formulier in en we reageren binnen 24 uur."
         }
       ]
     }

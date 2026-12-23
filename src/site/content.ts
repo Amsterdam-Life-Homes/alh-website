@@ -18,6 +18,7 @@ const facts = {
   ...factsRaw,
   feeExample: euro(Math.round(rent * VAT)),
   manageFeeEx: `${(percent / VAT).toFixed(2)}%`,
+  manageFeeExNl: `${(percent / VAT).toFixed(2).replace('.', ',')}%`,
   manageExample: euro(manage),
   manageExampleEx: euro(manage / VAT),
   manageExampleVat: euro(manage - manage / VAT),

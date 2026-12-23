@@ -11,7 +11,7 @@ const ROOT = 'alh alhPage kShell kLight hasSub noLabels';
 
 // One public page: menu, hero, sections, footer and corner card, all rendered
 // on the server. `sections`/`children` replace the page's own sections.
-export async function SitePage({ page, path, schema, name, sections, children }: {
+export async function SitePage({ page, path, schema, name, sections, lang, children }: {
   page?: PageKey;
   path: string;
   /** Extra structured data for this page. */
@@ -19,6 +19,8 @@ export async function SitePage({ page, path, schema, name, sections, children }:
   /** Name in the breadcrumb for search. Pages that bring their own data leave it out. */
   name?: string;
   sections?: Any[];
+  /** Language of the page text when it is not English. */
+  lang?: string;
   children?: React.ReactNode;
 }) {
   const { portfolio, preview } = await portfolioState();
@@ -43,7 +45,7 @@ export async function SitePage({ page, path, schema, name, sections, children }:
       <noscript><style>{'.v-kobu .kcard,.v-kobu .kfig,.v-kobu .kl{opacity:1!important;transform:none!important}.krev .w{color:inherit!important}'}</style></noscript>
       <a className="skip" href="#content">Skip to content</a>
       <div dangerouslySetInnerHTML={html(navHTML({ current: path, hasForm, portfolio }) + heroHTML(hero))} />
-      {children ? <main id="content">{children}</main> : <main id="content" dangerouslySetInnerHTML={html(sectionsHTML(secs, page ?? '', portfolio))} />}
+      {children ? <main id="content">{children}</main> : <main id="content" lang={lang} dangerouslySetInnerHTML={html(sectionsHTML(secs, page ?? '', portfolio))} />}
       <div dangerouslySetInnerHTML={html(footerHTML({ portfolio }) + popHTML(hasForm ? '#contact' : '/contact#contact'))} />
       {preview ? (
         <div className="previewBar">Testweergave: portfolio met voorbeelden zichtbaar<a href="/api/preview?off=1">Uitzetten</a></div>

@@ -72,7 +72,8 @@ export async function generateMetadata(
   // Articles that were on the old site keep the title and description Google
   // knows, so a change in rankings after the move has one possible cause less.
   const known = (liveMeta as Record<string, { title: string; description: string }>)[slug];
-  const title = known ? { absolute: known.title } : article.metaTitle || article.title;
+  // Without our name at the end: with it, 99 titles were too long for Google to show whole.
+  const title = { absolute: (known?.title || article.metaTitle || article.title).replace(/ \| Amsterdam Life Homes$/, '') };
   const shareTitle = article.title;
   const description = known?.description || article.metaDescription || article.dek;
   const ogImg = article.ogImageUrl || article.imageUrl || `${SITE_URL}/og/blog.jpg`;

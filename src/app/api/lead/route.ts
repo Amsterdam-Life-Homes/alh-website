@@ -17,6 +17,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Please fill in all the fields.' }, { status: 422 });
   }
   const extra = [
+    ['Where', body.where], ['Living area in m2', body.area], ['Bedrooms', body.bedrooms], ['Energy label', body.energy], ['Furnished', body.furnishing],
     ['Name and role', body.nameRole], ['Employees relocating per year', body.volume],
     ['Household', body.household], ['Wants to', body.intent], ['Moving', body.moving], ['Notes', body.notes],
   ].map(([l, v]) => [l, clean(v, 500)]).filter(([, v]) => v).map(([l, v]) => `${l}: ${v}`);

@@ -11,8 +11,8 @@ const STATUS = LISTINGS.status;
 const isAvail = (l: Any) => l.status === 'available';
 const img = (p?: string) => p || '';
 const findReview = (name: string) => C.reviews.find((r: Any) => r.who === name) || C.reviews.find((r: Any) => r.who.includes(name.split(' ')[0]));
-const SVC_IMG: Record<string, string> = { '/renting': '/detail/palm.webp', '/letting': '/detail/red-door.webp', '/management': '/detail/taps.webp', '/buying': '/detail/planter.webp', '/b2b': '/detail/lamps.webp' };
-const SVC_SHORT: Record<string, string> = { '/renting': 'Renting', '/letting': 'Letting', '/management': 'Property management', '/buying': 'Buying', '/b2b': 'For companies' };
+const SVC_IMG: Record<string, string> = { '/renting': '/detail/palm.webp', '/letting': '/detail/red-door.webp', '/property-management': '/detail/taps.webp', '/buying': '/detail/planter.webp', '/b2b': '/detail/lamps.webp' };
+const SVC_SHORT: Record<string, string> = { '/renting': 'Renting', '/letting': 'Letting', '/property-management': 'Property management', '/buying': 'Buying', '/b2b': 'For companies' };
 
 // title + arrow where the arrow can never drop to a line of its own
 const tNE = (t: Any) => { const w = String(t || '').trim().split(' '); const last = w.pop(); return (w.length ? esc(w.join(' ')) + ' ' : '') + '<span class="nw">' + esc(last) + '&nbsp;' + NE + '</span>'; };
@@ -116,7 +116,7 @@ K.logos = (s: Any) => '<div class="kwrap">' + klogos(s.label || 'Among others, o
 K.cells = (s: Any) => {
   const cells = s.cells || [];
   const head = (s.label || s.title || s.dek) ? '<div class="khead"><div>' + klbl(s.label) + (s.title ? kh(s.title, 'h2', 'kL') : '') + '</div>' + (s.dek ? '<p class="kdek">' + esc(s.dek) + '</p>' : '') + '</div>' : '';
-  return '<div class="kwrap">' + head + '<div class="kcells n' + Math.min(cells.length, 4) + '">' + cells.map((c: Any, i: number) => {
+  return '<div class="kwrap">' + head + '<div class="kcells n' + (cells.length === 6 ? 3 : Math.min(cells.length, 4)) + '">' + cells.map((c: Any, i: number) => {
     if (c.quote) return '<div class="kcell q">' + krev(c.quote, 'p', 'kM') + '</div>';
     // One block on its own needs no number.
     const tag = c.label || (cells.filter((x: Any) => !x.quote).length > 1 ? String(i + 1).padStart(2, '0') : '');
@@ -158,7 +158,7 @@ K.form = (s: Any) => {
     const req = f.required ? ' required' : '';
     const at = ' id="' + id + '" name="' + esc(f.name) + '"' + req;
     if (f.type === 'checkbox') {
-      const label = f.name === 'privacy' ? 'I agree to the <a href="/legal/privacy-policy" target="_blank">privacy policy</a>' : esc(f.label);
+      const label = f.name === 'privacy' ? s.lang === 'nl' ? 'Ik ga akkoord met het <a href="/legal/privacy-policy" target="_blank">privacybeleid</a>' : 'I agree to the <a href="/legal/privacy-policy" target="_blank">privacy policy</a>' : esc(f.label);
       return '<div class="kfld full kchk"><input type="checkbox" value="yes"' + at + '><label for="' + id + '">' + label + (f.required ? ' *' : '') + '</label></div>';
     }
     const full = f.type === 'textarea' || f.type === 'options' ? ' full' : '';
@@ -172,8 +172,9 @@ K.form = (s: Any) => {
     return '<div class="kfld' + full + '"><label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>' + ctl + (f.help ? '<p class="khelp">' + esc(f.help) + '</p>' : '') + '</div>';
   }).join('');
   return '<div class="kwrap kform"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + kparas(s.points, 'small') +
+    (s.intro ? '<p class="kdek">' + esc(s.intro) + '</p>' : '') +
     (s.contactLines ? '<div class="kcl">' + s.contactLines.map((c: Any) => '<p>' + (c.href ? a(c.href, esc(c.value)) : esc(c.value)) + '</p>').join('') + '</div>' : '') + (s.img ? kfig(s.img, s.alt, 'side') : '') + '</div>' +
-    '<form data-lead data-interest="' + esc(s.defaultInterest || '') + '" data-sent="' + esc(s.messages.sent) + '">' + fields +
+    '<form data-lead data-interest="' + esc(s.defaultInterest || '') + '" data-sent="' + esc(s.messages.sent) + '"' + (s.lang ? ' data-sending="' + esc(s.messages.sending) + '" data-failed="' + esc(s.messages.error) + '"' : '') + '>' + fields +
     '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<button type="submit" class="kgo"><span>' + esc(s.submit || 'Send') + '</span>' + NE + '</button><p class="sent" role="status"></p></form></div>';
 };
@@ -236,7 +237,7 @@ K.listingDetail = (s: Any) => {
 };
 K.custom = (s: Any) => '<div class="kwrap">' + kparas(Object.values(s.fields || {}).filter((x: Any) => typeof x === 'string')) + '</div>';
 
-export type PageKey = 'home' | 'renting' | 'buying' | 'letting' | 'b2b' | 'about' | 'reviews' | 'contact' | 'properties';
+export type PageKey = 'home' | 'renting' | 'buying' | 'letting' | 'management' | 'verhuren' | 'b2b' | 'about' | 'reviews' | 'contact' | 'properties';
 export const getPage = (key: PageKey): Any => C.pages[key];
 export const getListing = (id: string): Any => LISTINGS.items.find((l: Any) => l.id === id);
 export const listingIds = (): string[] => LISTINGS.items.map((l: Any) => l.id);
@@ -257,7 +258,7 @@ export function heroHTML(h: Any) {
       (m.phone ? '<source media="(max-width: 767px) and (orientation: portrait)" src="' + esc(m.phone) + '" type="video/mp4">' : '') +
       '<source src="' + esc(m.src) + '" type="video/mp4"></video>'
     : pic(m.src, m.alt, { first: true, sizes: '100vw' });
-  return '<header class="hero">' + media + (m.type === 'video' ? kpause('video', 'the video') : '') + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
+  return '<header class="hero"' + (h.lang ? ' lang="' + esc(h.lang) + '"' : '') + '>' + media + (m.type === 'video' ? kpause('video', 'the video') : '') + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
     '</div></div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
 }
