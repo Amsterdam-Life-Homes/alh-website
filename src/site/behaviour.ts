@@ -320,9 +320,9 @@ export function startSite({ staticNav = false } = {}) {
       ]);
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || '');
-      msg.textContent = news ? 'Thank you. Our next article will land in your inbox.' : f.dataset.sent;
+      msg.textContent = news ? 'Thank you. Our next article will land in your inbox.' : out.message || f.dataset.sent;
       f.reset(); fitBudget(f);
-      window.dispatchEvent(new CustomEvent('alh:sent', { detail: { form: news ? 'newsletter' : data.interest ? 'contact' : 'guide', interest: data.interest || '' } }));
+      window.dispatchEvent(new CustomEvent('alh:sent', { detail: { form: news ? 'newsletter' : data.guide ? 'guide' : 'contact', interest: data.interest || data.guide || '' } }));
     } catch (err) {
       msg.textContent = f.dataset.failed || (err.message && err.message !== 'Failed to fetch' ? err.message : 'Something went wrong and your message was not sent. Please try again, or use the email address on this page.');
     }

@@ -138,7 +138,7 @@ async function subscribe(lead: Lead) {
 }
 
 // Twice if needed. The id makes sure a second try never gives a second mail or row.
-async function attempt(what: string, job: () => Promise<boolean>) {
+export async function attempt(what: string, job: () => Promise<boolean>) {
   for (let i = 0; i < 2; i++) {
     try {
       const done = await job();
