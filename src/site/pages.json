@@ -1171,6 +1171,32 @@
         },
         {
           "type": "cells",
+          "label": "Before you let",
+          "title": "Three questions to answer first",
+          "dek": "The rules changed in recent years. We go through them with you before your home goes online.",
+          "cells": [
+            {
+              "title": "What rent may you ask?",
+              "paras": [
+                "Every home has points for size, energy label, value, and facilities. From 187 points you agree the rent freely. Below that, the law sets a maximum. We let homes in the free sector, so the points calculation comes first."
+              ]
+            },
+            {
+              "title": "Which contract fits?",
+              "paras": [
+                "A permanent contract has been the standard since July 2024. Do you live abroad for a while and are you coming back? Then a contract with a diplomatic clause may fit, so you can return to your own home."
+              ]
+            },
+            {
+              "title": "Who else has to agree?",
+              "paras": [
+                "If you have a mortgage, your bank usually has to give permission. In an apartment building, check the rules of the owners' association, and with ground lease the conditions of the lease."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cells",
           "label": "Tenant screening",
           "title": "Who we let into your home",
           "dek": "Before anyone signs, we verify:",
