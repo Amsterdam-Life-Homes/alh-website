@@ -891,3 +891,10 @@ div.kLight .kpop .kgo.sm { min-height: 24px; align-items: center; }
   .kcBig .kcSub { font-size: 14px; }
 }
 .kcOut .kfoot { margin: 0; font-size: 14px; }
+
+/* ---- Google score in the hero ---- */
+.heroG { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; min-height: 32px; margin-top: 20px; font-size: 18px; line-height: 1.3; color: #fffcf9; }
+.heroG .hgS { letter-spacing: 2px; font-size: 17px; }
+.heroG b { font-weight: 600; }
+.heroG:hover span:last-child, .heroG:focus-visible span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .heroG { font-size: 17px; margin-top: 16px; } }

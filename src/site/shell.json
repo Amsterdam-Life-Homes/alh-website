@@ -177,5 +177,6 @@
       "href": "https://wa.me/31613749944"
     }
   },
-  "intakeUrl": "https://cal.com/amsterdam-life-homes/intake"
+  "intakeUrl": "https://cal.com/amsterdam-life-homes/intake",
+  "heroGoogle": "on Google, {{googleReviews}} reviews"
 }

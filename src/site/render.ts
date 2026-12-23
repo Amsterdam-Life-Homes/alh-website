@@ -276,6 +276,9 @@ export const listingSections = (id: string): Any[] => {
   ];
 };
 
+// Our Google score, on every page that opens with a photo or video, phones included.
+const heroGoogle = (h: Any) => a('/reviews', '<span class="hgS" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>' + esc(h.lang === 'nl' ? facts.googleScore.replace('.', ',') : facts.googleScore) + '</b> <span>' + esc(h.google || shell.heroGoogle) + '</span>', 'heroG');
+
 export function heroHTML(h: Any) {
   if (!h) return '';
   const m = h.media;
@@ -287,7 +290,7 @@ export function heroHTML(h: Any) {
     : pic(m.src, m.alt, { first: true, sizes: '100vw' });
   return '<header class="hero"' + (h.lang ? ' lang="' + esc(h.lang) + '"' : '') + '>' + media + (m.type === 'video' ? kpause('video', 'the video') : '') + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
-    '</div></div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
+    '</div>' + heroGoogle(h) + '</div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
 }
 
 // Inner HTML of one section, for pages that build their own <section> (the guide).

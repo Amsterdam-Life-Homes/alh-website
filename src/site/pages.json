@@ -212,8 +212,8 @@
             "Average search"
           ],
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
+            "{{years}} yrs",
+            "Of experience"
           ],
           [
             "{{referrals}}",
@@ -637,8 +637,8 @@
             "Maximum reply time"
           ],
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
+            "{{years}} yrs",
+            "Of experience"
           ],
           [
             "{{referrals}}",
@@ -1108,8 +1108,8 @@
         },
         "stats": [
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
+            "{{years}} yrs",
+            "In the market"
           ],
           [
             "{{homes}}",
@@ -1562,8 +1562,8 @@
             "In the market"
           ],
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
+            "1",
+            "Point of contact"
           ]
         ]
       },
@@ -2252,10 +2252,6 @@
             "Expats housed"
           ],
           [
-            "{{googleScore}}",
-            "On Google, {{googleReviews}} reviews"
-          ],
-          [
             "{{manageFee}}",
             "Of the rent, VAT included"
           ],
@@ -2613,15 +2609,12 @@
             "Ervaring in Amsterdam"
           ],
           [
-            "{{googleScore}}",
-            "Op Google, {{googleReviews}} reviews"
-          ],
-          [
             "{{referrals}}",
             "Via aanbeveling"
           ]
         ],
-        "lang": "nl"
+        "lang": "nl",
+        "google": "op Google, {{googleReviews}} reviews"
       },
       "sections": [
         {
