@@ -764,6 +764,51 @@
           "foot": "This is an example for a home you will live in yourself. Your own dates depend on the seller, the bank, and the notary."
         },
         {
+          "type": "cells",
+          "id": "viewing",
+          "label": "At the viewing",
+          "title": "What we look at while you look at the light",
+          "dek": "A viewing often takes no more than fifteen minutes. This is the list we work through.",
+          "cells": [
+            {
+              "title": "The building",
+              "lines": [
+                "Foundation: is there a report, and how old is it?",
+                "Cracks, sloping floors, doors that stick",
+                "Roof, facade, and window frames: age and last maintenance",
+                "Damp in the ground floor, bathroom, and corners"
+              ]
+            },
+            {
+              "title": "The home",
+              "lines": [
+                "Measured living area, and whether an extension is included",
+                "Energy label, insulation, and the type of heating",
+                "Electricity, plumbing, and the age of the boiler",
+                "Noise from neighbors, street, and trams"
+              ]
+            },
+            {
+              "title": "The owners' association",
+              "lines": [
+                "Money in reserve, and the monthly contribution",
+                "A long-term maintenance plan, or the lack of one",
+                "Minutes of recent meetings: what is about to cost money?",
+                "Works done without permission of the association"
+              ]
+            },
+            {
+              "title": "The ground and the papers",
+              "lines": [
+                "Own ground or ground lease (erfpacht), and what it costs",
+                "Permits for extensions, roof terraces, and conversions",
+                "The seller's questionnaire, compared with the other documents",
+                "What stays behind, and when you can have the keys"
+              ]
+            }
+          ]
+        },
+        {
           "type": "listings",
           "label": "Recently bought",
           "title": "Homes we bought for our clients",
