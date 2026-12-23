@@ -32,7 +32,6 @@ export async function POST(request: Request) {
     company: clean(body.company, 200),
     audience: clean(body.audience, 200),
     newsletter: body.newsletter === true,
-    source: clean(body.source, 100),
     page: clean(body.page, 200),
   });
   return ok ? NextResponse.json({ ok: true }) : NextResponse.json({ ok: false, error: FAILED }, { status: 503 });

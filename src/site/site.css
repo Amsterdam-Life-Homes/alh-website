@@ -790,3 +790,25 @@ body:has(.ck) .ctapop { display: none !important; }
 /* the size in the HTML only reserves space, the design decides the real one */
 :where(.alh) :where(img) { height: auto; }
 .kddBtn:focus-visible { outline: 2px solid var(--u); outline-offset: 5px; }
+
+/* timeline: phases with numbered steps on one line (buying page) */
+.kphase { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 40px; padding: 34px 0 6px; border-top: 1px solid var(--k-line); }
+.kphase:last-of-type { border-bottom: 1px solid var(--k-line); }
+.kphase > .kh { position: sticky; top: 104px; align-self: start; }
+.kphase ol { list-style: none; margin: 0; padding: 0; }
+.kphase li { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) 200px; gap: 0 26px; padding: 0 0 30px 30px; }
+.kphase li::before { content: ''; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--k-fg); }
+.kphase li::after { content: ''; position: absolute; left: 4px; top: 26px; bottom: -1px; width: 1px; background: var(--k-dim); }
+.kphase li:last-child::after { bottom: 26px; }
+.kphase li.key::before { background: var(--u); }
+.kjn { font-size: 18px; line-height: 27px; color: var(--k-body); font-variant-numeric: tabular-nums; }
+.kphase h4 { margin: 0; font-family: var(--k-head); font-size: 18px; line-height: 27px; font-weight: 500; color: var(--k-fg); }
+.kphase li p { margin-top: 4px; font-size: 16px; line-height: 1.55; color: var(--k-body); max-width: 54ch; }
+.kjw { font-size: 15px; line-height: 27px; color: var(--k-fg); text-align: right; }
+@media (max-width: 900px) {
+  .kphase { grid-template-columns: 1fr; gap: 22px; padding-top: 28px; }
+  .kphase > .kh { position: static; }
+  .kphase li { grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding-left: 26px; }
+  .kjw { grid-column: 2; grid-row: 1; text-align: left; font-size: 14px; line-height: 27px; }
+  .kphase li:has(.kjw) > div { grid-column: 2; grid-row: 2; }
+}

@@ -6,9 +6,23 @@ import factsRaw from './facts.json';
 import pagesRaw from './pages.json';
 import shellRaw from './shell.json';
 
-// The example of our fee follows from the minimum rent: one month plus 21% VAT.
+// The examples follow from the minimum rent and 21% VAT. Renting: one month plus
+// VAT. Management: a percentage with the VAT already in it, also shown without.
+const VAT = 1.21;
 const rent = Number(factsRaw.minRent.replace(/\D/g, ''));
-const facts = { ...factsRaw, feeExample: `€${Math.round(rent * 1.21)}` };
+const percent = parseFloat(factsRaw.manageFee);
+const setup = Number(factsRaw.manageSetup.replace(/\D/g, ''));
+const euro = (n: number) => `€${Number.isInteger(n) ? n : n.toFixed(2)}`;
+const manage = (rent * percent) / 100;
+const facts = {
+  ...factsRaw,
+  feeExample: euro(Math.round(rent * VAT)),
+  manageFeeEx: `${(percent / VAT).toFixed(2)}%`,
+  manageExample: euro(manage),
+  manageExampleEx: euro(manage / VAT),
+  manageExampleVat: euro(manage - manage / VAT),
+  manageSetupEx: euro(setup / VAT),
+};
 
 const fill = <T,>(raw: T): T =>
   JSON.parse(JSON.stringify(raw).replace(/\{\{(\w+)\}\}/g, (_, key: string) => {
