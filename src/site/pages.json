@@ -152,6 +152,16 @@
           }
         },
         {
+          "type": "statement",
+          "label": "Families",
+          "title": "Official housing partner of The British School of Amsterdam.",
+          "dek": "Moving with children? We help you find a home with a school run that works, and we wrote a free guide with everything families need to know.",
+          "cta": {
+            "label": "Homes for school families",
+            "href": "/british-school-of-amsterdam"
+          }
+        },
+        {
           "type": "reviews",
           "label": "What our clients say",
           "title": "Don't just take our word for it",
@@ -1969,6 +1979,16 @@
           ]
         },
         {
+          "type": "statement",
+          "label": "Partner",
+          "title": "We are the official housing partner of The British School of Amsterdam.",
+          "dek": "Together with the school, we help new families and staff land well in the city.",
+          "cta": {
+            "label": "Homes for school families",
+            "href": "/british-school-of-amsterdam"
+          }
+        },
+        {
           "type": "photos",
           "label": "Services",
           "title": "Explore our other services",
@@ -3095,6 +3115,287 @@
           },
           "intro": "Vul het formulier in en we reageren binnen 24 uur.",
           "id": "contact"
+        }
+      ]
+    },
+    "bsa": {
+      "path": "/british-school-of-amsterdam",
+      "metaTitle": "Homes near The British School of Amsterdam",
+      "metaDescription": "Official housing partner of The British School of Amsterdam. We help school families rent or buy a home near school. With a free guide and travel times by bike.",
+      "popupTitle": null,
+      "popupFormHref": "/contact#contact",
+      "hero": {
+        "h1": "Your home near The British School of Amsterdam",
+        "h1Lines": [
+          "Your home near",
+          "The British School",
+          "of Amsterdam"
+        ],
+        "sub": "We are the official housing partner of the school. We help families and school staff rent or buy a home, so the trip to school fits your day.",
+        "subLines": [
+          "We are the official housing partner of the school.",
+          "We help families and school staff rent or buy a home,",
+          "so the trip to school fits your day."
+        ],
+        "buttons": [
+          {
+            "label": "Schedule a free video call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          }
+        ],
+        "media": {
+          "type": "image",
+          "src": "/team/together-dogs.webp",
+          "alt": "The founders of Amsterdam Life Homes with two dogs in front of an Amsterdam house"
+        },
+        "stats": [
+          [
+            "{{homes}}",
+            "Expats housed"
+          ],
+          [
+            "{{years}} yrs",
+            "Of experience"
+          ],
+          [
+            "{{searchShort}}",
+            "Average rental search"
+          ],
+          [
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews",
+            "/reviews"
+          ]
+        ]
+      },
+      "sections": [
+        {
+          "type": "statement",
+          "label": "Our partnership",
+          "title": "The school takes care of learning. We take care of the home.",
+          "dek": "Moving with children is two searches in one: a place at school, and a home close to it. The British School of Amsterdam decides about the first. We help you with the second, from the first video call until you have the keys.",
+          "cta": {
+            "label": "Schedule a free video call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          }
+        },
+        {
+          "type": "cells",
+          "label": "What we do",
+          "title": "What we do for school families",
+          "cells": [
+            {
+              "title": "We start with the route to school",
+              "paras": [
+                "You tell us how you want to travel in the morning. We tell you which neighborhoods fit, and what a home costs there."
+              ]
+            },
+            {
+              "title": "We view homes while you are abroad",
+              "paras": [
+                "We visit the home for you and show it live on video. Also the stairs, the street, and the smallest bedroom."
+              ]
+            },
+            {
+              "title": "Renting or buying",
+              "paras": [
+                "Not sure how long you will stay? We compare both with you, and tell you honestly when renting is wiser."
+              ]
+            },
+            {
+              "title": "From contract to first night",
+              "paras": [
+                "We negotiate, check the contract, and join you at the key handover. After that, you can still ask us anything about life in the city."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "id": "by-bike",
+          "label": "The school run",
+          "title": "How far is it by bike?",
+          "dek": "The school is in Amsterdam Zuid, close to Vondelpark. This is how long the trip takes from the neighborhoods around it, and from a few farther away.",
+          "head": [
+            "Neighborhood",
+            "To school",
+            "Good to know"
+          ],
+          "rows": [
+            [
+              "Hoofddorppleinbuurt",
+              "3 min",
+              "Around the corner, with shops and cafes"
+            ],
+            [
+              "Stadionbuurt",
+              "5 min",
+              "Wide streets and brick blocks from the 1920s"
+            ],
+            [
+              "Oud-Zuid",
+              "6 min",
+              "Stately streets next to Vondelpark, top of the market"
+            ],
+            [
+              "Oud-West",
+              "11 min",
+              "Lively, on the other side of the park"
+            ],
+            [
+              "De Pijp",
+              "15 min",
+              "Market and cafes, with smaller homes"
+            ],
+            [
+              "Rivierenbuurt",
+              "16 min",
+              "Quiet and green, better value than Oud-Zuid"
+            ],
+            [
+              "Zuidas",
+              "16 min",
+              "Modern apartments with a lift"
+            ],
+            [
+              "Buitenveldert",
+              "18 min",
+              "A lot of green, and more space"
+            ],
+            [
+              "Amstelveen",
+              "29 min",
+              "Houses with gardens, in a town of its own"
+            ],
+            [
+              "Watergraafsmeer",
+              "30 min",
+              "A village feeling, far for small children"
+            ],
+            [
+              "IJburg",
+              "49 min",
+              "A lot of space, but too far for most families"
+            ]
+          ],
+          "foot": "One way for one adult, from a central place in each neighborhood, calculated with the route planner of OpenStreetMap. With a child on the back, count a few minutes more."
+        },
+        {
+          "type": "duo",
+          "img": "/team/founder-dog.webp",
+          "alt": "One of our founders with our dog on an Amsterdam stoop",
+          "img2": "/detail/red-door.webp",
+          "alt2": "Red front door of an Amsterdam house",
+          "tall": true
+        },
+        {
+          "type": "steps",
+          "label": "How it works",
+          "title": "From first message to first school day",
+          "steps": [
+            {
+              "n": "1",
+              "title": "Tell us about your family",
+              "text": "Who is moving, when school starts, and what you want to spend. You can do this in the form on this page, or in a call."
+            },
+            {
+              "n": "2",
+              "title": "We have a free video call",
+              "text": "Thirty minutes. We listen, compare renting and buying with you, and tell you honestly what is possible."
+            },
+            {
+              "n": "3",
+              "title": "We search, view, and negotiate",
+              "text": "We search every day and join you at every viewing, in person or on video. You decide about every step."
+            },
+            {
+              "n": "4",
+              "title": "You get the keys",
+              "text": "We check the contract and the home with you. For a rental home, start two to three months before school begins. Buying takes longer, so start earlier."
+            }
+          ]
+        },
+        {
+          "type": "reviews",
+          "label": "Google reviews",
+          "title": "Don't just take our word for it",
+          "dek": "The true measure of our work is what our clients say afterwards. {{referrals}} of our business comes from referrals.",
+          "link": {
+            "label": "Read all our reviews",
+            "href": "/reviews"
+          },
+          "who": [
+            "Olejsa Allen",
+            "Sally, Paul & Amy",
+            "Melissa & Chad"
+          ],
+          "showTags": false
+        },
+        {
+          "type": "guideform",
+          "id": "guide",
+          "label": "Free guide",
+          "title": "Our free guide for families",
+          "intro": "Thirty pages about schools, childcare, neighborhoods, renting, buying, and your first months in the city. Tell us about your move, and the guide is in your inbox a minute later. We read your answers too, and contact you within {{replyWithin}} to see how we can help with your home.",
+          "guide": "Moving to Amsterdam with your family",
+          "img": "/guide/family.webp",
+          "alt": "The cover of our guide for families"
+        },
+        {
+          "type": "faq",
+          "label": "FAQ",
+          "title": "What school families ask us",
+          "items": [
+            {
+              "q": "Do we need a place at school before we look for a home?",
+              "a": "It helps a lot. When you know which school it will be, we can search around the route. The first call with us can be earlier, so you know what a home costs and what you need to prepare."
+            },
+            {
+              "q": "When should we start?",
+              "a": "For a rental home, two to three months before you want to move in. Our rental searches take {{search}} on average. Buying usually takes a few months from the first viewing to the keys, so start earlier."
+            },
+            {
+              "q": "What does your help cost?",
+              "a": "The first call is free. For renting, our fee is one month's rent plus 21% VAT. For a home of {{minRent}} a month that is {{feeExample}} in total, VAT included. For buying, we discuss our fee openly in the first call."
+            },
+            {
+              "q": "What income do we need to rent?",
+              "a": "Landlords usually ask for a gross income of about three times the rent. We help households with an income from {{minIncome}} a year and a rental budget from {{minRent}} a month. Two incomes usually count together."
+            },
+            {
+              "q": "We are still abroad. Can you help us already?",
+              "a": "Yes. Many of our clients find and sign their home before they arrive. We view homes for you on video, and you do not need a Dutch bank account or citizen number (BSN) to sign."
+            },
+            {
+              "q": "Do you also help people who work at the school?",
+              "a": "Yes. Teachers and other staff can contact us in the same way as parents."
+            },
+            {
+              "q": "Can you help our child get a place at the school?",
+              "a": "No. We are an independent agency, and the school decides about every place itself. Please contact its admissions team for that. We help you with the home."
+            }
+          ]
+        },
+        {
+          "type": "statement",
+          "label": "Admissions",
+          "title": "No place at school yet?",
+          "dek": "The British School of Amsterdam has places for children from 3 to 18 and follows the English national curriculum, up to GCSE and A levels. The admissions team tells you what is possible for your children.",
+          "cta": {
+            "label": "To the school's admissions page",
+            "href": "https://www.britams.nl/admissions/"
+          }
+        },
+        {
+          "type": "close",
+          "label": "Ready to start?",
+          "title": "It starts with a video call",
+          "dek": "Book a free 30 minute video call with us. You tell us about your family, we tell you what is realistic, and which neighborhoods fit your trip to school.",
+          "primary": {
+            "label": "Schedule a free video call",
+            "href": "https://cal.com/amsterdam-life-homes/intake"
+          },
+          "fine": "Free. Takes 30 minutes. And will give you all the clarity you were looking for."
         }
       ]
     }
