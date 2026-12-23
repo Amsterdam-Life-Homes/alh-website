@@ -1432,14 +1432,14 @@
     },
     "b2b": {
       "path": "/b2b",
-      "metaTitle": "Corporate Housing for Expat Employees | Amsterdam Life Homes",
-      "metaDescription": "We house your expat employees in Amsterdam. One point of contact, {{search}} average placement, invoiced to the company. Request a corporate quote.",
+      "metaTitle": "Housing for Your Employees in Amsterdam | Amsterdam Life Homes",
+      "metaDescription": "Relocating employees to Amsterdam? We do the home search for them: viewings, contract, and move-in. One point of contact, {{search}} on average.",
       "popupTitle": "Let's house your team.",
       "popupFormHref": "#contact",
       "hero": {
-        "h1": "Housing your expat employees in Amsterdam. Sorted.",
+        "h1": "Housing for your employees in Amsterdam. Sorted.",
         "h1Lines": [
-          "Housing your expat employees",
+          "Housing for your employees",
           "in Amsterdam.",
           "Sorted."
         ],
@@ -1512,7 +1512,7 @@
           "cells": [
             {
               "label": "01",
-              "title": "Full housing search",
+              "title": "Home search for employees",
               "paras": [
                 "Daily monitoring, viewings, negotiations, and paperwork for every employee, at every budget level."
               ]
