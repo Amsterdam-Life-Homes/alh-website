@@ -69,7 +69,8 @@ export const isBot = (b: Record<string, unknown>) =>
 // Every request goes to two places: our own inbox and one Google Sheet. The
 // settings live only in the hosting environment: RESEND_API_KEY, LEAD_EMAIL_TO
 // (who gets the mail), LEAD_EMAIL_FROM (the sender) and LEAD_SHEET_URL (the web
-// app of scripts/leads-sheet.gs, which adds the row).
+// app of scripts/leads-sheet.gs, which adds the row). Who asks for the newsletter
+// also goes to our audience in Loops, see LOOPS_FORM_ID.
 
 // The labels are the ones our reply script in Gmail reads. Change them there too.
 function mailText(lead: Lead) {
@@ -118,6 +119,24 @@ async function addToSheet(lead: Lead, id: string) {
   return true;
 }
 
+// The public sign-up form of Loops, the one the old website used too. Not their API:
+// the form respects double opt-in when that is on, and never signs somebody up again
+// who unsubscribed. Only set for the real site, so test links add nobody.
+async function subscribe(lead: Lead) {
+  const form = process.env.LOOPS_FORM_ID;
+  if (!form) return false;
+  const fields = { email: lead.email, firstName: lead.firstName, lastName: lead.lastName, source: 'Website' };
+  const res = await fetch(`https://app.loops.so/api/newsletter-form/${form}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    signal: AbortSignal.timeout(8000),
+    body: new URLSearchParams(Object.entries(fields).filter(([, v]) => v).map(([k, v]) => [k, String(v)])),
+  });
+  const out = await res.json().catch(() => null);
+  if (!res.ok || !out?.success) throw new Error(`newsletter service answered ${res.status}`);
+  return true;
+}
+
 // Twice if needed. The id makes sure a second try never gives a second mail or row.
 async function attempt(what: string, job: () => Promise<boolean>) {
   for (let i = 0; i < 2; i++) {
@@ -132,12 +151,15 @@ async function attempt(what: string, job: () => Promise<boolean>) {
   return false;
 }
 
-/** True as soon as the request arrived in one of the two places; the other finishes after the answer. */
+/** True as soon as the request arrived in one place; the others finish after the answer. */
 export async function saveLead(lead: Lead): Promise<boolean> {
   const id = randomUUID();
   const jobs = [attempt('mail', () => mail(lead, id)), attempt('sheet', () => addToSheet(lead, id))];
-  after(() => Promise.all(jobs));
-  const ok = await Promise.any(jobs.map(async (j) => (await j) || Promise.reject())).catch(() => false);
+  const news = lead.newsletter ? [attempt('newsletter', () => subscribe(lead))] : [];
+  after(() => Promise.all([...jobs, ...news]));
+  // Loops only knows the address, so for any other form it does not count as arrived.
+  const places = lead.interest === 'Newsletter' ? [...jobs, ...news] : jobs;
+  const ok = await Promise.any(places.map(async (j) => (await j) || Promise.reject())).catch(() => false);
   if (!ok) console.error('[lead] NOT SAVED: check the mail and sheet settings');
   return ok;
 }
