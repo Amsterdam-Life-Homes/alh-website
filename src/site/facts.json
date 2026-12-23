@@ -10,5 +10,7 @@
   "searchShort": "3.5 wks",
   "replyWithin": "24 hours",
   "rentFee": "One month's rent + 21% VAT",
-  "retainer": "€600"
+  "retainer": "€600",
+  "manageFee": "11%",
+  "manageSetup": "€750"
 }

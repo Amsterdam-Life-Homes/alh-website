@@ -1119,6 +1119,36 @@
           }
         },
         {
+          "type": "fee",
+          "label": "Management fee",
+          "title": "What management costs",
+          "price": "{{manageFee}} of the rent, VAT included",
+          "paras": [
+            "You pay {{manageFee}} for every month your home is let, over the rent without service costs and utilities. Finding new tenants is included, and in a month without a tenant you pay nothing.",
+            "Many agencies show their price without VAT. That looks lower, but the 21% VAT still comes on top. So we show you both, and you can compare fairly."
+          ],
+          "cards": [
+            {
+              "label": "What you pay",
+              "value": "{{manageFee}}",
+              "title": "VAT included",
+              "text": "For a home of {{minRent}} a month that is {{manageExample}} a month in total."
+            },
+            {
+              "label": "To compare",
+              "value": "{{manageFeeEx}}",
+              "title": "Without VAT",
+              "text": "The same price, written the way many agencies do: {{manageExampleEx}} a month, plus {{manageExampleVat}} VAT. Together {{manageExample}}."
+            },
+            {
+              "label": "Once, at the start",
+              "value": "{{manageSetup}}",
+              "title": "Set-up, VAT included",
+              "text": "Without VAT that is {{manageSetupEx}}."
+            }
+          ]
+        },
+        {
           "type": "duo",
           "img": "/team/cofounder-bench.webp",
           "alt": "One of our founders on a bench in Amsterdam",
@@ -1130,7 +1160,7 @@
         {
           "type": "statement",
           "title": "One clear fee. No surprises.",
-          "dek": "Every property is different, so we quote your fee in the consultation, before anything starts. It covers the listing, viewings, screening, and contract."
+          "dek": "Do you only want us to find a tenant? Every property is different, so we quote your fee in the consultation, before anything starts. It covers the listing, viewings, screening, and contract."
         },
         {
           "type": "statement",
@@ -1157,7 +1187,7 @@
             },
             {
               "q": "Do you also manage the property after move-in?",
-              "a": "Yes, optionally. Full-service management means we handle the logistics and keep your property in top condition, for you and your tenants."
+              "a": "Yes, optionally. Full-service management means we handle the logistics and keep your property in top condition, for you and your tenants. It costs {{manageFee}} of the rent, VAT included, plus {{manageSetup}} once at the start."
             },
             {
               "q": "What about Dutch rental law?",
