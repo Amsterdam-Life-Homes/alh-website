@@ -633,8 +633,8 @@
             "Expats housed"
           ],
           [
-            "{{searchShort}}",
-            "Average search"
+            "{{replyShort}}",
+            "Maximum reply time"
           ],
           [
             "{{googleScore}}",
@@ -1116,8 +1116,8 @@
             "Placements made"
           ],
           [
-            "{{searchShort}}",
-            "Average to match"
+            "{{replyShort}}",
+            "Maximum reply time"
           ],
           [
             "{{referrals}}",
@@ -1319,11 +1319,15 @@
             },
             {
               "q": "How long does it take to find a tenant?",
-              "a": "Our average match takes {{search}}. A realistic asking rent and good presentation, which we handle, are the biggest factors."
+              "a": "It depends on the rent, the season, and the home itself. A realistic asking rent and good presentation, which we handle, are the biggest factors. We give you an honest estimate in the consultation."
             },
             {
               "q": "Do you also manage the property after move-in?",
               "a": "Yes, optionally. Full-service management means we handle the logistics and keep your property in top condition, for you and your tenants. It costs {{manageFee}} of the rent, VAT included, plus {{manageSetup}} once at the start."
+            },
+            {
+              "q": "Can you manage a home that already has a tenant?",
+              "a": "Yes, we take it over. Your tenant stays, and from then on calls us instead of you. The price is the same: {{manageFee}} of the rent, VAT included, plus {{manageSetup}} once at the start."
             },
             {
               "q": "What about Dutch rental law?",
@@ -1599,7 +1603,7 @@
               "label": "01",
               "title": "Home search for employees",
               "paras": [
-                "Daily monitoring, viewings, negotiations, and paperwork for every employee, at every budget level."
+                "Daily monitoring, viewings, negotiations, and paperwork for every employee, for homes from {{minRent}} a month."
               ]
             },
             {
@@ -1620,7 +1624,7 @@
               "label": "04",
               "title": "One dedicated contact",
               "paras": [
-                "Same-day responses, no handoffs, one thread for HR from intake to move-in."
+                "A reply within {{replyWithin}}, no handoffs, one thread for HR from intake to move-in."
               ]
             }
           ]
@@ -1747,7 +1751,7 @@
             },
             {
               "q": "Is there a dedicated account manager?",
-              "a": "Yes. Every company works with one dedicated contact with same-day responses. No handoffs, no ticket queues."
+              "a": "Yes. Every company works with one dedicated contact, who replies within {{replyWithin}}. No handoffs, no ticket queues."
             }
           ]
         },
