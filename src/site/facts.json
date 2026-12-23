@@ -1,6 +1,6 @@
 {
   "minRent": "€2500",
-  "minIncome": "€80.000",
+  "minIncome": "€90.000",
   "years": "9+",
   "yearsWord": "nine",
   "YearsWord": "Nine",
@@ -9,6 +9,7 @@
   "search": "3.5 weeks",
   "searchShort": "3.5 wks",
   "replyWithin": "24 hours",
+  "replyShort": "24 hrs",
   "rentFee": "One month's rent + 21% VAT",
   "retainer": "€600",
   "manageFee": "11%",
