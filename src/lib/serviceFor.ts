@@ -5,6 +5,9 @@ export function serviceFor(slug: string, category: Category) {
   if (/mortgage|buying|appraisal|foundation|housing-market/.test(slug)) {
     return { lead: 'Thinking about buying? See', label: 'how we help expats buy a home in Amsterdam', href: '/buying' };
   }
+  if (/school|famil|child|kids/.test(slug)) {
+    return { lead: 'Moving with children? See', label: 'how we help school families find a home, with our free family guide', href: '/british-school-of-amsterdam' };
+  }
   if (/property-management/.test(slug)) {
     return { lead: 'Would you rather hand it over? See', label: 'how our property management works', href: '/property-management' };
   }

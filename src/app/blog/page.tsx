@@ -9,7 +9,7 @@ import type { ArticleListItem } from '../../lib/types';
 import { CHAPTER_PAGE } from '../../lib/chapters';
 import { shareMeta } from '../../lib/og';
 import { crumbs, graph, ORG, orgNode } from '../../lib/schema';
-import { GUIDE_PDF, SITE_URL } from '../../lib/site';
+import { SITE_URL } from '../../lib/site';
 import { facts } from '../../site/content';
 import { SitePage } from '../../site/SitePage';
 import { crop, fullSize, Go, Name } from '../../site/parts';
@@ -91,28 +91,13 @@ export default async function BlogPage() {
   const services = getPage('reviews').sections.find((s: { type: string }) => s.type === 'svcbar');
 
   const guideForm = (
-    <section key="leadmagnet" id="leadmagnet" className={`${SEC} gfree`}>
-      <div className="kwrap gform">
-        <div>
-          <h2 className="kh kL">Get our free <span className="nw">step-by-step</span> guide</h2>
-          <p className="kdek">
-            Tell us a little about your move and we will send the complete guide as a PDF, plus a short reply if we can
-            help with your search.
-          </p>
-        </div>
-        <form data-lead data-sent="Thank you. We have your request and will email you the guide." noValidate>
-          <div className="kfld"><label htmlFor="g-house">I am moving as a *</label><select id="g-house" name="household" required><option>Single or couple</option><option>Family</option></select></div>
-          <div className="kfld"><label htmlFor="g-intent">I would like to *</label><select id="g-intent" name="intent" required><option>Rent</option><option>Buy</option></select></div>
-          <div className="kfld"><label htmlFor="g-budget">My budget *</label><input id="g-budget" name="budget" autoComplete="off" required placeholder="Per month, or in total" /></div>
-          <div className="kfld"><label htmlFor="g-moving">I am moving in *</label><input id="g-moving" name="moving" autoComplete="off" required placeholder="For example, next September" /></div>
-          <div className="kfld full"><label htmlFor="g-email">Email address *</label><input id="g-email" name="email" type="email" autoComplete="email" required placeholder="name@email.com" /></div>
-          <div className="kfld full"><label htmlFor="g-notes">Anything else we should know *</label><input id="g-notes" name="notes" autoComplete="off" required placeholder="Neighborhoods you like, must haves, work situation" /></div>
-          <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button className="kgo" type="submit"><span>Send me the guide</span><span className="kar" aria-hidden="true">↗</span></button>
-          <p className="sent" role="status" />
-        </form>
-      </div>
-    </section>
+    <section key="guides" id="guides" className={`${SEC} form`} dangerouslySetInnerHTML={{ __html: sectionInner({
+      type: 'guideform',
+      title: 'Take our free guides with you',
+      intro: 'There are two: one about renting and buying in Amsterdam, and one for families, with everything about schools, childcare, and life with children as well. Tell us about your move, and the guide is in your inbox a minute later. We read your answers too, and contact you within ' + facts.replyWithin + ' to see how we can help with your home.',
+      img: '/guide/both.webp',
+      alt: 'The covers of our two guides',
+    }) }} />
   );
 
   const cityMap = (
@@ -195,7 +180,7 @@ export default async function BlogPage() {
           </div>
         </section>
       );
-      if (s.key === 'housing') return GUIDE_PDF ? [chapter, guideForm, cityMap] : [chapter, cityMap];
+      if (s.key === 'housing') return [chapter, guideForm, cityMap];
       if (s.key === 'money') return [chapter, letter];
       return [chapter];
     }),
@@ -223,7 +208,7 @@ export default async function BlogPage() {
                 We are a boutique real estate agency in Amsterdam, run by local expats. We know how much a move can take
                 out of you, so we gladly share everything we have learned.
               </p>
-              {GUIDE_PDF ? <Go href="#leadmagnet" sm>Get our free step-by-step guide</Go> : <Go href="#letter" sm>Get our articles by email</Go>}
+              <Go href="#guides" sm>Get our free guides</Go>
             </div>
           </div>
         }

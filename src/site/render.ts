@@ -1,5 +1,6 @@
 // The page sections (Kobu Light), rendered to HTML on the server. Design and
 // markup come from the approved Site Studio; copy lives in pages.json.
+import { GUIDES } from '../lib/guides';
 import listingData from './listings.json';
 import { landlordSums, money, type Amounts } from './calc';
 import { facts, pages as content, shell } from './content';
@@ -201,12 +202,13 @@ K.form = (s: Any) => {
       const label = f.name === 'privacy' ? s.lang === 'nl' ? 'Ik ga akkoord met het <a href="/legal/privacy-policy" target="_blank">privacybeleid</a>' : 'I agree to the <a href="/legal/privacy-policy" target="_blank">privacy policy</a>' : esc(f.label);
       return '<div class="kfld full kchk"><input type="checkbox" value="yes"' + at + '><label for="' + id + '">' + label + (f.required ? ' *' : '') + '</label></div>';
     }
-    const full = f.type === 'textarea' || f.type === 'options' ? ' full' : '';
+    const full = f.type === 'textarea' || (f.type === 'options' && !f.half) ? ' full' : '';
+    const chosen = f.value ?? s.defaultInterest;
     const ph = ' placeholder="' + esc(f.placeholder || '') + '"';
     const type = f.name === 'email' ? 'email' : f.name === 'phone' ? 'tel' : 'text';
     const ac = ({ firstName: 'given-name', lastName: 'family-name', email: 'email', phone: 'tel', company: 'organization' } as Any)[f.name];
     const ctl = f.type === 'options'
-      ? '<select' + at + '>' + (f.options.includes(s.defaultInterest) ? '' : '<option value="">Choose one</option>') + f.options.map((o: string) => '<option' + (o === s.defaultInterest ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>'
+      ? '<select' + at + '>' + (f.options.includes(chosen) ? '' : '<option value="">Choose one</option>') + f.options.map((o: string) => '<option' + (o === chosen ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>'
       : f.type === 'textarea' ? '<textarea' + at + ph + ' maxlength="2000"></textarea>'
       : '<input type="' + type + '"' + at + ph + (ac ? ' autocomplete="' + ac + '"' : '') + ' maxlength="200">';
     return '<div class="kfld' + full + '"><label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>' + ctl + (f.help ? '<p class="khelp">' + esc(f.help) + '</p>' : '') + '</div>';
@@ -275,9 +277,32 @@ K.listingDetail = (s: Any) => {
     kmono('Highlights') + '<ul class="klines">' + l.feats.map((f: Any) => '<li>' + esc(f) + '</li>').join('') + '</ul><p class="kfoot">Example listing, for testing only. Photos and details are placeholders.</p></div>' +
     '<aside class="kldSide"><span class="kprice">' + esc(l.price) + '</span>' + side + kfig('/team/cofounder-smile.webp', 'One of our founders, happy to help', 'side') + '</aside></div></div>';
 };
+// The free guides: whoever wants one tells us enough to help with the home as well.
+K.guideform = (s: Any) => {
+  const text = (label: string, name: string, placeholder: string) => ({ label, name, type: 'text', placeholder, required: true });
+  return K.form({
+    ...s,
+    fields: [
+      { label: 'Which guide would you like?', name: 'guide', type: 'options', options: Object.keys(GUIDES), value: s.guide, required: true },
+      text('First name', 'firstName', 'Your first name'),
+      text('Last name', 'lastName', 'Your last name'),
+      text('Email', 'email', 'you@email.com'),
+      text('Phone or WhatsApp', 'phone', '+1 ...'),
+      { label: 'I would like to', name: 'intent', type: 'options', half: true, options: ['Rent', 'Buy', 'I am not sure yet'], required: true },
+      text('My budget', 'budget', 'Per month, or in total'),
+      text('We want to move', 'moving', 'For example, in August'),
+      text('Who is moving?', 'household', 'For example, two adults and a child of 5'),
+      { label: 'What are you looking for?', name: 'notes', type: 'textarea', placeholder: 'Neighborhoods, bedrooms, school, pets, and what matters to you', required: true },
+      { label: 'Subscribe to our Amsterdam newsletter', name: 'newsletter', type: 'checkbox' },
+      { label: 'I agree to the privacy policy', name: 'privacy', type: 'checkbox', required: true },
+    ],
+    submit: 'Email me the guide',
+    messages: { sent: 'Thank you. Your guide is on its way to your inbox. Nothing there after a few minutes? Please check your spam folder.' },
+  }, {} as Ctx);
+};
 K.custom = (s: Any) => '<div class="kwrap">' + kparas(Object.values(s.fields || {}).filter((x: Any) => typeof x === 'string')) + '</div>';
 
-export type PageKey = 'home' | 'renting' | 'buying' | 'letting' | 'management' | 'verhuren' | 'b2b' | 'about' | 'reviews' | 'contact' | 'properties';
+export type PageKey = 'home' | 'renting' | 'buying' | 'letting' | 'management' | 'verhuren' | 'b2b' | 'about' | 'reviews' | 'contact' | 'properties' | 'bsa';
 export const getPage = (key: PageKey): Any => C.pages[key];
 export const getListing = (id: string): Any => LISTINGS.items.find((l: Any) => l.id === id);
 export const listingIds = (): string[] => LISTINGS.items.map((l: Any) => l.id);

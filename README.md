@@ -27,8 +27,6 @@ All pages use the approved Site Studio design ("Kobu Light"), in `src/site/`:
 ## Search engines and AI assistants
 - `site.config.json`: the real domain, in one place. Every other address answers
   with noindex by itself, so there is nothing to switch at the cutover
-- `guidePdf` in the same file: shows the form for the free PDF guide on /blog.
-  Off until the PDF exists
 - `src/lib/schema.ts`: structured data. Only what a visitor can also read
 - `src/lib/liveMeta.json`: titles and descriptions of the old site, kept for the
   move. Delete an entry to let the CMS decide again
@@ -44,6 +42,14 @@ Approve the new text of the Cookie Policy first: it now says we do not track.
 Events for Tag Manager, never with personal data: `form_sent` (form, interest),
 `booking_click`, `whatsapp_click`, `phone_click` and `email_click` (page). Each needs
 a GA4 event tag in Tag Manager and must be marked as a key event in Analytics.
+
+## Free guides
+Two PDFs in `guides/`, outside `public/`: one about renting and buying, one for
+families. The section `guideform` asks for one (on /blog and on the page for The
+British School of Amsterdam), `/api/lead` mails it to the visitor
+(`src/lib/sendGuide.ts`) and our own mail says whether that worked. Names and files
+live in `src/lib/guides.ts`. The amounts in the guides change every January: replace
+the PDF under the same file name.
 
 ## Hidden portfolio
 The homes in `listings.json` are examples, so visitors get a 404 on

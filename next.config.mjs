@@ -22,6 +22,8 @@ const CSP = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // The guides are read when somebody asks for one, so they have to travel along.
+  outputFileTracingIncludes: { '/api/lead': ['./guides/*.pdf'] },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.sanity.io' },

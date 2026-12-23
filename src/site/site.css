@@ -758,7 +758,7 @@ html:has(.alhPage) body { background: #fff; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .kform .kfld.kchk { flex-direction: row; align-items: flex-start; gap: 12px; }
 .kchk input[type='checkbox'] { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #1d1d23; }
-.kchk label { font-size: 14px !important; line-height: 1.45; letter-spacing: 0 !important; text-transform: none !important; margin: 0 !important; color: inherit; }
+.kchk label { font-size: 14px !important; font-weight: 400 !important; line-height: 1.45; letter-spacing: 0 !important; text-transform: none !important; margin: 0 !important; color: inherit; }
 .kchk a, .legal a { text-decoration: underline; text-underline-offset: 3px; }
 .khelp { font-size: 13px; line-height: 1.45; opacity: .85; margin-top: 8px; }
 .sent { grid-column: 1 / -1; font-size: 16px; line-height: 1.5; margin-top: 14px; }
@@ -919,3 +919,12 @@ div.kLight .kpop .kgo.sm { min-height: 24px; align-items: center; }
 /* ---- Google score between the figures in the hero, on phones on its own ---- */
 .hsG a { display: block; color: inherit; }
 .hsG a:hover .hsL, .hsG a:focus-visible .hsL { text-decoration: underline; text-underline-offset: 4px; }
+/* a table with three columns on a phone: the explanation goes under the name and the number */
+@media (max-width: 600px) {
+  .v-kobu .ktbl tr:has(> :nth-child(3)) { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; }
+  .v-kobu .ktbl tr:has(> :nth-child(3)) > td { border: 0; padding: 14px 0 0; }
+  .v-kobu .ktbl tr:has(> :nth-child(3)) > td:nth-child(2) { text-align: right; }
+  .v-kobu .ktbl tr:has(> :nth-child(3)) > td:nth-child(3) { grid-column: 1 / -1; padding: 2px 0 14px; }
+  .v-kobu .ktbl tr:has(> td:nth-child(3)) { border-bottom: 1px solid var(--k-line); }
+  .v-kobu .ktbl thead tr > th:nth-child(3) { display: none; }
+}
