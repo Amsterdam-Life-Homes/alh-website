@@ -247,7 +247,10 @@ export function heroHTML(h: Any) {
   if (!h) return '';
   const m = h.media;
   const media = m.type === 'video'
-    ? '<video autoplay muted loop playsinline poster="' + esc(m.poster) + '" aria-hidden="true"><source src="' + esc(m.src) + '" type="video/mp4"></video>'
+    ? '<video autoplay muted loop playsinline poster="' + esc(m.poster) + '" aria-hidden="true">' +
+      // Phones held upright only see the middle of the picture, so they get an upright cut of a fifth of the size.
+      (m.phone ? '<source media="(max-width: 767px) and (orientation: portrait)" src="' + esc(m.phone) + '" type="video/mp4">' : '') +
+      '<source src="' + esc(m.src) + '" type="video/mp4"></video>'
     : pic(m.src, m.alt, { first: true, sizes: '100vw' });
   return '<header class="hero">' + media + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
