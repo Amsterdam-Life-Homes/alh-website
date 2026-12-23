@@ -37,6 +37,11 @@
           [
             "{{referrals}}",
             "From referrals"
+          ],
+          [
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews",
+            "/reviews"
           ]
         ]
       },
@@ -212,8 +217,9 @@
             "Average search"
           ],
           [
-            "{{years}} yrs",
-            "Of experience"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews",
+            "/reviews"
           ],
           [
             "{{referrals}}",
@@ -588,12 +594,12 @@
           ],
           "items": [
             {
-              "caption": "Rent control in Amsterdam: what you can be charged",
-              "href": "/blog/a-complete-guide-to-understanding-amsterdam-s-rent-control-laws"
+              "caption": "Rental agent or searching yourself?",
+              "href": "/blog/rental-agent-or-searching-yourself-in-amsterdam"
             },
             {
-              "caption": "What housing in Amsterdam costs",
-              "href": "/blog/amsterdam-housing-expenses-a-comprehensive-guide"
+              "caption": "How much do you need to earn?",
+              "href": "/blog/how-much-do-you-need-to-earn-to-rent-in-amsterdam"
             },
             {
               "caption": "Renting without a BSN",
@@ -637,8 +643,9 @@
             "Maximum reply time"
           ],
           [
-            "{{years}} yrs",
-            "Of experience"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews",
+            "/reviews"
           ],
           [
             "{{referrals}}",
@@ -1108,8 +1115,9 @@
         },
         "stats": [
           [
-            "{{years}} yrs",
-            "In the market"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews",
+            "/reviews"
           ],
           [
             "{{homes}}",
@@ -1392,16 +1400,16 @@
           ],
           "items": [
             {
-              "caption": "How yearly rent increases work",
-              "href": "/blog/yearly-rent-increases-in-the-netherlands-what-every-expat-should-know"
+              "caption": "What rent can you ask for your home?",
+              "href": "/blog/what-rent-can-you-ask-for-your-home-in-amsterdam"
             },
             {
-              "caption": "Amsterdam rent control laws",
-              "href": "/blog/a-complete-guide-to-understanding-amsterdam-s-rent-control-laws"
+              "caption": "Renting out your home while you live abroad",
+              "href": "/blog/renting-out-your-home-while-you-live-abroad"
             },
             {
-              "caption": "What renters pay in Amsterdam",
-              "href": "/blog/understanding-rental-costs-in-amsterdam-a-guide"
+              "caption": "What property management costs",
+              "href": "/blog/what-does-property-management-cost-in-amsterdam"
             }
           ]
         },
@@ -1562,8 +1570,9 @@
             "In the market"
           ],
           [
-            "1",
-            "Point of contact"
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews",
+            "/reviews"
           ]
         ]
       },
@@ -2252,6 +2261,11 @@
             "Expats housed"
           ],
           [
+            "{{googleScore}}",
+            "On Google, {{googleReviews}} reviews",
+            "/reviews"
+          ],
+          [
             "{{manageFee}}",
             "Of the rent, VAT included"
           ],
@@ -2369,7 +2383,7 @@
           "id": "calculator",
           "label": "Do the math",
           "title": "What do you keep each month?",
-          "dek": "Move the sliders to your own amounts. You see what is left of the rent, with our fee already taken off.",
+          "dek": "Move the sliders to your own amounts. You see what is left of the rent, with our fee already taken off. You choose whether box 3 tax counts.",
           "fields": [
             {
               "name": "rent",
@@ -2405,22 +2419,41 @@
               "min": 0,
               "max": 1000,
               "step": 5,
-              "value": 175
+              "value": 175,
+              "info": {
+                "title": "What this is",
+                "items": [
+                  "The monthly contribution for your apartment building. It often includes shared maintenance and the buildings insurance, so do not count those again under other costs."
+                ]
+              }
             },
             {
               "name": "other",
               "label": "Other costs per year",
-              "help": "Insurance, local taxes, and maintenance.",
+              "help": "Insurance, local taxes, and maintenance. Not box 3.",
               "min": 0,
               "max": 15000,
               "step": 100,
-              "value": 2400
+              "value": 2400,
+              "info": {
+                "title": "What you may pay as an owner",
+                "items": [
+                  "Buildings insurance, if it is not part of the owners' association, and insurance for liability and your own furniture.",
+                  "Property tax (OZB) and the sewerage charge for owners, both from the municipality.",
+                  "Water board tax for owners.",
+                  "Ground lease (erfpacht), if it is not bought off.",
+                  "Maintenance and repairs, such as the yearly boiler service, and saving for bigger work.",
+                  "New furniture or appliances, if you let your home furnished.",
+                  "An energy label, a points calculation, and a tax adviser."
+                ],
+                "after": "Usually for the tenant: waste collection, water board tax for residents, energy, water, and internet."
+              }
             }
           ],
           "text": {
-            "keep": "You keep each month",
-            "add": "You add each month",
-            "sub": "On average over the year, before tax.",
+            "keep": "You keep",
+            "add": "You add",
+            "sub": "A month on average, before box 3 tax.",
             "manage": "We manage your home",
             "manageHelp": "{{manageFee}} of the rent, VAT included. Nothing in an empty month.",
             "income": "Rent you receive in a year",
@@ -2433,11 +2466,71 @@
             "needAfter": "a month.",
             "setup": "In the first year {{manageSetup}} comes off once, for the set-up.",
             "without": "Do you only want us to find a tenant? We tell you our fee for that before anything starts.",
-            "note": "The amounts we filled in are an example. This is an estimate before tax, so ask a tax advisor what applies to you. What you fill in stays on your own screen."
+            "note": "The amounts we filled in are an example, and the outcome is an estimate. Ask a tax adviser what applies to you. What you fill in stays on your own screen.",
+            "subTax": "A month on average, after box 3 tax.",
+            "before": "Before that tax:",
+            "tax": "Box 3 tax, estimate",
+            "taxOff": "not included",
+            "more": "More about"
           },
           "link": {
             "label": "What rent can I ask?",
             "href": "/letting#contact"
+          },
+          "box3": {
+            "label": "Include box 3 tax",
+            "help": "Off: the outcome is before tax. On: we estimate the tax on your home for {{box3Year}}.",
+            "info": {
+              "title": "How box 3 works for a home you let",
+              "items": [
+                "If you let a home as a private owner, it normally falls in box 3. The tax office does not look at your rent. It works with a fixed return: {{box3Assets}} of the value in {{box3Year}}, minus {{box3Debt}} of your mortgage. That second rate is provisional.",
+                "You pay {{box3Rate}} tax on that return, after an exemption of {{box3Exempt}} per person.",
+                "We count this home as your only asset in box 3. Do you also have savings or investments? Then you pay more.",
+                "You cannot deduct costs such as maintenance, and the mortgage interest no longer counts in box 1 while your home is let.",
+                "Was your real return lower? Then you can report that and pay tax on the lower amount. Rent and the rise in value count, mortgage interest comes off.",
+                "A new system is planned from 2029. You then pay tax on the rent minus your costs, and on the profit when you sell.",
+                "Do you own the home through a company, or do you do much more than normal management? Then other rules apply."
+              ]
+            },
+            "fields": [
+              {
+                "name": "woz",
+                "label": "WOZ value",
+                "info": {
+                  "title": "Where to find it",
+                  "items": [
+                    "The value the municipality gives your home every year. It is on your municipal tax letter and on wozwaardeloket.nl."
+                  ]
+                },
+                "min": 100000,
+                "max": 2000000,
+                "step": 10000,
+                "value": 500000,
+                "limit": 9999999
+              },
+              {
+                "name": "debt",
+                "label": "Mortgage you still owe",
+                "help": "The amount that is left today, not what you pay each month.",
+                "min": 0,
+                "max": 1500000,
+                "step": 10000,
+                "value": 250000,
+                "limit": 9999999
+              }
+            ],
+            "checks": [
+              {
+                "name": "partner",
+                "label": "I have a tax partner",
+                "help": "You then have the exemption twice."
+              },
+              {
+                "name": "temporary",
+                "label": "I let my home temporarily",
+                "help": "For example with a diplomatic clause. The full WOZ value then always counts."
+              }
+            ]
           }
         },
         {
@@ -2609,12 +2702,16 @@
             "Ervaring in Amsterdam"
           ],
           [
+            "{{googleScoreNl}}",
+            "Op Google, {{googleReviews}} reviews",
+            "/reviews"
+          ],
+          [
             "{{referrals}}",
             "Via aanbeveling"
           ]
         ],
-        "lang": "nl",
-        "google": "op Google, {{googleReviews}} reviews"
+        "lang": "nl"
       },
       "sections": [
         {
@@ -2747,7 +2844,7 @@
           "id": "rekenhulp",
           "label": "Reken het uit",
           "title": "Wat houd je per maand over?",
-          "dek": "Schuif naar je eigen bedragen. Je ziet wat er van de huur overblijft, met onze kosten er al af.",
+          "dek": "Schuif naar je eigen bedragen. Je ziet wat er van de huur overblijft, met onze kosten er al af. Je kiest zelf of box 3 meetelt.",
           "fields": [
             {
               "name": "rent",
@@ -2783,22 +2880,41 @@
               "min": 0,
               "max": 1000,
               "step": 5,
-              "value": 175
+              "value": 175,
+              "info": {
+                "title": "Wat dit is",
+                "items": [
+                  "De maandelijkse bijdrage voor je appartementengebouw. Daar zitten vaak het gezamenlijke onderhoud en de opstalverzekering in, dus tel die niet nog eens mee bij de overige kosten."
+                ]
+              }
             },
             {
               "name": "other",
               "label": "Overige kosten per jaar",
-              "help": "Verzekering, gemeentelijke belastingen en onderhoud.",
+              "help": "Verzekering, gemeentelijke belastingen en onderhoud. Niet box 3.",
               "min": 0,
               "max": 15000,
               "step": 100,
-              "value": 2400
+              "value": 2400,
+              "info": {
+                "title": "Wat je als eigenaar kunt betalen",
+                "items": [
+                  "Opstalverzekering, als die niet via de VvE loopt, en verzekeringen voor aansprakelijkheid en je eigen meubels.",
+                  "Onroerendezaakbelasting (OZB) en rioolheffing voor eigenaren, allebei van de gemeente.",
+                  "Waterschapsbelasting voor eigenaren.",
+                  "Erfpacht, als die niet is afgekocht.",
+                  "Onderhoud en reparaties, zoals de jaarlijkse beurt van de cv-ketel, en sparen voor groot onderhoud.",
+                  "Nieuwe meubels of apparaten, als je gemeubileerd verhuurt.",
+                  "Een energielabel, een puntentelling en een belastingadviseur."
+                ],
+                "after": "Meestal voor de huurder: afvalstoffenheffing, waterschapsbelasting voor bewoners, energie, water en internet."
+              }
             }
           ],
           "text": {
-            "keep": "Je houdt per maand over",
-            "add": "Je legt per maand bij",
-            "sub": "Gemiddeld over het jaar, voor belasting.",
+            "keep": "Je houdt over",
+            "add": "Je legt bij",
+            "sub": "Gemiddeld per maand, zonder box 3.",
             "manage": "Wij doen het beheer",
             "manageHelp": "{{manageFee}} van de huur, inclusief btw. Niets in een lege maand.",
             "income": "Huur die je per jaar ontvangt",
@@ -2811,11 +2927,71 @@
             "needAfter": "per maand.",
             "setup": "In het eerste jaar gaat er eenmalig {{manageSetup}} opstartkosten af.",
             "without": "Zoek je alleen een huurder? Dan vertellen we je vooraf wat dat kost.",
-            "note": "De ingevulde bedragen zijn een voorbeeld. Dit is een schatting voor belasting, dus vraag een belastingadviseur wat voor jou geldt. Wat je invult, blijft op je eigen scherm."
+            "note": "De ingevulde bedragen zijn een voorbeeld en de uitkomst is een schatting. Vraag een belastingadviseur wat voor jou geldt. Wat je invult, blijft op je eigen scherm.",
+            "subTax": "Gemiddeld per maand, na belasting in box 3.",
+            "before": "Zonder die belasting:",
+            "tax": "Belasting box 3, schatting",
+            "taxOff": "niet meegeteld",
+            "more": "Meer over"
           },
           "link": {
             "label": "Vraag ons wat realistisch is",
             "href": "#contact"
+          },
+          "box3": {
+            "label": "Box 3 meetellen",
+            "help": "Uit: de uitkomst is voor belasting. Aan: we schatten de belasting over je woning voor {{box3Year}}.",
+            "info": {
+              "title": "Zo werkt box 3 voor een verhuurde woning",
+              "items": [
+                "Verhuur je als particulier een woning, dan valt die normaal in box 3. De Belastingdienst kijkt niet naar je huur, maar rekent met een vast rendement: {{box3AssetsNl}} van de waarde in {{box3Year}}, min {{box3DebtNl}} van je hypotheek. Dat tweede percentage is nog voorlopig.",
+                "Over dat rendement betaal je {{box3Rate}} belasting, na een vrijstelling van {{box3Exempt}} per persoon.",
+                "We rekenen met deze woning als je enige bezit in box 3. Heb je ook spaargeld of beleggingen? Dan betaal je meer.",
+                "Kosten zoals onderhoud mag je niet aftrekken, en de hypotheekrente telt niet meer mee in box 1 zolang je verhuurt.",
+                "Was je echte rendement lager? Dan kun je dat doorgeven en betaal je over dat lagere bedrag. De huur en de waardestijging tellen mee, de hypotheekrente gaat eraf.",
+                "Vanaf 2029 staat een nieuw systeem gepland. Je betaalt dan belasting over de huur min je kosten, en over de winst als je verkoopt.",
+                "Zit de woning in een bv, of doe je veel meer dan normaal beheer? Dan gelden andere regels."
+              ]
+            },
+            "fields": [
+              {
+                "name": "woz",
+                "label": "WOZ-waarde",
+                "info": {
+                  "title": "Waar je die vindt",
+                  "items": [
+                    "De waarde die de gemeente elk jaar aan je woning geeft. Die staat op je aanslag gemeentelijke belastingen en op wozwaardeloket.nl."
+                  ]
+                },
+                "min": 100000,
+                "max": 2000000,
+                "step": 10000,
+                "value": 500000,
+                "limit": 9999999
+              },
+              {
+                "name": "debt",
+                "label": "Wat je nog aan hypotheek hebt",
+                "help": "Het bedrag dat nu nog openstaat, niet wat je per maand betaalt.",
+                "min": 0,
+                "max": 1500000,
+                "step": 10000,
+                "value": 250000,
+                "limit": 9999999
+              }
+            ],
+            "checks": [
+              {
+                "name": "partner",
+                "label": "Ik heb een fiscale partner",
+                "help": "Dan heb je de vrijstelling twee keer."
+              },
+              {
+                "name": "temporary",
+                "label": "Ik verhuur tijdelijk",
+                "help": "Bijvoorbeeld met een diplomatenclausule. Dan telt altijd de volledige WOZ-waarde."
+              }
+            ]
           }
         },
         {

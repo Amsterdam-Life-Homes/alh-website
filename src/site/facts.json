@@ -15,5 +15,11 @@
   "manageFee": "11%",
   "manageSetup": "€750",
   "googleScore": "4.9",
-  "googleReviews": "36"
+  "googleReviews": "36",
+  "box3Year": "2027",
+  "box3Assets": "6.38%",
+  "box3Debt": "2.85%",
+  "box3Rate": "36%",
+  "box3Exempt": "€60.280",
+  "box3Threshold": "€3900"
 }

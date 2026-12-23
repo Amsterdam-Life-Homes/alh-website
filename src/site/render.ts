@@ -146,26 +146,39 @@ K.fee = (s: Any) => '<div class="kwrap kfee"><div>' + klbl(s.label) + kh(s.title
 
 // Sliders for landlords: what is left of the rent. The first picture is complete
 // without JavaScript; behaviour.ts recalculates it with the same sums.
+// "i" next to a question: opens a short explanation right there.
+const kinfo = (id: string, about: string, i: Any) => ({
+  button: '<button class="kcI" type="button" aria-expanded="false" aria-controls="' + id + '-i" aria-label="' + esc(about) + '"><span aria-hidden="true">i</span></button>',
+  panel: '<div class="kcInfo" id="' + id + '-i" hidden><p>' + esc(i.title) + '</p>' + (i.items.length > 1 ? '<ul>' + i.items.map((x: string) => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p class="one">' + esc(i.items[0]) + '</p>') + (i.after ? '<p class="one">' + esc(i.after) + '</p>' : '') + '</div>',
+});
+
 K.calc = (s: Any) => {
   const percent = parseFloat(facts.manageFee);
+  const euros = (x: string) => Number(x.replace(/\D/g, ''));
+  const rates = { assets: parseFloat(facts.box3Assets), debt: parseFloat(facts.box3Debt), rate: parseFloat(facts.box3Rate), exempt: euros(facts.box3Exempt), threshold: euros(facts.box3Threshold) };
   const start = Object.fromEntries(s.fields.map((f: Any) => [f.name, f.value])) as unknown as Amounts;
-  const r = landlordSums({ ...start, manage: true }, percent) as Record<string, number>;
+  const r = landlordSums({ ...start, manage: true }, percent, rates) as Record<string, number>;
   const T = s.text;
   const field = (f: Any) => {
     const id = 'calc-' + f.name;
     const p = Math.round(((f.value - f.min) / (f.max - f.min)) * 1000) / 10;
-    return '<div class="kcF"><div class="kcTop"><label for="' + id + '">' + esc(f.label) + '</label><span class="kcNum">' + (f.unit ? '' : '<i aria-hidden="true">€</i>') +
-      '<input id="' + id + '" type="number" inputmode="numeric" min="0" max="' + (f.unit ? f.max : 99999) + '" step="1" value="' + f.value + '" data-in="' + f.name + '"' + (f.help ? ' aria-describedby="' + id + '-h"' : '') + ' /></span></div>' +
+    const info = f.info ? kinfo(id, T.more + ' ' + f.label, f.info) : { button: '', panel: '' };
+    return '<div class="kcF"><div class="kcTop"><span class="kcL"><label for="' + id + '">' + esc(f.label) + '</label>' + info.button + '</span><span class="kcNum' + (f.limit ? ' wide' : '') + '">' + (f.unit ? '' : '<i aria-hidden="true">€</i>') +
+      '<input id="' + id + '" type="number" inputmode="numeric" min="0" max="' + (f.unit ? f.max : f.limit || 99999) + '" step="1" value="' + f.value + '" data-in="' + f.name + '"' + (f.help ? ' aria-describedby="' + id + '-h"' : '') + ' /></span></div>' + info.panel +
       '<input class="kcR" type="range" min="' + f.min + '" max="' + f.max + '" step="' + f.step + '" value="' + f.value + '" data-slide="' + f.name + '" aria-label="' + esc(f.label) + '" style="--p:' + p + '%" />' +
       (f.help ? '<p class="khelp" id="' + id + '-h">' + esc(f.help) + '</p>' : '') + '</div>';
   };
+  const check = (c: Any, on = false) => '<label class="kcCheck"><input type="checkbox" data-in="' + c.name + '"' + (on ? ' checked' : '') + ' /><span>' + esc(c.label) + '<small>' + esc(c.help) + '</small></span></label>';
+  const B = s.box3, box = kinfo('calc-box3', T.more + ' box 3', B.info);
   const row = (k: string, minus: boolean) => '<li data-row="' + k + '"><span>' + esc(T[k]) + '</span><b>' + (minus ? '&minus; ' : '') + '<span data-out="' + k + '">' + money(r[k]) + '</span></b></li>';
   return '<div class="kwrap"><div class="khead"><div>' + klbl(s.label) + kh(s.title, 'h2', 'kL') + '</div><p class="kdek">' + esc(s.dek) + '</p></div>' +
-    '<div class="kcalc" data-calc data-percent="' + percent + '" data-keep="' + esc(T.keep) + '" data-add="' + esc(T.add) + '"><div class="kcIn">' + s.fields.map(field).join('') +
-    '<label class="kcCheck"><input type="checkbox" data-in="manage" checked /><span>' + esc(T.manage) + '<small>' + esc(T.manageHelp) + '</small></span></label></div>' +
-    '<div class="kcOut"><div class="kcBig" aria-live="polite"><p data-word>' + esc(r.left < 0 ? T.add : T.keep) + '</p><strong data-out="perMonth">' + money(r.perMonth) + '</strong><p class="kcSub">' + esc(T.sub) + '</p></div>' +
+    '<div class="kcalc" data-calc data-percent="' + percent + '" data-rates="' + esc(JSON.stringify(rates)) + '" data-keep="' + esc(T.keep) + '" data-add="' + esc(T.add) + '"><div class="kcIn">' + s.fields.map(field).join('') +
+    check({ name: 'manage', label: T.manage, help: T.manageHelp }, true) +
+    '<div class="kcBox"><div class="kcBoxT">' + check({ name: 'box3', ...B }) + box.button + '</div>' + box.panel + '<div class="kcMore" data-tax hidden>' + B.fields.map(field).join('') + B.checks.map((c: Any) => check(c)).join('') + '</div></div></div>' +
+    '<div class="kcOut"><div class="kcBig" aria-live="polite"><p data-word>' + esc(r.left < 0 ? T.add : T.keep) + '</p><strong data-out="perMonth">' + money(r.perMonth) + '</strong><p class="kcSub"><span data-notax>' + esc(T.sub) + '</span><span data-tax hidden>' + esc(T.subTax) + ' <span class="nb">' + esc(T.before) + ' <span data-minus="before" hidden>&minus; </span><span data-out="before">' + money(r.before) + '</span></span></span></p></div>' +
     '<ul class="kcRows">' + row('income', false) + row('fee', true) + row('mortgage', true) + row('vve', true) + row('other', true) +
-    '<li class="sum"><span>' + esc(T.left) + '</span><b><span data-minus' + (r.left < 0 ? '' : ' hidden') + '>&minus; </span><span data-out="left">' + money(r.left) + '</span></b></li></ul>' +
+    '<li><span>' + esc(T.tax) + '</span><b><span data-notax>' + esc(T.taxOff) + '</span><span data-tax hidden>&minus; <span data-out="tax">' + money(r.tax) + '</span></span></b></li>' +
+    '<li class="sum"><span>' + esc(T.left) + '</span><b><span data-minus="left"' + (r.left < 0 ? '' : ' hidden') + '>&minus; </span><span data-out="left">' + money(r.left) + '</span></b></li></ul>' +
     '<p class="kcNeed">' + esc(T.need) + ' <b data-out="need">' + money(r.need) + '</b> ' + esc(T.needAfter) + '</p>' +
     '<p class="kfoot" data-with>' + esc(T.setup) + '</p><p class="kfoot" data-without hidden>' + esc(T.without) + '</p><p class="kfoot">' + esc(T.note) + '</p>' + kgo(s.link) + '</div></div></div>';
 };
@@ -276,9 +289,6 @@ export const listingSections = (id: string): Any[] => {
   ];
 };
 
-// Our Google score, on every page that opens with a photo or video, phones included.
-const heroGoogle = (h: Any) => a('/reviews', '<span class="hgS" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>' + esc(h.lang === 'nl' ? facts.googleScore.replace('.', ',') : facts.googleScore) + '</b> <span>' + esc(h.google || shell.heroGoogle) + '</span>', 'heroG');
-
 export function heroHTML(h: Any) {
   if (!h) return '';
   const m = h.media;
@@ -290,7 +300,10 @@ export function heroHTML(h: Any) {
     : pic(m.src, m.alt, { first: true, sizes: '100vw' });
   return '<header class="hero"' + (h.lang ? ' lang="' + esc(h.lang) + '"' : '') + '>' + media + (m.type === 'video' ? kpause('video', 'the video') : '') + '<div class="heroIn"><h1>' + lines(h.h1Lines, h.h1) + '</h1><div class="heroBtns">' +
     (h.sub ? '<p class="heroSub" style="margin-top:0">' + lines(h.subLines, h.sub) + '</p>' : (h.buttons || []).map((b: Any) => kgo(b, 'heroBtn')).join('')) +
-    '</div>' + heroGoogle(h) + '</div><div class="heroStats">' + (h.stats || []).map(([n, l]: Any) => '<div><div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div></div>').join('') + '</div></header>';
+    '</div></div><div class="heroStats">' + (h.stats || []).map(([n, l, href]: Any) => {
+      const stat = '<div class="hsN">' + esc(n) + '</div><div class="hsL">' + esc(l) + '</div>';
+      return href ? '<div class="hsG">' + a(href, stat) + '</div>' : '<div>' + stat + '</div>'; // our Google score: also on phones
+    }).join('') + '</div></header>';
 }
 
 // Inner HTML of one section, for pages that build their own <section> (the guide).
