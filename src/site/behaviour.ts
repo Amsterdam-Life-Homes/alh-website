@@ -240,6 +240,7 @@ export function startSite({ staticNav = false } = {}) {
 
   /* calculator for landlords: slider and number field move together, nothing is sent */
   document.querySelectorAll('[data-calc]').forEach((box) => {
+    const rates = JSON.parse(box.dataset.rates);
     const num = (k) => box.querySelector('input[type="number"][data-in="' + k + '"]');
     const slide = (k) => box.querySelector('[data-slide="' + k + '"]');
     const read = (k) => { const n = num(k); return Math.min(Number(n.max), Math.max(k === 'months' ? 1 : 0, Math.round(Number(n.value) || 0))); };
@@ -251,11 +252,14 @@ export function startSite({ staticNav = false } = {}) {
     };
     const names = [...box.querySelectorAll('[data-slide]')].map((s) => s.dataset.slide);
     const update = () => {
-      const manage = box.querySelector('[data-in="manage"]').checked;
-      const r = landlordSums({ ...Object.fromEntries(names.map((k) => [k, read(k)])), manage }, Number(box.dataset.percent));
+      const ticks = Object.fromEntries([...box.querySelectorAll('input[type="checkbox"]')].map((c) => [c.dataset.in, c.checked]));
+      const { manage, box3 } = ticks;
+      const r = landlordSums({ ...Object.fromEntries(names.map((k) => [k, read(k)])), ...ticks }, Number(box.dataset.percent), rates);
       box.querySelectorAll('[data-out]').forEach((o) => { o.textContent = money(r[o.dataset.out]); });
       box.querySelector('[data-word]').textContent = r.left < 0 ? box.dataset.add : box.dataset.keep;
-      box.querySelector('[data-minus]').hidden = r.left >= 0;
+      box.querySelectorAll('[data-minus]').forEach((m) => { m.hidden = r[m.dataset.minus] >= 0; });
+      box.querySelectorAll('[data-tax]').forEach((x) => { x.hidden = !box3; });
+      box.querySelectorAll('[data-notax]').forEach((x) => { x.hidden = box3; });
       box.querySelector('[data-row="fee"]').hidden = !manage;
       box.querySelector('[data-with]').hidden = !manage;
       box.querySelector('[data-without]').hidden = manage;
@@ -264,11 +268,18 @@ export function startSite({ staticNav = false } = {}) {
       const t = e.target;
       if (t.dataset.slide) num(t.dataset.slide).value = t.value;
       const k = t.dataset.slide || t.dataset.in;
-      if (k !== 'manage') paint(k);
+      if (t.type !== 'checkbox') paint(k);
       update();
     });
     // an empty or impossible number becomes the number we calculate with
     on(box, 'change', (e) => { if (e.target.type === 'number') e.target.value = String(read(e.target.dataset.in)); });
+    on(box, 'click', (e) => {
+      const b = e.target.closest('.kcI');
+      if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+    });
     names.forEach(paint);
     update(); // the browser may bring back earlier amounts after "back"
   });

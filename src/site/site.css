@@ -469,7 +469,11 @@ div.kShell .ctapop { background: var(--k-bg); border: 1px solid var(--k-line); b
   .kfBottom .dim { margin-left: 0; }
   div.kShell .hero { height: 82vh; }
   div.kShell .heroIn { padding: 0 22px 34px; }
-  div.kShell .heroStats { display: none; }
+  div.kShell .hero { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+  div.kShell .heroIn { padding-bottom: 14px; }
+  div.kShell .heroStats { position: relative; right: auto; bottom: auto; align-items: flex-start; text-align: left; padding: 0 22px 26px; }
+  div.kShell .heroStats > div { border-top: 0; }
+  div.kShell .heroStats > div:not(.hsG) { display: none; }
 }
 
 .kgrid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -868,7 +872,8 @@ div.kLight .kpop .kgo.sm { min-height: 24px; align-items: center; }
 .kcCheck { display: flex; align-items: flex-start; gap: 14px; padding-top: 26px; border-top: 1px solid var(--k-line); font-size: 17px; color: var(--k-fg); cursor: pointer; }
 .kcCheck input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--u, #c92d0e); }
 .kcCheck small { display: block; margin-top: 4px; font-size: 15px; color: var(--k-body); }
-.kcOut { display: flex; flex-direction: column; gap: 22px; }
+.kcOut { align-self: stretch; display: flex; flex-direction: column; gap: 22px; }
+.kcBig { position: sticky; top: 33px; z-index: 1; padding: 14px 0; margin-top: -14px; background: var(--k-bg); box-shadow: 0 -33px var(--k-bg); } /* the answer stays in view next to the questions */
 .kcBig p { font-size: 17px; color: var(--k-fg); }
 .kcBig strong { display: block; margin: 6px 0 8px; font-family: var(--k-head); font-weight: 500; font-size: clamp(56px, 6vw, 92px); line-height: 1; letter-spacing: -.03em; color: var(--k-fg); font-variant-numeric: tabular-nums; }
 .kcBig .kcSub { font-size: 15px; color: var(--k-body); }
@@ -881,20 +886,36 @@ div.kLight .kpop .kgo.sm { min-height: 24px; align-items: center; }
 .kcNeed { font-size: 17px; line-height: 1.5; color: var(--k-fg); }
 .kcNeed b { font-weight: 600; white-space: nowrap; }
 .kcOut .kgo { align-self: flex-start; margin-top: 8px; }
+:where(.alh) main > .v-kobul:nth-child(even) .kcBig { background: #f6f3ee; box-shadow: 0 -33px #f6f3ee; }
 @media (max-width: 900px) {
   /* the answer stays in view at the bottom while you move the sliders */
   .kcalc { display: flex; flex-direction: column; align-items: stretch; gap: 30px; }
   .kcOut { display: contents; }
-  .kcBig { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; margin: 0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); padding: 14px var(--gr) calc(14px + env(safe-area-inset-bottom, 0px)) var(--gl); background: var(--k-bg); border-top: 1px solid var(--k-fg); }
-:where(.alh) main > .v-kobul:nth-child(even) .kcBig { background: #f6f3ee; }
+  .kcBig { position: sticky; top: auto; bottom: 0; z-index: 2; box-shadow: none !important; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; margin: 0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl)); padding: 14px var(--gr) calc(14px + env(safe-area-inset-bottom, 0px)) var(--gl); background: var(--k-bg); border-top: 1px solid var(--k-fg); }
   .kcBig strong { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: 40px; letter-spacing: -.01em; }
   .kcBig .kcSub { font-size: 14px; }
 }
 .kcOut .kfoot { margin: 0; font-size: 14px; }
+/* "i" with an explanation, and the part about box 3 */
+.kcL { display: inline-flex; align-items: center; gap: 4px; }
+.kcI { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px 0; padding: 0; background: none; border: 0; color: var(--k-fg); cursor: pointer; }
+.kcI span { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid currentColor; border-radius: 50%; font-size: 13px; font-weight: 600; line-height: 1; }
+.kcI[aria-expanded="true"] span, .kcI:hover span { background: var(--k-fg); color: var(--k-bg); }
+.kcI:focus-visible { outline: 2px solid var(--k-fg); outline-offset: -4px; }
+.kcInfo { margin: 14px 0 10px; padding: 2px 0 2px 18px; border-left: 1px solid var(--k-fg); font-size: 15px; line-height: 1.5; color: var(--k-body); }
+.kcInfo[hidden], .kcMore[hidden] { display: none; }
+.kcInfo > p:first-child { color: var(--k-fg); font-weight: 600; }
+.kcInfo ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.kcInfo li { padding: 5px 0; }
+.kcInfo .one { margin-top: 8px; }
+.kcNum.wide input { width: 7.4ch; }
+.kcBox { border-top: 1px solid var(--k-line); padding-top: 26px; }
+.kcBox .kcCheck { padding-top: 0; border-top: 0; }
+.kcBoxT { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.kcBoxT .kcI { margin: -10px 0; }
+.kcMore { display: grid; gap: 30px; margin-top: 30px; }
+.kcSub .nb { white-space: nowrap; }
 
-/* ---- Google score in the hero ---- */
-.heroG { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; min-height: 32px; margin-top: 20px; font-size: 18px; line-height: 1.3; color: #fffcf9; }
-.heroG .hgS { letter-spacing: 2px; font-size: 17px; }
-.heroG b { font-weight: 600; }
-.heroG:hover span:last-child, .heroG:focus-visible span:last-child { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 900px) { .heroG { font-size: 17px; margin-top: 16px; } }
+/* ---- Google score between the figures in the hero, on phones on its own ---- */
+.hsG a { display: block; color: inherit; }
+.hsG a:hover .hsL, .hsG a:focus-visible .hsL { text-decoration: underline; text-underline-offset: 4px; }

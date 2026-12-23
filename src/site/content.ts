@@ -23,6 +23,9 @@ const facts = {
   manageExampleEx: euro(manage / VAT),
   manageExampleVat: euro(manage - manage / VAT),
   manageSetupEx: euro(setup / VAT),
+  googleScoreNl: factsRaw.googleScore.replace('.', ','),
+  box3AssetsNl: factsRaw.box3Assets.replace('.', ','),
+  box3DebtNl: factsRaw.box3Debt.replace('.', ','),
 };
 
 const fill = <T,>(raw: T): T =>
