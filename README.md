@@ -11,10 +11,10 @@ alh-website.vercel.app until the domain cutover, after which this app serves
 - Next.js (App Router), deployed to Vercel (project `alh-website`, team `alh-wc`)
 - Sanity as the CMS, with Studio embedded at `/studio`
 - Plain CSS / CSS Modules with CSS variables for theming (no Tailwind)
-- Fonts: Mixta (licensed display face, self-hosted) + Inter
+- Fonts: Helvetica Neue from the device (fallback Helvetica, Arial); Source Serif 4 only for the logo
 
 ## Design system
-All pages use the approved Site Studio design ("Kobu Light"), in `src/site/`:
+Rules: `docs/design-system.md`. All pages use the approved Site Studio design ("Kobu Light"), in `src/site/`:
 - `pages.json`, `shell.json`, `listings.json`: all copy, menu, footer, homes
 - `facts.json`: figures and fees used in more than one place. The copy says
   `{{minRent}}`; change the value once and it changes everywhere
