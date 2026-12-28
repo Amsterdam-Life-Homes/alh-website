@@ -1927,6 +1927,16 @@
           "alt": "The two founders and their dog on a bench in Amsterdam"
         },
         {
+          "type": "statement",
+          "label": "Our logo",
+          "title": "Creating space",
+          "dek": "The red line after our name is an open space. That is where your home goes.",
+          "logo": {
+            "src": "/logo.svg",
+            "alt": "The Amsterdam Life Homes logo, with a red line after the name"
+          }
+        },
+        {
           "type": "cells",
           "cells": [
             {
