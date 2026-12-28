@@ -53,6 +53,7 @@ export function footerHTML({ portfolio = false }: ShellOptions = {}) {
     `<form class="kfNews" data-newsletter novalidate>${kmono(f.newsletter.label)}<input class="fEmail" name="email" type="email" autocomplete="email" required placeholder="${esc(f.newsletter.placeholder)}" aria-label="${esc(f.newsletter.placeholder)}">` +
     `<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="fSub kmono" type="submit">${esc(f.newsletter.button)} &nearr;</button><p class="sent" role="status"></p></form></div>` +
     `<div class="kfMark" aria-hidden="true"><span>${LOGO}</span></div>` +
+    `<p class="kfSub">${esc(f.subtitle)}</p>` +
     `<div class="kfBottom">${f.legalLinks.map((l) => a(l.href, esc(l.label), 'kmono')).join('')}${GTM_ID ? '<button type="button" class="kmono ckOpen" data-cookies>Cookie settings</button>' : ''}<span class="kmono dim">${esc(f.legal)}</span>${company ? `<span class="kmono dim">${esc(company)}</span>` : ''}</div></footer>`
   );
 }
